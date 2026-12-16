@@ -11,6 +11,8 @@
   const projection = framed ? 'vec2(1./aspect,1.)' : 'vec2(.536,.6432)*depth'
   const sizes = { fragments: .007 }
   const populations = { helix: 64000, fragments: 38000 }
+  const count = populations[form] || 76000
+  const columns = 512, rows = Math.ceil(count / columns)
   const sphere = `
     vec3 surface(vec3 n, float clock) {
       float t=clock*.27;
@@ -186,41 +188,13 @@
       p+=normal*(1.-weights[0])*(dust+.006*sin(812.2*u));
     }
 `
-  const vertex = `
-    attribute vec3 seed;
-    uniform float time, scale, haloStrength;
-    uniform bool haloPass;
-    uniform float baseTheme;
-    varying mediump float dark;
-    varying mediump vec2 flare;
-    uniform mediump vec2 sweep;
-    varying vec4 night;
-    uniform vec2 tilt;
-    uniform vec3 startPose;
-    uniform vec2 reversal;
-    varying float light;
-    varying vec3 reflection;
-    varying mediump vec4 roll;
+  // Simulation and rendering must evaluate exactly the same moving surface.
+  const movement = `
     mat2 turn(float a) {
       float c=cos(a), s=sin(a);
       return mat2(c,s,-s,c);
     }
     ${form ? particlePose(form) : sphere}
-    attribute vec3 neighborA, neighborB;
-    float diameter(float u) {
-      return (.76+.57*fract(u*517.))*(1.-.5*smoothstep(.94,1.,u));
-    }
-    // Blend both contacts so a change of nearest neighbor cannot flip the highlight.
-    vec3 contact(vec3 delta, float other, inout vec4 hit) {
-      float gap=max(length(delta),.00001);
-      // The 27 cubes distribute the same population over a larger surface.
-      float span=${framed ? '.007*aspect' : form ? '.0074' : '(.0074+.0028*weights[3])'}*(diameter(seed.z)+diameter(other));
-      vec3 direction=delta/gap;
-      float pressure=1.-smoothstep(.32,1.,gap/span);
-      float intensity=pressure*pressure*(1.-abs(direction.z));
-      hit+=vec4(direction*intensity,intensity);
-      return direction*max(0.,span-gap)*.24;
-    }
     // Move along the local tangent plane and rise slightly over adjacent beads.
     vec3 movingGrain(vec3 id, float clock, vec2 view, out vec3 normal, out vec2 spin) {
       vec3 p;
@@ -239,6 +213,18 @@
       }
       return p;
     }
+  `
+  const buffersExt = !form && gl.getExtension('WEBGL_draw_buffers')
+  const canSimulate = buffersExt && gl.getExtension('OES_texture_float') &&
+    gl.getExtension('WEBGL_color_buffer_float') && gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) >= 2
+  const addressing = `
+    vec2 address(vec3 id) {
+      float i=floor((1.-id.y)*${count / 2}.);
+      vec2 size=vec2(${columns}.,${rows}.);
+      return (vec2(mod(i,size.x),floor(i/size.x))+.5)/size;
+    }
+  `
+  const wavefront = `
     // Distances from each reflected light, shared by shading and the transition.
     vec4 lights(vec3 p, vec3 normal, float t) {
       vec3 ray=reflect(normalize(vec3(p.xy*.055,-1.)),normal);
@@ -247,6 +233,60 @@
       float edge=abs(ray.x+.68+.16*cos(t*.58+ray.y));
       float band=abs(ray.y-.31-.29*sin(t*.65+ray.x*1.25));
       return vec4(strip,band,edge,ray.z);
+    }
+    // Theme flight and shape changes both start on the reflected ridges.
+    float releaseTime(vec3 origin, vec3 facing, float clock, float theme, float u, out float delay) {
+      vec4 source=lights(origin,facing,clock*.27);
+      float crest=mix(source.x,source.y,theme)+.16*(1.-source.w);
+      float flank=.38+.77*source.z+.12*(1.+source.w);
+      delay=min(crest,flank);
+      float ripple=sin(5.*origin.x+3.*origin.y+clock*.4)*sin(4.*origin.z-2.*origin.y);
+      float arrival=.07+.95*(1.-exp(-1.55*delay))+.084*ripple+.037*fract(u*53.);
+      return max(.055,arrival);
+    }
+  `
+  const vertex = `
+    attribute vec3 seed;
+    uniform float time, scale, haloStrength;
+    uniform bool haloPass;
+    uniform float baseTheme;
+    varying mediump float dark;
+    varying mediump vec2 flare;
+    uniform mediump vec2 sweep;
+    varying vec4 night;
+    uniform vec2 tilt;
+    uniform vec3 startPose;
+    uniform vec2 reversal;
+    varying float light;
+    varying vec3 reflection;
+    varying mediump vec4 roll;
+    ${movement}
+    ${wavefront}
+    ${canSimulate ? addressing + `
+      uniform sampler2D positions, motionState;
+      uniform bool simulating;
+      vec3 transported(vec3 id, vec3 surfacePoint) {
+        vec3 p=texture2D(positions,address(id)).xyz;
+        // Restore historical footprints near the surface without leaving
+        // bright contacts far from a flying bead.
+        if(haloPass) return mix(surfacePoint,p,smoothstep(.04,.11,length(p-surfacePoint)));
+        return p;
+      }
+    ` : ''}
+    attribute vec3 neighborA, neighborB;
+    float diameter(float u) {
+      return (.76+.57*fract(u*517.))*(1.-.5*smoothstep(.94,1.,u));
+    }
+    // Blend both contacts so a change of nearest neighbor cannot flip the highlight.
+    vec3 contact(vec3 delta, float other, inout vec4 hit) {
+      float gap=max(length(delta),.00001);
+      // The 27 cubes distribute the same population over a larger surface.
+      float span=${framed ? '.007*aspect' : form ? '.0074' : '(.0074+.0028*weights[3])'}*(diameter(seed.z)+diameter(other));
+      vec3 direction=delta/gap;
+      float pressure=1.-smoothstep(.32,1.,gap/span);
+      float intensity=pressure*pressure*(1.-abs(direction.z));
+      hit+=vec4(direction*intensity,intensity);
+      return direction*max(0.,span-gap)*.24;
     }
     // Evaluate the flight for each member of a neighborhood before resolving
     // contacts. A historical sample uses its own position and local theme.
@@ -257,14 +297,8 @@
       vec3 facing;
       vec2 spin;
       vec3 origin=movingGrain(id,startPose.x,startPose.yz,facing,spin);
-      vec4 source=lights(origin,facing,startPose.x*.27);
-      float crest=mix(source.x,source.y,baseTheme)+.16*(1.-source.w);
-      float flank=.38+.77*source.z+.12*(1.+source.w);
-      float delay=min(crest,flank);
-      float ripple=sin(5.*origin.x+3.*origin.y+startPose.x*.4)*sin(4.*origin.z-2.*origin.y);
-      float u=id.z;
-      float arrival=.07+.95*(1.-exp(-1.55*delay))+.084*ripple+.037*fract(u*53.);
-      float age=moment-max(.055,arrival);
+      float u=id.z,delay;
+      float age=moment-releaseTime(origin,facing,startPose.x,baseTheme,u,delay);
       state.x=mix(baseTheme,sweep.y,smoothstep(-.05,.26,age));
       float intensity=(.36+.64*exp(-1.8*delay))*smoothstep(-.055,.04,age);
       state.y=intensity*.43*exp(-age*age*180.);
@@ -291,12 +325,28 @@
       p=movingGrain(seed,clock,view,normal,spin);
       vec3 a=movingGrain(neighborA,clock,view,normalA,otherSpin);
       vec3 b=movingGrain(neighborB,clock,view,normalB,otherSpin);
+      ${canSimulate ? `
+      if(simulating) {
+        p=transported(seed,p);
+        a=transported(neighborA,a);
+        b=transported(neighborB,b);
+      }` : ''}
       vec4 state,sa,sb;
       float spread=fly(seed,moment,p,normal,state);
       fly(neighborA,moment,a,normalA,sa);
       fly(neighborB,moment,b,normalB,sb);
       dark=state.x;
       flare=state.yz;
+      ${canSimulate ? `
+      if(simulating) {
+        float age=texture2D(positions,address(seed)).w;
+        float loose=smoothstep(0.,.17,age)*(1.-smoothstep(.19,.66,age));
+        float turn=texture2D(motionState,address(seed)).w;
+        float drift=turn*(1.-turn)*3.2;
+        spread=max(spread,max(loose,drift));
+        float flash=smoothstep(-.045,.035,age)*(1.-smoothstep(.04,.28,age));
+        flare+=vec2(.18,.13)*flash;
+      }` : ''}
       vec3 deltaA=a-p,deltaB=b-p;
       vec4 hit=vec4(0.);
       p-=contact(deltaA,neighborA.z,hit);
@@ -420,19 +470,22 @@
       gl_FragColor=vec4(color,1.);
     }`
   const program = gl.createProgram()
-  function attach(type, source) {
+  function attach(type, source, target = program) {
     const shader = gl.createShader(type)
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
-    gl.attachShader(program, shader)
+    gl.attachShader(target, shader)
     gl.deleteShader(shader)
   }
   attach(gl.VERTEX_SHADER, vertex)
   attach(gl.FRAGMENT_SHADER, fragment)
-  gl.linkProgram(program)
+  function link(target) {
+    for (const [i, name] of ['seed','neighborA','neighborB'].entries()) gl.bindAttribLocation(target, i, name)
+    gl.linkProgram(target)
+  }
+  link(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
   gl.useProgram(program)
-  const count = populations[form] || 76000
   const seeds = new Float32Array(count * 3)
   let random = 42
   for (let i = 0; i < count; i++) {
@@ -501,6 +554,205 @@
   // Navigation, cards and featured articles share destination poses.
   const weights = new Float32Array([1, 0, 0, 0, 0, 0])
   const weightUniform = uniform('weights[0]')
+  // Two floating-point attachments store world position and velocity. Read
+  // the previous pair for every bead before swapping the two framebuffers.
+  function createSolver() {
+    if (!canSimulate) return null
+    const step = gl.createProgram()
+    attach(gl.VERTEX_SHADER, `
+      attribute vec3 seed, neighborA, neighborB;
+      uniform sampler2D previous, velocities;
+      uniform vec3 before, after;
+      uniform float dt;
+      uniform bool initialize, resume, redirect;
+      uniform float theme;
+      varying highp vec3 position, velocity;
+      varying highp float age, wake;
+      ${addressing}
+      ${movement}
+      ${wavefront}
+      vec3 drag(vec3 id, vec3 p, vec3 v) {
+        vec2 uv=address(id);
+        vec3 delta=texture2D(previous,uv).xyz-p;
+        float proximity=1.-smoothstep(.025,.18,length(delta));
+        return proximity*(texture2D(velocities,uv).xyz-v);
+      }
+      void main() {
+        vec2 uv=address(seed);
+        gl_Position=vec4(uv*2.-1.,0.,1.);
+        gl_PointSize=1.;
+        vec3 n;
+        vec2 spin;
+        vec3 q0=movingGrain(seed,before.x,before.yz,n,spin);
+        vec3 q=movingGrain(seed,after.x,after.yz,n,spin);
+        // The DNA and terrain parameterizations wrap at their ends. A wrap
+        // is a change of coordinates, not a high-speed trip across the view.
+        bool wrapped=length(q-q0)>.28;
+        vec3 flow=wrapped ? vec3(0.) : (q-q0)/dt;
+        if(initialize) {
+          position=resume ? texture2D(previous,uv).xyz : q;
+          velocity=resume ? texture2D(velocities,uv).xyz : flow;
+          float delay;
+          wake=0.;
+          age=-.36*releaseTime(position,n,after.x,theme,seed.z,delay);
+          return;
+        }
+        vec4 bead=texture2D(previous,uv);
+        vec3 p=bead.xyz;
+        age=bead.w+dt;
+        vec4 motion=texture2D(velocities,uv);
+        vec3 v=motion.xyz;
+        vec3 coupling=drag(neighborA,p,v)+drag(neighborB,p,v);
+        if(wrapped) {
+          // Only transport beads already riding the seam. A distant bead
+          // must steer to the new end, not jump by the length of the strand.
+          if(length(p-q0)<.055) p+=q-q0;
+          q0=q;
+        }
+        vec3 offset=p-q0;
+        float distance=length(offset);
+        // Smooth spatial variation carries patches together; a smaller seed
+        // term spreads their arrival times. A transverse force bends paths.
+        float patch=sin(3.2*seed.y+1.7*sin(seed.x*2.)+after.x*.23);
+        float mass=1.+.31*patch+.38*(seed.z-.5);
+        // A short impulse enters velocity before the target pulls the bead in.
+        float gather=smoothstep(.035,.25,age);
+        float kick=smoothstep(0.,.14,age)-smoothstep(0.,.14,age-dt);
+        if(kick>0.) {
+          float angle=6.283185*fract(seed.z*613.);
+          vec3 scatter=vec3(cos(angle),sin(angle),fract(seed.z*899.)-.35);
+          vec3 impulse=(.8*scatter+.42*p)*(.7+2.8*fract(seed.z*173.));
+          impulse.y*=1.-.75*smoothstep(.68,1.24,abs(p.y));
+          v+=kick*impulse*inversesqrt(mass);
+        }
+        // A target reversal needs transverse momentum even after the initial
+        // release has passed. Refresh a bounded wake instead of stacking kicks.
+        float decayTurn=exp(-6.5*dt);
+        float turn=redirect ? smoothstep(.04,.6,distance)*gather : motion.w;
+        wake=turn*decayTurn;
+        float w=mix(.22,7.5,gather)*(1.-.32*wake)*inversesqrt(mass);
+        float damping=.835+.065*sin(seed.x+seed.y*4.)+.045*(seed.z-.5);
+        float rate=w*damping;
+        float frequency=w*sqrt(1.-damping*damping);
+        vec3 axis=vec3(.35+patch,.72,cos(3.*seed.x));
+        vec3 pull=cross(axis,offset)*(5.+3.*seed.z);
+        if(turn>.001) {
+          float phase=seed.x*3.+seed.y*5.+after.x*2.;
+          float angle=6.283185*fract(seed.z*193.)+.7*after.x;
+          vec3 eddy=vec3(cos(phase),sin(phase),cos(phase*.67));
+          vec3 jitter=vec3(cos(angle),sin(angle),sin(seed.z*417.));
+          vec3 sideways=cross(eddy+.74*jitter,offset)/max(.5,distance);
+          // Ease out lateral forcing near the silhouette so repeated turns
+          // cannot pump the same beads farther out on every pass.
+          float room=1.-smoothstep(1.05,1.6,length(p));
+          sideways/=max(1.,length(sideways)/1.35);
+          v+=turn*(1.-decayTurn)*5.2*room*sideways*inversesqrt(mass);
+        }
+        v+=dt*smoothstep(.01,.3,distance)*(gather*pull+2.2*coupling);
+        // Exact damped spring step in the moving target's frame. Switching
+        // targets changes acceleration, never the saved position or velocity.
+        vec3 relative=v-flow;
+        float decay=exp(-rate*dt);
+        float c=decay*cos(frequency*dt), s=decay*sin(frequency*dt)/frequency;
+        position=q+(c+rate*s)*offset+s*relative;
+        velocity=flow+(c-rate*s)*relative-w*w*s*offset;
+      }`, step)
+    attach(gl.FRAGMENT_SHADER, `#extension GL_EXT_draw_buffers : require
+      precision highp float;
+      varying highp vec3 position, velocity;
+      varying highp float age, wake;
+      void main() {
+        gl_FragData[0]=vec4(position,age);
+        gl_FragData[1]=vec4(velocity,wake);
+      }`, step)
+    link(step)
+    if (!gl.getProgramParameter(step, gl.LINK_STATUS)) {
+      gl.deleteProgram(step)
+      return null
+    }
+    const targets = []
+    const attachments = [buffersExt.COLOR_ATTACHMENT0_WEBGL, buffersExt.COLOR_ATTACHMENT1_WEBGL]
+    for (let i = 0; i < 2; i++) {
+      const framebuffer = gl.createFramebuffer()
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
+      const textures = attachments.map(attachment => {
+        const texture = gl.createTexture()
+        gl.bindTexture(gl.TEXTURE_2D, texture)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, columns, rows, 0, gl.RGBA, gl.FLOAT, null)
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, attachment, gl.TEXTURE_2D, texture, 0)
+        return texture
+      })
+      targets.push({framebuffer, textures})
+      buffersExt.drawBuffersWEBGL(attachments)
+      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      if (status !== gl.FRAMEBUFFER_COMPLETE) {
+        for (const target of targets) {
+          target.textures.forEach(texture => gl.deleteTexture(texture))
+          gl.deleteFramebuffer(target.framebuffer)
+        }
+        gl.deleteProgram(step)
+        return null
+      }
+    }
+    const loc = name => gl.getUniformLocation(step, name)
+    const before = loc('before'), after = loc('after'), delta = loc('dt')
+    const initialize = loc('initialize'), goal = loc('weights[0]')
+    const active = uniform('simulating')
+    const resume = loc('resume'), tone = loc('theme'), redirect = loc('redirect')
+    const destination = new Float32Array(6)
+    let read = 0
+    gl.useProgram(step)
+    gl.uniform1i(loc('velocities'), 1)
+    gl.useProgram(program)
+    gl.uniform1i(uniform('motionState'), 1)
+    function integrate(dt, t, tx, ty, init) {
+      gl.activeTexture(gl.TEXTURE1)
+      gl.bindTexture(gl.TEXTURE_2D, targets[read].textures[1])
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, targets[read].textures[0])
+      read = 1 - read
+      gl.bindFramebuffer(gl.FRAMEBUFFER, targets[read].framebuffer)
+      gl.uniform1i(initialize, init)
+      gl.uniform3f(before, t, tx, ty)
+      if (!init) gl.uniform3f(after, seconds, x, y)
+      gl.uniform1f(delta, dt)
+      gl.uniform1fv(goal, init ? weights : destination)
+      gl.drawArrays(gl.POINTS, 0, count)
+    }
+    return (dt, t, tx, ty, target, init, restart = false, turning = false) => {
+      if (target < 0) { gl.uniform1i(active, 0); return }
+      gl.useProgram(step)
+      gl.disable(gl.DEPTH_TEST)
+      gl.viewport(0, 0, columns, rows)
+      destination.fill(0)
+      destination[target] = 1
+      gl.uniform1i(redirect, turning)
+      if (init || restart) {
+        gl.uniform1i(resume, restart)
+        gl.uniform1f(tone, change ? change.to : blend)
+        // Seed the first frame from the last displayed surface, including flow.
+        gl.uniform3f(after, t, tx, ty)
+        integrate(1/60, t-1/120, tx, ty, true)
+      }
+      integrate(dt, t, tx, ty, false)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.enable(gl.DEPTH_TEST)
+      gl.useProgram(program)
+      gl.activeTexture(gl.TEXTURE1)
+      gl.bindTexture(gl.TEXTURE_2D, targets[read].textures[1])
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, targets[read].textures[0])
+      gl.uniform1i(active, 1)
+    }
+  }
+  const simulate = createSolver()
+  const rates = new Float32Array(6)
   let morph
   if (!form) {
     const destinations = ['/', '/wiki/', '/setup/', '/tools/', '/devlog/', '/about/']
@@ -508,7 +760,11 @@
     function select(index) {
       if (index === selected) return
       selected = index
-      morph = { from: weights.slice(), target: index, age: 0 }
+      // Coalesce pointerleave/enter before applying a single change of direction.
+      const initialized = !!morph?.initialized
+      const restart = initialized && (morph.restart || morph.age > .88)
+      morph = { target: index, age: 0, initialized, restart, turning: initialized && !restart,
+        wave: restart ? 0 : morph?.wave || 0 }
     }
     for (const link of document.querySelectorAll('nav a, .portals a, .actions a, .featured a')) {
       if (link.origin !== location.origin) continue
@@ -523,15 +779,35 @@
     }
     window.addEventListener('pagehide', () => select(0))
   }
-  function advanceMorph(dt) {
-    if (!morph) return
+  function advanceMorph(dt, t, tx, ty) {
+    if (!morph || dt < .0001) return
+    const { target } = morph
     morph.age += dt
-    const progress = ease(Math.min(1, morph.age / .78))
+    simulate?.(dt, t, tx, ty, target, !morph.initialized, morph.restart, morph.turning)
+    morph.turning = false
+    morph.restart = false
+    morph.wave += dt
+    morph.initialized = true
+    // Only the shading (and the compatibility path without float targets)
+    // uses shared weights. A critically damped spring keeps them nonnegative.
+    const w = 9.5
+    const step = dt * ease(Math.min(1, morph.wave / .4))
+    const decay = Math.exp(-w * step)
     for (let i = 0; i < weights.length; i++) {
-      weights[i] = morph.from[i] * (1 - progress) + (i === morph.target ? progress : 0)
+      const goal = i === target ? 1 : 0
+      const offset = weights[i] - goal
+      const slope = rates[i] + w * offset
+      weights[i] = goal + (offset + slope * step) * decay
+      rates[i] = (rates[i] - w * slope * step) * decay
     }
-    if (weights[morph.target] >= .5) chooseNeighbors(morph.target)
-    if (progress === 1) morph = null
+    if (weights[target] >= .5) chooseNeighbors(target)
+    if (morph.age > 2.35) {
+      simulate?.(0, t, tx, ty, -1)
+      weights.fill(0)
+      rates.fill(0)
+      weights[target] = 1
+      morph = null
+    }
   }
   function updateTheme(now) {
     if (!change) return
@@ -602,10 +878,11 @@
     const dt = Math.min(.06, (now - last) / 1000)
     last = now
     if (playing) {
-      advanceMorph(dt)
+      const t = seconds, tx = x, ty = y
       seconds += dt * .5
       x += (targetX-x) * dt * 2
       y += (targetY-y) * dt * 2
+      advanceMorph(dt, t, tx, ty)
     }
     updateTheme(now)
     draw()
@@ -640,6 +917,12 @@
     gl.viewport(0, 0, width, canvas.height)
     gl.uniform1f(scale, framed ? Math.min(height * .0036, width * .018) : width * (sizes[form] || .0052))
     draw()
+  }
+  // Prime the offscreen pipeline at startup. Some drivers defer native
+  // compilation until the first draw, which otherwise stalls the first hover.
+  if (simulate && playing) {
+    simulate(1/60, seconds, x, y, 0, true)
+    simulate(0, seconds, x, y, -1)
   }
   resize()
   canvas.classList.add('ready')
