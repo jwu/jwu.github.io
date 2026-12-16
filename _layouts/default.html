@@ -1,15 +1,33 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
-
-  {% include head.html %}
-
-  <body>
-
-    {% include sidebar.html %}
-
-    <div class="content container">
+<!doctype html>
+<html lang="zh-CN">
+{% include head.html %}
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(34 20 20)" stroke-width="1.7"><circle cx="20" cy="20" r="18"/><ellipse cx="20" cy="20" rx="13.5" ry="18"/><ellipse cx="20" cy="20" rx="8.5" ry="18"/><ellipse cx="20" cy="20" rx="3" ry="18"/></g></svg>{{ site.title }}</a>
+    <nav aria-label="主导航">
+      {% for item in site.data.sections %}
+        <a href="{{ item.path }}" {% if page.url contains item.path or page.url == '/bookmarks/' and item.path == '/wiki/' %}aria-current="page"{% endif %}>{{ item.name }}</a>
+      {% endfor %}
+      <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>关于我</a>
+      <button id="theme" aria-label="深色模式" title="切换深色模式" hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          <path class="night" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+          <g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap">
+    {% if page.wide %}
+      {% if page.study %}{% include study.html %}{% endif %}
       {{ content }}
-    </div>
-
-  </body>
+    {% else %}
+      <article>
+        {% include study.html %}
+        <div lang="{{ page.lang | default: 'en' }}">{{ content }}</div>
+      </article>
+    {% endif %}
+  </main>
+  <footer class="wrap"><span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span><a href="{{ site.author.url }}">GitHub ↗</a></footer>
+</body>
 </html>

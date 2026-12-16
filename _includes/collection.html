@@ -1,0 +1,63 @@
+<section id="collection" aria-labelledby="collection-title">
+  <p class="collection-label">PERSONAL COLLECTION</p>
+  <h2 id="collection-title">我的构成</h2>
+  <div class="shelf-links" role="navigation" aria-label="我的构成">
+    {% for group in site.data.collection %}<a href="#shelf-{{ group.id }}">{{ group.name }}</a>{% endfor %}
+  </div>
+  {% for group in site.data.collection %}
+  <section class="shelf" id="shelf-{{ group.id }}" data-category="{{ group.name }}">
+    <h3>{{ group.heading }}</h3>
+    {% if group.id == 'tech' %}
+    {% include terminal.html %}
+    {% elsif group.id == 'a' %}
+    {% include anime.html %}
+    {% else %}
+    {% if group.id == 't' %}<div class="film-window"><div class="film-strips">{% endif %}
+    <ol>
+    {% for item in group.items %}
+      {% if group.id == 't' and forloop.index == 6 %}</ol><ol start="6">{% endif %}
+      {% assign detail_id = item.cover | prepend: 'detail-' %}
+      <li>
+        <button type="button" class="work" {% if item.artist %}data-artist="{{ item.artist | escape }}" data-year="{{ item.year }}" data-duration="{{ item.duration }}" data-note="{{ item.note | escape }}" data-source="{{ item.source | escape }}" aria-controls="track-info"{% else %}aria-describedby="{{ detail_id }}"{% endif %}>
+          {% if item.platform %}
+          {% include game-case.html %}
+          {% elsif item.artist %}
+          <span class="artwork">
+            <span class="vinyl" aria-hidden="true"><span>{{ item.duration }}</span></span>
+            <img loading="lazy" decoding="async" src="/public/covers/{{ item.cover }}.webp" alt="" width="{{ item.width }}" height="{{ item.height }}">
+          </span>
+          {% else %}
+          <span class="artwork"><img loading="lazy" decoding="async" src="/public/covers/{{ item.cover }}.webp" alt="" width="{{ item.width }}" height="{{ item.height }}">{% if group.id == 'm' %}<img class="ink" loading="lazy" decoding="async" src="/public/ink/{{ item.cover }}.webp" alt="" width="{{ item.width }}" height="{{ item.height }}">{% endif %}</span>
+          {% endif %}
+          <span class="caption">
+            <strong>{{ item.title | escape }}</strong>
+            {% if item.subtitle %}<small>{{ item.subtitle | escape }}</small>{% endif %}
+          </span>
+        </button>
+        {% if item.description %}
+        <div class="item-detail" id="{{ detail_id }}">
+          {% include work-detail.html work=item %}
+        </div>
+        {% if group.id == 'm' %}<img class="manga-logo" loading="lazy" src="/public/manga-logos/{{ item.cover }}.webp" alt="">{% endif %}
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+    {% if group.id == 't' %}</div></div>{% endif %}
+    {% if group.id == 's' %}
+    <div class="track-panel" hidden>
+      <button type="button" aria-label="上一首" data-track="-1">←</button>
+      <div id="track-info" aria-live="polite" aria-atomic="true">
+        <a class="track-title" target="_blank" rel="noopener noreferrer"></a>
+        <p class="track-credit"></p>
+        <p class="track-meta"><time class="track-year"></time> · <span class="track-duration"></span></p>
+        <p class="track-origin"></p>
+        <p class="track-note"></p>
+      </div>
+      <button type="button" aria-label="下一首" data-track="1">→</button>
+    </div>
+    {% endif %}
+    {% endif %}
+  </section>
+  {% endfor %}
+</section>

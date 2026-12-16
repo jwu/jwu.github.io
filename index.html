@@ -1,0 +1,32 @@
+---
+layout: default
+title: 首页
+wide: true
+description: 嗨，我叫囧尼，一名数字艺术创作者。我用代码做游戏、创作数字艺术，也写开发工具。我最近正专注于和 AI 配合进行新颖的创作，请关注我~
+---
+<section class="hero">
+  <div class="identity">
+    <p class="hello">CREATIVE DEVELOPER</p>
+    <h1>Johnny Wu</h1>
+    <p class="intro">嗨，我叫囧尼，一名数字艺术创作者。<br>我用代码做游戏、创作数字艺术，也写开发工具。<br>我最近正专注于和 AI 配合进行新颖的创作，<span>请关注我~</span></p>
+    <div class="actions">
+      <a class="primary" href="/about/">关于我 <span>↗</span></a>
+      <a href="{{ site.author.url }}">GitHub <span>↗</span></a>
+    </div>
+  </div>
+  <figure class="sculpture">
+    <canvas id="matter" style="width:100%;height:auto" width="600" height="500" role="img" aria-label="悬浮的粒子球，表面缓慢起伏，高光沿曲面流动"></canvas>
+    <figcaption>01 / MATTER <button hidden id="motion" aria-label="暂停粒子动画"></button></figcaption>
+  </figure>
+</section>
+<script src="/public/matter.js?v={{ site.time | date: '%s' }}" defer></script>
+<section id="studio" class="portals" aria-label="工作室栏目">
+  {% for item in site.data.sections %}
+    <a href="{{ item.path }}">
+      <small>0{{ forloop.index }} / {{ item.en }}</small>
+      <h2>{{ item.name }} <span aria-hidden="true">↗</span></h2>
+      <p>{{ item.intro }}</p>
+    </a>
+  {% endfor %}
+</section>
+{% include featured.html %}

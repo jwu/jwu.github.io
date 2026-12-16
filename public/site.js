@@ -1,0 +1,55 @@
+const root = document.documentElement
+const toggle = document.querySelector('#theme')
+toggle.hidden = false
+toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark')
+toggle.addEventListener('click', () => {
+  const dark = root.dataset.theme !== 'dark'
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    toggle.querySelector('svg').animate([
+      { transform: 'rotate(-65deg) scale(.7)' },
+      { transform: 'rotate(0) scale(1)' }
+    ], { duration: 650, easing: 'ease-out' })
+  }
+  root.dataset.theme = dark ? 'dark' : 'light'
+  toggle.setAttribute('aria-pressed', dark)
+  try { localStorage.theme = root.dataset.theme } catch {}
+})
+
+const search = document.querySelector('.study input[type="search"]')
+if (search) {
+  search.closest('label').hidden = false
+  const groups = document.querySelectorAll('.featured, .series, .grid section')
+  function filterWiki() {
+    const words = search.value.toLowerCase().trim().split(/\s+/)
+    let matches = 0
+    for (const group of groups) {
+      const title = group.querySelector('h2, h3').textContent
+      let count = 0
+      for (const link of group.querySelectorAll('a')) {
+        const text = `${title} ${link.textContent} ${link.dataset.keywords}`.toLowerCase()
+        link.hidden = !words.every(word => text.includes(word))
+        if (!link.hidden) count++
+      }
+      group.hidden = !count
+      matches += count
+    }
+    document.querySelector('.archive').hidden = !document.querySelector('.grid section:not([hidden])')
+    document.querySelector('#empty').hidden = matches > 0
+  }
+  search.addEventListener('input', filterWiki)
+  window.addEventListener('pageshow', filterWiki)
+  document.addEventListener('keydown', event => {
+    if (event.isComposing) return
+    if (event.key === '/' && event.target !== search && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault()
+      search.focus()
+    }
+    if (event.key === 'Escape' && event.target === search) {
+      search.value = ''
+      filterWiki()
+      search.blur()
+    }
+  })
+}
+
+if (location.pathname === '/' && location.hash === '#wiki') location.replace('/wiki/')

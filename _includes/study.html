@@ -1,0 +1,27 @@
+{% assign form = page.study %}
+{% assign study = site.data.studies[form] %}
+<div class="study study-{{ form | default: 'article' }}">
+  <div class="study-copy">
+    {% if page.url contains '/wiki/' and page.url != '/wiki/' or page.url == '/bookmarks/' %}<a class="back" href="/wiki/">← 返回 Wiki</a>{% endif %}
+    {% if page.series %}<p class="eyebrow">一张工单的旅程 / {{ page.number }} · 文章提纲</p>{% endif %}
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.lead %}{{ page.lead | markdownify }}{% endif %}
+    {% if form == 'pages' %}
+    <label hidden>
+      <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input aria-label="搜索笔记标题和分类" placeholder="搜索笔记…" type="search">
+      <kbd>/</kbd>
+    </label>
+    {% endif %}
+    {% if page.date %}<span class="post-date">{{ page.date | date_to_string }}</span>{% endif %}
+  </div>
+  {% if study %}
+  <figure class="study-art" style="--poster:url('/public/studies/{{ form }}.webp?v=2');--night-poster:url('/public/studies/{{ form }}-dark.webp?v=2')">
+    <canvas id="matter" data-form="{{ form }}" style="width:100%;height:auto" width="600" height="500" role="img" aria-label="{{ study }}"></canvas>
+  </figure>
+  {% endif %}
+</div>
+{% if study %}
+<script src="/public/forms.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/public/matter.js?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}

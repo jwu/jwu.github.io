@@ -1,0 +1,25 @@
+<div class="tech-demo">
+  <div class="stack-terminal">
+    <div class="stack-bar"><i aria-hidden="true"></i><span>johnny@arch · ~/studio</span><button type="button" aria-label="重播演示">↻</button></div>
+    <div id="stack-screen" aria-hidden="true"></div>
+  </div>
+  <div class="stack-caption" aria-live="polite" aria-atomic="true">
+    {% for tool in group.items %}
+    <div{% unless tool.icon == 'arch.svg' %} hidden{% endunless %}>
+      <strong>{{ tool.title | escape }}</strong>
+      <small>{{ tool.category | escape }}</small>
+      <span>作者　{{ tool.author | escape }}</span>
+      <span>开发语言　{{ tool.languages | escape }}</span>
+      <p>{{ tool.description | escape }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div id="stack-menu" role="group" aria-label="悬停或点击图标播放终端演示">
+    {% for tool in group.items %}
+    <button type="button" class="technology" data-tech="{{ tool.icon | split: '.' | first }}" aria-controls="stack-screen" aria-label="演示 {{ tool.title | escape }}"{% if tool.icon == 'arch.svg' %} aria-current="true"{% endif %}>
+      <img class="tech-icon" src="/public/tech/{{ tool.icon }}" width="40" height="40" alt="">
+      {{ tool.title | escape }}
+    </button>
+    {% endfor %}
+  </div>
+</div>

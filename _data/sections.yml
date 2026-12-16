@@ -1,0 +1,16 @@
+- name: Wiki
+  path: /wiki/
+  en: NOTES
+  intro: 技术文章与课程笔记
+- name: 开发环境
+  path: /setup/
+  en: SETUP
+  intro: 桌面、编辑器与终端配置
+- name: 开发工具
+  path: /tools/
+  en: TOOLS
+  intro: 开源项目与插件
+- name: DevLog
+  path: /devlog/
+  en: PLAY
+  intro: 游戏开发日志

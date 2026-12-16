@@ -1,0 +1,26 @@
+---
+layout: default
+title: Wiki
+description: Pi + Herdr、Harness 维护、Pi 插件和 Arch Linux 配置，附课程提纲与编程笔记。
+wide: true
+study: pages
+---
+<section id="wiki">
+  {% include featured.html %}
+  {% include series.html %}
+  <div class="archive">
+    <h2>技术笔记与书签</h2>
+    <p>这里保留了早期的英文笔记。部分命令和链接可能已经过时。</p>
+  <div class="grid">
+    {% for category in site.data.wiki %}
+    <section>
+      <h3>{{ category.title }}</h3>
+      {% for link in category.links %}
+        <a data-keywords="{{ category.en | escape }} {{ link[2] | escape }}" href="{% if link[1] contains '/' %}{{ link[1] }}{% else %}/wiki/{{ link[1] }}/{% endif %}">{{ link[0] }}<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  </div>
+  <p id="empty" role="status" hidden>没有找到相关笔记，换个关键词试试。</p>
+</section>

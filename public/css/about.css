@@ -1,0 +1,34 @@
+body:has(#filaments) {isolation:isolate}
+#filaments {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.biography {max-width:34em;margin:clamp(54px,9vh,120px) auto 0;line-height:2}
+#profile img {display:block;border-radius:50%;margin:auto}
+.biography .byline,.collection-label {text-align:center;font:500 12px Plex,monospace;text-transform:uppercase;letter-spacing:.24em;color:var(--body);margin:24px 0 12px}
+.biography h1,.biography h2,#collection-title {text-align:center;letter-spacing:0;line-height:1.25}
+.biography h1 {font-size:clamp(46px,5vw,76px);margin:0 0 .75em}
+.biography section,#collection {margin-top:clamp(88px,14vh,180px)}
+.biography h2,#collection-title {font-size:clamp(32px,3.6vw,54px);margin:0 0 1em;scroll-margin-top:12vh}
+.biography p {margin:1.3em 0;text-wrap:pretty}
+.biography ul {padding:0;list-style:none}
+.biography li {position:relative;padding-left:1.4em;margin:1em 0}
+.biography li::before {content:"";position:absolute;left:0;top:.86em;width:5px;height:5px;border-radius:50%;background:var(--signal);box-shadow:0 0 9px var(--signal)}
+.biography table {display:table;width:100%;text-align:left;line-height:1.6}
+.biography :is(th,td) {border:none;border-bottom:1px solid var(--line);padding:1.1em 0}
+.biography th,.biography td:first-child {color:var(--body);font-weight:400;font-size:.86em;font-variant-numeric:tabular-nums}
+.biography table+p {text-align:center;font-size:.9em}
+#collection {max-width:1024px;margin-inline:auto;border:none;padding-top:32px}
+.collection-label::before {display:none}
+.shelf-links {justify-content:center;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px)}
+.shelf {padding-top:64px}
+.shelf + .shelf {margin-top:clamp(40px,7vw,104px)}
+.shelf h3 {justify-content:center;text-align:center;text-wrap:balance}
+.caption {text-align:center}
+@media(max-width:680px){
+  .biography {line-height:1.9}
+  .biography thead {position:absolute;clip-path:inset(50%)}
+  .biography tr,.biography td {display:block}
+  .biography td:first-child {border:0;padding-bottom:.25em}
+  .biography td+td {padding-top:0}
+  .shelf-links {justify-content:space-between}
+  .shelf {padding-top:38px}
+}
+@media print {#filaments {display:none}}

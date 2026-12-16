@@ -1,30 +1,64 @@
 ---
-layout: page
-title: About
+layout: about
+wide: true
+lead: |
+  你好，很高兴你来到这里。
+
+  我叫囧尼，一名数字艺术创作者。<br>
+  我出生于福建厦门，从事编程工作 20 多年。
+
+  我用代码做游戏、创作数字艺术，也写开发工具。<br>
+  我最近正专注于和 AI 配合进行新颖的创作。
+
+  我喜欢玩游戏、写程序、看动漫和影视剧，偶尔也读读小说。喜欢的作品都收在[我的构成](#collection)里。
+collection_gallery: true
+title: 关于我
+lang: zh-CN
+description: 我是囧尼，Johnny Wu。这里有我想做的游戏、工作经历，还有构成我的技术、游戏、动画、漫画、电视剧和配乐。
 ---
 
-<p class="message">
-  Hey there! This page is included as an example. Feel free to customize it for your own use upon downloading. Carry on!
-</p>
+<section markdown="1">
 
-In the novel, *The Strange Case of Dr. Jeykll and Mr. Hyde*, Mr. Poole is Dr. Jekyll's virtuous and loyal butler. Similarly, Poole is an upstanding and effective butler that helps you build Jekyll themes. It's made by [@mdo](https://twitter.com/mdo).
+<h2 id="我的工作方式">我的工作方式</h2>
 
-There are currently two themes built on Poole:
+我追求高效的[工作环境](/setup/)。我喜欢自己配置操作系统和编程环境，仔细挑选每天用的命令行工具。
 
-* [Hyde](http://hyde.getpoole.com)
-* [Lanyon](http://lanyon.getpoole.com)
+我正在为 AI 编写一个优雅的游戏引擎。它得小巧、启动快、性能好，架构要简单，调试起来也要方便。我希望整个引擎尽量用同一门编程语言。挑第三方库时，我也喜欢找和自己品味相近的开发者写的库。
 
-Learn more and contribute on [GitHub](https://github.com/poole).
+我想用自己的引擎和工作方式，做几款一直想玩的游戏。这注定是一段漫长的旅途……
 
-## Setup
+- 一款把动作和数值结合起来的第三人称游戏，像《怪物猎人》《黑暗之魂》《龙之信条》。
+- 一款能讲个动人故事的游戏，像《最终幻想 XII》《十三机兵防卫圈》。
+- 一款自由度很高的武侠游戏，像《侍道》那样。
+- 一款第一人称科幻射击游戏，像《泰坦陨落 2》《命运 2》。
 
-Some fun facts about the setup of this project include:
+</section>
 
-* Built for [Jekyll](http://jekyllrb.com)
-* Developed on GitHub and hosted for free on [GitHub Pages](https://pages.github.com)
-* Coded with [Sublime Text 2](http://sublimetext.com), an amazing code editor
-* Designed and developed while listening to music like [Blood Bros Trilogy](https://soundcloud.com/maddecent/sets/blood-bros-series)
+<section markdown="1">
 
-Have questions or suggestions? Feel free to [open an issue on GitHub](https://github.com/poole/issues/new) or [ask me on Twitter](https://twitter.com/mdo).
+<h2 id="我热爱的作品">我热爱的作品</h2>
 
-Thanks for reading!
+我爱科幻，尤其喜欢《BLAME!》《攻壳机动队》《新世纪福音战士》。
+
+我也爱玩硬核动作游戏，从《忍》《只狼》《忍者龙剑传》到《仁王》《街头霸王》。碰到《怪物猎人》《黑暗之魂》这样既要练动作、又能琢磨数值的游戏，我也很着迷。
+
+我喜欢《剑风传奇》《镖人》里那些神秘、奇幻、充满冒险的故事。说到中国的武侠文化，我喜欢《笑傲江湖》，也喜欢《一人之下》。
+
+</section>
+
+<section markdown="1">
+
+<h2 id="时间线">时间线</h2>
+
+| 时间 | 工作经历 |
+| --- | --- |
+| 2017 年至 2026 年 12 月 | 厦门真有趣游戏 CTO |
+| 2014 年 9 月至 2017 年 9 月 | 厦门雅基软件公司技术总监 |
+| 2013 年 9 月至 2014 年 9 月 | 厦门火盒网络联合创始人 |
+| 2011 年 12 月至 2013 年 7 月 | 厦门梦加网络技术总监 |
+| 2010 年 2 月至 2011 年 12 月 | 独立游戏开发者 |
+| 2005 年 8 月至 2009 年 11 月 | 上海育碧引擎程序员 |
+
+[在 GitHub 上关注我](https://github.com/jwu)
+
+</section>

@@ -1,0 +1,11 @@
+<span class="game-pack" data-platform="{{ item.platform }}" aria-hidden="true">
+  {% unless item.platform == 'PC' %}<span class="game-disc"></span>{% endunless %}
+  <span class="game-case">
+    <span class="case-spine"><b>{{ item.platform }}</b>{{ item.spine }}</span>
+    <span class="case-front">
+      {% if item.platform == 'PC' %}<span class="case-band">PC <i>Digital Edition</i></span>{% endif %}
+      {% if item.platform == 'PS4' %}<span class="case-band">PS4</span>{% endif %}
+      <img loading="lazy" decoding="async" src="/public/covers/{{ item.cover }}.webp" alt="" width="{{ item.width }}" height="{{ item.height }}">
+    </span>
+  </span>
+</span>

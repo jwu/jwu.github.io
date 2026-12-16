@@ -1,0 +1,28 @@
+---
+layout: default
+title: 开发工具
+description: 我维护的 Godot 模板、Herdr 侧栏、Pi 和 Neovim 插件，以及日常使用的工具。
+wide: true
+study: modules
+lead: |
+  前三组是我在 GitHub 上维护的项目和分支，最后一组是日常用的工具。想看它们怎么搭配，可以从<a href="/setup/">开发环境</a>或<a href="/wiki/pi-plugins/">我的 Pi 插件</a>开始。
+---
+<div class="directory">
+  <div class="jump">
+    {% for group in site.data.tools %}<a href="#{{ group.id }}">{{ group.title }} · {{ group.items.size }}</a>{% endfor %}
+  </div>
+  {% for group in site.data.tools %}
+    <section id="{{ group.id }}">
+      <h2>{{ group.title }}</h2>
+      <div class="catalog">
+        {% for item in group.items %}
+          <a href="{% if item[3] %}{{ item[3] }}{% else %}{{ site.author.url }}/{{ item[0] }}{% endif %}">
+            <small>{{ item[1] }} <span aria-hidden="true">↗</span></small>
+            <h3>{{ item[0] }}</h3>
+            <p>{{ item[2] }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

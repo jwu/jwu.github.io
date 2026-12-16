@@ -1,0 +1,42 @@
+- id: projects
+  title: 项目模板与工作台
+  items:
+    - [godot-template, 项目模板, Godot 4.7 的入口场景、gdUnit4 测试和一组 just 命令。新项目可以直接从跑通第一个场景开始。]
+    - [jstack, 流程模板, 从项目里抽出的角色、协作流程和规范。用 Pi 的 lead 角色分配任务、跟进结果和验收。]
+    - [herdr-sidebar-mods, Herdr 扩展, 给 Spaces 和 Agents 换一套侧栏。同时查看 Git 状态、机器负载和 Agent 消息。]
+    - [waybar-niri-windows, 个人分支, 在 Waybar 的窗口图标上显示进程树的 CPU 活动，方便从一排终端里找出正在忙的那一个。]
+- id: neovim
+  title: Neovim 插件
+  items:
+    - [gsearch.nvim, 搜索, 用 ripgrep 搜索项目，在常驻分屏里筛选、预览和跳转，来回看文件时保留搜索现场。]
+    - [win-buf-op.nvim, 窗口, 用同一组操作在编辑窗口、浮窗和缓冲区之间跳转或关闭窗口。]
+    - [searchcmp.nvim, 补全, 给搜索命令行提供补全。记得单词开头时，不用把长长的标识符敲完。]
+    - [easyhl.nvim, 高亮, 用不同颜色临时标出单词或一段文字，追踪几个变量时方便对照。]
+    - [showmarks.nvim, 标记, 把字母标记显示在行号旁，想跳回某处时不用猜当时用了哪个字母。]
+    - [trim.nvim, 个人分支, 手动清理行尾空白、文件首尾空行和多余的连续空行。]
+- id: pi
+  title: Pi 扩展与配置
+  items:
+    - [pi-config, 扩展集, 集中维护文件模糊匹配、工具结果高亮、终端进度提示和会话分屏等小功能。]
+    - [pi-herdr-agents, 协作, 把子 Agent 放进独立的 Herdr 终端，支持派发、互发消息和中途接管。]
+    - [pi-tasks, 进度, 把任务、依赖和等待确认的事项放在输入框上方，也能用 /tasks 查看。]
+    - [pi-btw, 旁支提问, 用 /btw 带着当前对话的快照开个临时分屏，问完就关，不打断主任务。]
+    - [pi-ask, 个人分支, 把澄清问题做成终端里的单选、多选或带预览的表单。源自 eko24ive/pi-ask。]
+    - [pi-filechanges, 改动, 汇总 Pi 通过 edit 和 write 修改的文件及增删行数，方便回头检查。]
+    - [pi-powerline, 界面, 重新组织输入区、面包屑、页眉和页脚，让模型、上下文与会话状态更容易找到。]
+    - [pi-webfetch, 资料, 在会话里读取网页、GitHub 链接和视频字幕，减少来回切换窗口。]
+    - [pi-media-gen, 媒体, 在 Pi 里生成图片、按参考图修改画面，或从首帧生成视频。]
+    - [pi-subagents, 协作, 把边界清楚的小任务交给独立的 Pi 进程，可从空会话开始，也能继承主会话。]
+    - [pi-agent-profiles, 共享库, 从 Markdown 读取角色定义，按项目覆盖全局设置，供多个扩展复用。]
+- id: everyday
+  title: 常用工具
+  items:
+    - [chezmoi, 配置, 用模板管理不同系统上的配置差异，应用前先查看改动。, https://www.chezmoi.io/]
+    - [Ghostty, 终端, 日常写代码的终端，也用它的进度提示看后台任务是否还在跑。, https://ghostty.org/]
+    - [ripgrep, 搜索, 在仓库里快速找字符串，也是 gsearch.nvim 的搜索引擎。, https://github.com/BurntSushi/ripgrep]
+    - [fzf, 筛选, 从文件、历史命令或其他命令输出里模糊选取一项。, https://github.com/junegunn/fzf]
+    - [Yazi, 文件, 在终端里浏览目录、预览文件和整理素材。, https://yazi-rs.github.io/]
+    - [gitui, 版本管理, 在终端里浏览差异，选择要暂存的文件和代码块。, https://github.com/gitui-org/gitui]
+    - [just, 项目命令, 给初始化、启动和检查提供固定入口，具体参数留在 justfile 里。, https://just.systems/]
+    - [Diffview, Neovim 插件, 在编辑器里并排看 Git 差异，沿文件历史追踪修改。, https://github.com/sindrets/diffview.nvim]
+    - [conform.nvim, Neovim 插件, 按文件类型调用格式化工具，和自己的清理空白快捷键配合使用。, https://github.com/stevearc/conform.nvim]

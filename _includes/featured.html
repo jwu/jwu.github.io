@@ -1,0 +1,11 @@
+<section class="featured">
+  <h2>专题文章</h2>
+  {% assign articles = site.pages | where_exp: "item", "item.featured != nil" | sort: "featured" %}
+  {% for item in articles %}
+    <a href="{{ item.url }}" data-keywords="{{ item.keywords | escape }}">
+      <span class="num">0{{ item.featured }}</span>
+      <div><strong>{{ item.title }}</strong><p>{{ item.description }}</p></div>
+      <span aria-hidden="true">→</span>
+    </a>
+  {% endfor %}
+</section>

@@ -1,0 +1,653 @@
+# Icons in public/tech
+# Neovim — neovim.io/logos/neovim-mark.svg
+# Ghostty and Herdr — application icons from their macOS bundles
+# Arch Linux and Blender — Devicon original variants (https://github.com/devicons/devicon)
+# ripgrep — custom rg monogram, see BurntSushi/ripgrep#943
+# Flecs — SanderMertens/flecs docs/img/logo_small.png
+# Git — git-scm.com/images/logos/downloads/Git-Icon-1788C.svg
+# raylib — www.raylib.com/favicon.ico
+# Pi — pi.dev/favicon.svg with site-controlled theme
+- id: tech
+  name: 技术
+  heading: 构成我的十个技术
+  items:
+    - title: "Neovim"
+      icon: neovim.svg
+      category: "代码编辑器"
+      author: "Thiago de Arruda"
+      languages: "C、Lua、Vim Script"
+      description: "以 Vim 的模态编辑为基础，用 Lua 配置快捷键、语言服务和插件。"
+    - title: "Ghostty"
+      icon: ghostty.png
+      category: "终端模拟器"
+      author: "Mitchell Hashimoto"
+      languages: "Zig、Swift"
+      description: "用 GPU 绘制终端内容，支持分屏、标签页和可配置的快捷键。"
+    - title: "Arch Linux"
+      icon: arch.svg
+      category: "操作系统"
+      author: "Judd Vinet"
+      languages: "C（pacman）、Bash（makepkg）"
+      description: "采用滚动更新的 Linux 发行版。从基础系统开始，按需安装桌面环境和开发工具。"
+    - title: "ripgrep"
+      icon: ripgrep.svg
+      category: "代码搜索"
+      author: "Andrew Gallant"
+      languages: "Rust"
+      description: "命令名是 rg。递归搜索目录中的文本，默认遵守 .gitignore 的忽略规则。"
+    - title: "Flecs"
+      icon: flecs.png
+      category: "实体组件系统"
+      author: "Sander Mertens"
+      languages: "C、C++"
+      description: "面向 C 和 C++ 的 ECS 框架。用组件描述实体的数据，再通过查询批量处理实体。"
+    - title: "Git"
+      icon: git.svg
+      category: "版本管理"
+      author: "Linus Torvalds"
+      languages: "C、Shell、Perl"
+      description: "分布式版本控制系统。每个本地仓库都能独立提交、创建分支和合并修改。"
+    - title: "raylib"
+      icon: raylib.png
+      category: "游戏开发库"
+      author: "Ramón Santamaría"
+      languages: "C"
+      description: "一个用 C 编写的轻量库，提供窗口、输入、音频和 2D、3D 绘制接口。"
+    - title: "Herdr"
+      icon: herdr.png
+      category: "终端工作台"
+      author: "Can Celik 与 Herdr 团队"
+      languages: "Rust"
+      description: "把多个终端组织在不同的工作空间里，可以同时查看多个 Agent 的工作状态。"
+    - title: "Blender"
+      icon: blender.svg
+      category: "三维创作"
+      author: "Ton Roosendaal"
+      languages: "C++、C、Python"
+      description: "从建模、雕刻和材质制作，到角色绑定、动画与渲染，都可以在同一个工程中完成。"
+    - title: "Pi"
+      icon: pi.svg
+      category: "编程助手"
+      author: "Mario Zechner"
+      languages: "TypeScript"
+      description: "在终端里读写代码、运行命令，可以通过扩展接入自定义工具和工作流程。"
+- id: g
+  name: 游戏
+  heading: 构成我的十部游戏
+  items:
+    - title: "侍道 2"
+      cover: g01
+      platform: PS2
+      spine: "WAY OF THE SAMURAI 2"
+      category: "动作冒险"
+      credit: "制作人　寺泽善德"
+      studio: "ACQUIRE"
+      released: "2003-10-09"
+      description: "一名浪人来到天原。短短几天里，帮谁、与谁为敌，甚至要不要拔刀，都会改变故事的走向。"
+      width: 512
+      height: 726
+      source: "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2/blob/master/Named_Boxarts/Way%20of%20the%20Samurai%202%20%28USA%29.png"
+    - title: "怪物猎人 2"
+      cover: g02
+      platform: PS2
+      spine: "MONSTER HUNTER 2"
+      category: "狩猎动作"
+      credit: "制作人　田中刚"
+      studio: "CAPCOM"
+      released: "2006-02-16"
+      description: "猎人从村庄出发，采集素材、狩猎大型怪物，再用素材制作装备。季节和昼夜会改变狩猎环境。"
+      width: 500
+      height: 709
+      source: "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2/blob/master/Named_Boxarts/Monster%20Hunter%202%20%28Japan%29.png"
+    - title: "装甲核心 3 寂静前线"
+      cover: g03
+      platform: PS2
+      spine: "SILENT LINE"
+      category: "机甲动作"
+      credit: "制作人　佃健一郎"
+      studio: "FromSoftware"
+      released: "2003-01-23"
+      description: "玩家驾驶自由组装的机甲，深入被称为「寂静前线」的禁区，调查失落的文明。"
+      width: 512
+      height: 729
+      source: "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2/blob/master/Named_Boxarts/Silent%20Line%20-%20Armored%20Core%20%28USA%29.png"
+    - title: "黑暗之魂"
+      cover: g04
+      platform: PS3
+      spine: "DARK SOULS"
+      category: "动作角色扮演"
+      credit: "制作人　宫崎英高"
+      studio: "FromSoftware"
+      released: "2011-09-22"
+      description: "不死人从北方的不死院出发，前往罗德兰。篝火之间看似漫长的道路，往往被一扇门或一座升降梯连在一起。"
+      width: 255
+      height: 295
+      source: "https://www.fromsoftware.jp/jp/detail.html?csm=86"
+    - title: "最终幻想 XII"
+      cover: g05-ps2
+      platform: PS2
+      spine: "FINAL FANTASY XII"
+      category: "角色扮演"
+      credit: "原案　松野泰己"
+      studio: "Square Enix"
+      released: "2006-03-16"
+      description: "在伊瓦利斯的帝国纷争中，一群旅伴踏上旅途。玩家可以为每个队员设定行动条件和优先级。"
+      width: 512
+      height: 722
+      source: "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2/blob/master/Named_Boxarts/Final%20Fantasy%20XII%20%28USA%29.png"
+    - title: "命运 2"
+      cover: g06
+      platform: PC
+      spine: "DESTINY 2"
+      category: "多人射击"
+      credit: "制作人　Jamie Carlisi"
+      studio: "Bungie"
+      released: "2017-09-06"
+      description: "守护者在太阳系各处执行任务。突袭副本把战斗、解谜和队员之间的配合放在同一场遭遇里。"
+      width: 567
+      height: 850
+      source: "https://store.steampowered.com/app/1085660/"
+    - title: "街头霸王 6"
+      cover: g07
+      platform: PC
+      spine: "STREET FIGHTER 6"
+      category: "格斗"
+      credit: "制作人　松本脩平"
+      studio: "CAPCOM"
+      released: "2023-06-02"
+      description: "对战中，进攻、防御和反击共用一条斗气槽。「环球游历」模式还能让自创角色向各位格斗家学艺。"
+      width: 567
+      height: 850
+      source: "https://store.steampowered.com/app/1364780/"
+    - title: "十三机兵防卫圈"
+      cover: g08
+      platform: PS4
+      spine: "13 SENTINELS"
+      category: "科幻冒险"
+      credit: "编剧　神谷盛治"
+      studio: "Vanillaware"
+      released: "2019-11-28"
+      description: "十三位少年的故事横跨多个时代。玩家在追想篇拼接不同视角的线索，在崩坏篇驾驶机兵迎战怪兽。"
+      width: 600
+      height: 600
+      source: "https://www.playstation.com/en-us/games/13-sentinels-aegis-rim/"
+    - title: "放浪冒险谭"
+      cover: g09
+      platform: PS1
+      spine: "VAGRANT STORY"
+      category: "动作角色扮演"
+      credit: "制作人　松野泰己"
+      studio: "Square"
+      released: "2000-02-10"
+      description: "特工阿什利进入魔都雷亚蒙德，追查一宗绑架案。战斗中可以瞄准身体部位，衔接连续攻击。"
+      width: 512
+      height: 512
+      source: "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/master/Named_Boxarts/Vagrant%20Story%20%28USA%29.png"
+    - title: "泰坦陨落 2"
+      cover: g10
+      platform: PC
+      spine: "TITANFALL 2"
+      category: "科幻射击"
+      credit: "制作人　Drew McCoy"
+      studio: "Respawn Entertainment"
+      released: "2016-10-28"
+      description: "步枪兵库珀与泰坦 BT-7274 结为搭档。关卡在铁驭的高速移动与泰坦的重装战斗之间切换。"
+      width: 567
+      height: 850
+      source: "https://store.steampowered.com/app/1237970/"
+- id: a
+  name: 动画
+  heading: 构成我的十部动画
+  items:
+    - title: "无限的未知"
+      cover: a01
+      clip: "OP · Dis-"
+      uploader: "圣斗士天矢"
+      video_source: "https://www.bilibili.com/video/BV19s41197tJ/?t=24"
+      category: "电视动画 · 科幻群像"
+      credit: "导演　谷口悟朗"
+      studio: "SUNRISE"
+      released: "1999-10-06"
+      description: "航宙学校遭遇事故，一群失去成人指挥的学生登上利维亚斯号。逃亡途中，船上的秩序一次次被改写。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/pJxd9iXvhIxIA1FRbgIMHXLGJlv.jpg"
+      scene: "https://image.tmdb.org/t/p/original/2bgj7Np0T0ye9cJ19TFuKDEqagg.jpg"
+    - title: "攻壳机动队"
+      cover: a02
+      clip: "1995 剧场版 · 新港市"
+      uploader: "KG-Area21"
+      video_source: "https://www.bilibili.com/video/BV1WV41177JX/?t=99"
+      category: "动画电影 · 科幻"
+      credit: "导演　押井守"
+      studio: "Production I.G"
+      released: "1995-11-18"
+      description: "公安九课追查黑客「傀儡师」。当记忆可以被植入、身体可以被替换，草薙素子也开始追问自己的身份。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/v5NNSikH5w7Bz8SDcqxLEwVD4wW.jpg"
+      scene: "https://image.tmdb.org/t/p/original/bnp0doEOZAzQauFbfdT3MwgfX7j.jpg"
+    - title: "宇宙骑士"
+      cover: a03
+      clip: "OP · REASON"
+      uploader: "星客默SinCmor"
+      video_source: "https://www.bilibili.com/video/BV1yy4y1F79p/?t=67"
+      category: "电视动画 · 科幻机甲"
+      credit: "导演　根岸弘"
+      studio: "龙之子制作公司"
+      released: "1992-02-18"
+      description: "神秘青年 D-Boy 能变身为宇宙骑士。他与太空骑士队一起迎击拉达姆，却必须面对曾经最亲近的人。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/xx7WqQsg6fcIFUoourEIZ1lUq2y.jpg"
+      scene: "https://image.tmdb.org/t/p/original/5Ak0J09cZ3RXel0SeASEgusNfTy.jpg"
+    - title: "机动警察"
+      cover: a04
+      clip: "1989 剧场版 · 开场"
+      uploader: "超合金苯环"
+      video_source: "https://www.bilibili.com/video/BV13t4y1F7KE/?t=259"
+      category: "动画电影 · 科幻悬疑"
+      credit: "导演　押井守"
+      studio: "I.G 龙之子、Studio DEEN"
+      released: "1989-07-15"
+      description: "东京接连发生工程机器人失控事件。特车二课从一名程序员留下的线索，追查新操作系统中的秘密。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/r7y7XdO9KCLEfsS8AZGOSKKJEbk.jpg"
+      scene: "https://image.tmdb.org/t/p/original/h1iPLE2jTWFPKdM8YIDiTgEgbAf.jpg"
+    - title: "新世纪福音战士"
+      cover: a05
+      clip: "OP · 残酷天使的行动纲领"
+      uploader: "Sallos"
+      video_source: "https://www.bilibili.com/video/BV1Qi4y1Q72a/?t=26"
+      category: "电视动画 · 科幻机甲"
+      credit: "导演　庵野秀明"
+      studio: "GAINAX、龙之子制作公司"
+      released: "1995-10-04"
+      description: "碇真嗣被父亲召到第三新东京市，驾驶初号机迎战使徒。战斗之外，他也在学习如何与人相处。"
+      width: 720
+      height: 1079
+      source: "https://image.tmdb.org/t/p/original/6WlsrH8znQOMOXGR0Dd9paxDSe7.jpg"
+      scene: "https://image.tmdb.org/t/p/original/28WvlDEKeHaNfWVizRwrz3nS6nk.jpg"
+    - title: "战斗妖精雪风"
+      cover: a06
+      clip: "OP · Engage"
+      uploader: "天野雪輝"
+      video_source: "https://www.bilibili.com/video/BV1hx411w77i/?t=37"
+      category: "OVA · 航空科幻"
+      credit: "导演　大仓雅彦"
+      studio: "GONZO"
+      released: "2002-08-28"
+      description: "在异星菲雅利，深井零与搭载人工智能的侦察机「雪风」一起执行任务，记录人类与未知敌人的战争。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/7yJ4Gf3s6hDcOCxvHve2bO2q1z0.jpg"
+      scene: "https://image.tmdb.org/t/p/original/7yJ4Gf3s6hDcOCxvHve2bO2q1z0.jpg"
+    - title: "剑风传奇"
+      cover: a07
+      clip: "1997 年版 · OP"
+      uploader: "弈芯_"
+      video_source: "https://www.bilibili.com/video/BV1Ad4y1q7yD/?t=65"
+      category: "电视动画 · 黑暗奇幻"
+      credit: "导演　高桥直人"
+      studio: "OLM"
+      released: "1997-10-08"
+      description: "佣兵格斯加入鹰之团，与格里菲斯和卡思嘉一起，在战场上寻找各自的归宿。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/qsxalXLXwGqjlxG6PXfVeXYIMeu.jpg"
+      scene: "https://image.tmdb.org/t/p/original/99Y64VK0KwyRWfaW6VdpDfPKNMo.jpg"
+    - title: "最终流放"
+      subtitle: "Last Exile"
+      cover: a08
+      clip: "OP · Cloud Age Symphony"
+      uploader: "薛定谔的葉"
+      video_source: "https://www.bilibili.com/video/BV1TmokB6E5s/?t=47"
+      category: "电视动画 · 蒸汽朋克"
+      credit: "导演　千明孝一"
+      studio: "GONZO"
+      released: "2003-04-08"
+      description: "少年克劳斯和搭档拉薇驾驶小型飞行艇送信。一次护送任务把两人带上了战舰西尔瓦娜。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/eJpGLLUoc2cYI6mxobHcmBCKHwk.jpg"
+      scene: "https://image.tmdb.org/t/p/original/okFn0UU3zsebsek5w4B4du7XHHq.jpg"
+    - title: "青之六号"
+      cover: a09
+      clip: "OVA 第一集 · 开场"
+      uploader: "起名费劲太郎"
+      video_source: "https://www.bilibili.com/video/BV1xs41167an/?t=28"
+      category: "OVA · 海洋科幻"
+      credit: "导演　前田真宏"
+      studio: "GONZO"
+      released: "1998-10-25"
+      description: "海平面上升后，人类与佐恩达克创造的海洋生物陷入战争。潜艇青之六号驶向南极，寻找冲突的源头。"
+      width: 720
+      height: 1059
+      source: "https://image.tmdb.org/t/p/original/6b9ayfqup7HNWPG8Q8oMUnpyIl0.jpg"
+      scene: "https://image.tmdb.org/t/p/original/bBEvO1p1LKZWL4Rc3dTNGJWP7Kc.jpg"
+    - title: "星际牛仔"
+      cover: a10
+      clip: "OP · Tank!"
+      uploader: "shi健忘"
+      video_source: "https://www.bilibili.com/video/BV1wU411Z79j/?t=65"
+      category: "电视动画 · 太空西部"
+      credit: "导演　渡边信一郎"
+      studio: "SUNRISE"
+      released: "1998-04-03"
+      description: "斯派克和杰特乘坐比波普号追捕悬赏犯。一次次看似独立的委托，逐渐牵出船员们各自的往事。"
+      width: 720
+      height: 1080
+      source: "https://image.tmdb.org/t/p/original/hbLDwYri1pyiEIMpICgftu7s8NE.jpg"
+      scene: "https://image.tmdb.org/t/p/original/giSQsxuWTDiYCIm63iQvfOc2bbP.jpg"
+- id: m
+  name: 漫画
+  heading: 构成我的十部漫画
+  items:
+    - title: "幽游白书"
+      cover: m01
+      category: "奇幻战斗"
+      credit: "作者　富坚义博"
+      released: "1990-12-03"
+      description: "浦饭幽助为救人意外身亡，复活后成为灵界侦探，与桑原、藏马和飞影一起处理人间的妖怪事件。"
+      width: 378
+      height: 600
+      source: "https://myanimelist.net/manga/53/Yuu%E2%98%86Yuu%E2%98%86Hakusho"
+    - title: "剑风传奇"
+      cover: m02
+      category: "黑暗奇幻"
+      credit: "作者　三浦建太郎"
+      released: "1989-08-25"
+      description: "背负烙印的剑士格斯独自追猎使徒。故事回到黄金时代，讲述他与鹰之团的相遇和决裂。"
+      width: 422
+      height: 600
+      source: "https://myanimelist.net/manga/2/Berserk"
+    - title: "来自深渊"
+      cover: m03
+      category: "奇幻冒险"
+      credit: "作者　土笔章人"
+      released: "2012-10-20"
+      description: "莉可和机器人少年雷格深入巨大的深渊，寻找母亲的踪迹。越往下走，返回地面的代价就越高。"
+      width: 422
+      height: 600
+      source: "https://myanimelist.net/manga/91941/Made_in_Abyss"
+    - title: "一人之下"
+      cover: m04
+      category: "都市奇幻"
+      credit: "作者　米二"
+      released: "2015-02-26"
+      description: "张楚岚因祖父墓地发生的怪事结识冯宝宝，逐渐接触隐藏在日常社会里的异人世界。"
+      width: 422
+      height: 600
+      source: "https://myanimelist.net/manga/111580/Yi_Ren_Zhi_Xia"
+    - title: "BLAME!"
+      cover: m05-jp10
+      category: "科幻冒险"
+      credit: "作者　贰瓶勉"
+      released: "1997-01-25"
+      description: "雾亥穿行在不断增殖的巨大建筑中，寻找拥有网络终端遗传因子的人类。"
+      width: 640
+      height: 410
+      source: "https://bookwalker.jp/de84fc4546-1e0c-4293-8b31-c00ad636eae5/"
+    - title: "关于地球的运动"
+      cover: m06
+      category: "历史剧情"
+      credit: "作者　鱼丰"
+      released: "2020-09-14"
+      description: "在一个研究地动说会遭到迫害的时代，一份份观测记录和手稿，把素未谋面的人联系起来。"
+      width: 423
+      height: 600
+      source: "https://myanimelist.net/manga/137939/Chi_Chikyuu_no_Undou_ni_Tsuite"
+    - title: "镖人"
+      cover: m07
+      category: "武侠"
+      credit: "作者　许先哲"
+      released: "2015-07-01"
+      description: "隋末，镖客刀马带着小七行走西域。一趟护送知世郎前往长安的委托，将他们卷入各方势力的争斗。"
+      width: 413
+      height: 600
+      source: "https://myanimelist.net/manga/113835/Biao_Ren"
+    - title: "灌篮高手"
+      cover: m08
+      category: "篮球运动"
+      credit: "作者　井上雄彦"
+      released: "1990-10-01"
+      description: "从没打过篮球的樱木花道加入湘北高中篮球队，从运球和抢篮板练起，与队友一起冲击全国大赛。"
+      width: 385
+      height: 600
+      source: "https://myanimelist.net/manga/51/Slam_Dunk"
+    - title: "猎人"
+      cover: m09
+      category: "奇幻冒险"
+      credit: "作者　富坚义博"
+      released: "1998-03-03"
+      description: "小杰为寻找父亲参加猎人考试，结识奇犽、酷拉皮卡和雷欧力。几个人带着不同的目标踏上旅途。"
+      width: 380
+      height: 600
+      source: "https://myanimelist.net/manga/26/Hunter_x_Hunter"
+    - title: "七龙珠"
+      cover: m10
+      category: "冒险战斗"
+      credit: "作者　鸟山明"
+      released: "1984-11-20"
+      description: "住在深山里的孙悟空遇见布尔玛，两人出发寻找七颗龙珠。旅途中，悟空不断拜师，也不断遇见新的对手。"
+      width: 383
+      height: 600
+      source: "https://myanimelist.net/manga/42/Dragon_Ball"
+- id: t
+  name: 电视剧
+  heading: 构成我的十部电视剧
+  items:
+    - title: "火线"
+      subtitle: "The Wire"
+      cover: t01
+      category: "犯罪群像"
+      credit: "主创　David Simon"
+      studio: "HBO Entertainment"
+      released: "2002-06-02"
+      description: "从巴尔的摩的一次监听调查开始，五季故事先后走进街头、港口、市政厅、学校和报社。"
+      width: 567
+      height: 850
+      source: "https://www.tvmaze.com/shows/179/the-wire"
+    - title: "浩瀚苍穹"
+      subtitle: "The Expanse"
+      cover: t02
+      category: "太空科幻"
+      credit: "主创　Mark Fergus、Hawk Ostby"
+      studio: "Alcon Television Group"
+      released: "2015-12-14"
+      description: "地球、火星与小行星带之间关系紧张。一艘失踪的飞船，让几名幸存者和一名警探卷入同一场危机。"
+      width: 567
+      height: 850
+      source: "https://www.tvmaze.com/shows/1825/the-expanse"
+    - title: "暗黑"
+      subtitle: "Dark"
+      cover: t03
+      category: "科幻悬疑"
+      credit: "主创　Baran bo Odar、Jantje Friese"
+      studio: "Wiedemann & Berg Television"
+      released: "2017-12-01"
+      description: "温登小镇发生儿童失踪案。森林里的洞穴把不同年代连在一起，也让四个家庭的秘密逐渐浮现。"
+      width: 567
+      height: 850
+      source: "https://www.tvmaze.com/shows/17861/dark"
+    - title: "异星灾变"
+      subtitle: "Raised by Wolves"
+      cover: t04
+      category: "科幻剧情"
+      credit: "主创　Aaron Guzikowski"
+      studio: "Scott Free Productions"
+      released: "2020-09-03"
+      description: "两个人造人在遥远的开普勒 22b 星球抚养人类孩子。地球上的信仰冲突，也随着幸存者来到这里。"
+      width: 573
+      height: 850
+      source: "https://www.tvmaze.com/shows/39013/raised-by-wolves"
+    - title: "信号"
+      subtitle: "시그널"
+      cover: t05
+      category: "犯罪悬疑"
+      credit: "编剧　金银姬"
+      studio: "AStory"
+      released: "2016-01-22"
+      description: "一部旧对讲机让身处两个年代的警察取得联系。他们联手调查悬案，过去的改变也会影响现在。"
+      width: 580
+      height: 838
+      source: "https://www.tvmaze.com/shows/9440/signal"
+    - title: "兄弟连"
+      subtitle: "Band of Brothers"
+      cover: t06
+      category: "战争迷你剧"
+      credit: "执行制片人　Tom Hanks、Steven Spielberg"
+      studio: "Playtone、DreamWorks Television、HBO Entertainment"
+      released: "2001-09-09"
+      description: "从训练营到诺曼底空降，再到欧洲战事结束，故事跟随美军第 101 空降师 E 连的士兵一路前行。"
+      width: 578
+      height: 850
+      source: "https://www.tvmaze.com/shows/465/band-of-brothers"
+    - title: "繁花"
+      cover: t07
+      category: "年代剧情"
+      credit: "制片人　王家卫"
+      studio: "泽东电影、腾讯企鹅影视"
+      released: "2023-12-27"
+      description: "二十世纪九十年代的上海，阿宝在生意场上成为宝总。黄河路上的饭店串起他与身边人的往来。"
+      width: 478
+      height: 850
+      source: "https://www.tvmaze.com/shows/49504/blossoms"
+    - title: "流人"
+      subtitle: "Slow Horses"
+      cover: t08
+      category: "谍战"
+      credit: "原著　Mick Herron"
+      studio: "See-Saw Films"
+      released: "2022-04-01"
+      description: "一群因工作失误被调到斯劳大楼的情报人员，在杰克逊·兰姆手下处理杂务，却总被卷入危险的行动。"
+      width: 567
+      height: 850
+      source: "https://www.tvmaze.com/shows/45039/slow-horses"
+    - title: "苦尽柑来遇见你"
+      subtitle: "폭싹 속았수다"
+      cover: t09
+      category: "家庭剧情"
+      credit: "编剧　林尚春"
+      studio: "Pan Entertainment、Baram Pictures"
+      released: "2025-03-07"
+      description: "从济州岛出发，故事跨越数十年，讲述爱纯和宽植从少年到老年，一起面对生活和家庭的变化。"
+      width: 574
+      height: 850
+      source: "https://www.tvmaze.com/shows/74399/when-life-gives-you-tangerines"
+    - title: "请回答 1988"
+      subtitle: "응답하라 1988"
+      cover: t10
+      category: "青春群像"
+      credit: "编剧　李祐汀"
+      studio: "tvN"
+      released: "2015-11-06"
+      description: "1988 年的首尔双门洞，五个一起长大的朋友住在同一条巷子里。几户人家在饭桌和院子之间分享日常。"
+      width: 600
+      height: 850
+      source: "https://www.tvmaze.com/shows/7269/answer-me-1988"
+- id: s
+  name: 配乐
+  heading: 构成我的十首配乐
+  items:
+    - title: "Pour L'Eternite (part Ⅰ)"
+      subtitle: "剑风传奇 黄金时代篇 MEMORIAL EDITION"
+      artist: "鷺巣詩郎"
+      year: 2023
+      duration: "5:18"
+      note: "最初收录在剧场版《霸王之卵》原声带末尾的附赠曲。电影正片里没有用到这个版本。"
+      cover: s01
+      width: 600
+      height: 600
+      source: "https://music.apple.com/jp/album/pour-leternite-part/1677271652?i=1677272453"
+    - title: "Journey"
+      subtitle: "命运 2"
+      artist: "Skye Lewin & Michael Salvatori feat. Kronos Quartet"
+      year: 2017
+      duration: "7:17"
+      note: "红色战争开篇，失去光能的守护者逃离陷落的最后之城。翻越群山、前往农庄的路上，响起了克罗诺斯四重奏的弦乐。"
+      cover: s02
+      width: 600
+      height: 600
+      source: "https://music.apple.com/us/album/journey-feat-kronos-quartet/1791141385?i=1791141709"
+    - title: "グレイランド事件クライマックス"
+      subtitle: "放浪冒险谭"
+      artist: "崎元仁"
+      year: 2000
+      duration: "11:52"
+      note: "序章「格雷兰事件」的配乐。阿什利潜入公爵宅邸，与西德尼对峙，随后迎来第一场飞龙战。"
+      cover: s03
+      width: 600
+      height: 600
+      source: "https://music.apple.com/jp/album/%E3%82%B0%E3%83%AC%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E4%BA%8B%E4%BB%B6%E3%82%AF%E3%83%A9%E3%82%A4%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9/647861379?i=647861893"
+    - title: "エンディング･ムービー"
+      subtitle: "最终幻想 XII"
+      artist: "崎元仁"
+      year: 2006
+      duration: "6:19"
+      note: "最终决战后的结局动画配乐。空中要塞巴哈姆特正向王都坠落，巴尔弗雷亚和芙兰留在舰上抢修引擎。"
+      cover: s04
+      width: 600
+      height: 600
+      source: "https://music.apple.com/jp/album/%E3%82%A8%E3%83%B3%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0-%E3%83%A0%E3%83%BC%E3%83%93%E3%83%BC/572844917?i=572845105"
+    - title: "-{EDGE OF THE FUTURE}"
+      subtitle: "十三机兵防卫圈"
+      artist: "崎元仁 & ベイシスケイプ"
+      year: 2020
+      duration: "6:08"
+      note: "崩坏篇最终战的配乐。十三名驾驶员在咲良高校集结，守住最后一座终端，等待系统重启。"
+      cover: s05
+      width: 600
+      height: 511
+      source: "https://music.apple.com/jp/album/edge-of-the-future/1498422453?i=1498422690"
+    - title: "霧亥"
+      subtitle: "剧场版 BLAME!"
+      artist: "菅野祐悟"
+      year: 2017
+      duration: "2:41"
+      note: "以雾亥命名的角色配乐。影片开场不久，电基渔师们遭到驱除系追击，独自穿行于都市的雾亥出现在他们面前。"
+      cover: s06
+      width: 600
+      height: 596
+      source: "https://music.apple.com/jp/album/%E9%9C%A7%E4%BA%A5/1231367790?i=1231367800"
+    - title: "A Watchful Guardian"
+      subtitle: "蝙蝠侠：黑暗骑士"
+      artist: "Hans Zimmer & James Newton Howard"
+      year: 2008
+      duration: "6:42"
+      note: "影片尾声，蝙蝠侠骑车驶入黑夜。戈登向儿子解释，为什么他们必须追捕这位守护哥谭的人。"
+      cover: s07-collector
+      width: 600
+      height: 600
+      source: "https://music.apple.com/us/album/a-watchful-guardian/302505039?i=302505092"
+    - title: "Sonata in Darkness"
+      subtitle: "新蝙蝠侠"
+      artist: "Michael Giacchino"
+      year: 2022
+      duration: "12:11"
+      note: "片尾字幕中的钢琴独奏。迈克尔·吉亚奇诺把片中几个角色的主题串成了这首近十二分钟的奏鸣曲。"
+      cover: s08
+      width: 600
+      height: 600
+      source: "https://music.apple.com/us/album/sonata-in-darkness/1612891580?i=1612898328"
+    - title: "In Memories 「A boy meets The Man」"
+      subtitle: "浪客剑心 追忆篇"
+      artist: "岩崎琢"
+      year: 1999
+      duration: "6:18"
+      note: "追忆篇的开场配乐。少年心太在山贼袭击中获救，遇见了日后为他取名「剑心」的师父比古清十郎。"
+      cover: s09
+      width: 600
+      height: 600
+      source: "https://music.apple.com/jp/album/in-memories-a-boy-meets-the-man/6832446104?i=6832446108"
+    - title: "Behind the Mask"
+      subtitle: "漫威蜘蛛侠"
+      artist: "John Paesano"
+      year: 2018
+      duration: "2:20"
+      note: "游戏原声带的收尾曲，排在《The Final Lesson》和《Responsibility》之后。曲名「面具背后」指向蜘蛛侠的另一重身份，彼得·帕克。"
+      cover: s10
+      width: 600
+      height: 600
+      source: "https://music.apple.com/us/album/behind-the-mask/1435822264?i=1435822755"

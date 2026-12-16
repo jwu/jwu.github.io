@@ -1,0 +1,7 @@
+<strong>{{ include.work.title | escape }}</strong>
+<small>{{ include.work.category | escape }}</small>
+<span class="work-credit">{{ include.work.credit | escape }}</span>
+{% if include.work.studio %}<span class="work-studio">{{ include.work.studio | escape }}</span>{% endif %}
+{% assign parts = include.work.released | split: '-' %}
+<time datetime="{{ include.work.released }}">{{ parts[0] }} 年{% if parts[1] %} {{ parts[1] | plus: 0 }} 月{% endif %}{% if parts[2] %} {{ parts[2] | plus: 0 }} 日{% endif %}</time>
+<p>{{ include.work.description | escape }}</p>

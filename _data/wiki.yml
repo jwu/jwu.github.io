@@ -1,0 +1,43 @@
+- title: 操作系统
+  en: Systems
+  icon: monitor
+  links:
+    - [Linux 基础, linux-basic, Linux basics]
+    - [Linux 文件权限, linux-permission, Linux permissions]
+    - [Mac OS X 基础, mac-basic, Mac OS X basics]
+    - [服务器配置, ex-server-config, Server configuration]
+- title: 开发工具
+  en: Developer tools
+  icon: terminal
+  links:
+    - [Git 常用命令, git-basic, Git]
+    - [MacVim 使用技巧, macvim-basic, MacVim]
+    - [GDB 调试, gdb-basic, GDB]
+- title: 游戏开发
+  en: Game development
+  icon: gamepad
+  links:
+    - [游戏开发库, gamedev-libs, Libraries]
+    - [制作工具, gamedev-tools, Tools]
+    - [推荐网站, gamedev-sites, Websites]
+    - [精选文章, gamedev-articles, Articles]
+    - [商业与发行, gamedev-business, Business]
+- title: Lua
+  en: Lua
+  icon: moon
+  links:
+    - [Lua 基础, lua-basic, Lua basics]
+    - [Lua 编程技巧, tips-in-lua, Lua tips]
+    - [LOOP 的局限, disadvantage-in-loop, Limitations of LOOP]
+- title: 命令行
+  en: Command line
+  icon: keyboard
+  links:
+    - [终端常用命令, terminal, Terminal commands]
+    - [用 iconv 转换字符编码, iconv-basic, Character conversion with iconv]
+- title: 书签
+  en: Bookmarks
+  icon: books
+  links:
+    - [文档与参考资料, /bookmarks/, Documentation and references]
+    - [其他收藏, /bookmarks/#misc, Miscellaneous links]

@@ -1,33 +1,8 @@
-# Dependencies
-markdown:         redcarpet
-pygments:         true
-
-# Permalinks
-permalink:        pretty
-
-# Setup
-title:            Johnny's Personal Wiki
-tagline:          ''
-description:      ''
-url:              http://jwu.github.com
-
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+title: 囧尼的工作室
+url: https://jwu.github.io
 author:
-  name:           'Johnny Wu'
-  url:            http://github.com/jwu
-
-# Custom vars
-version:          2.0.0
-
-github:
-  repo:           https://github.com/jwu
-
-redcarpet:
-  extensions:     [
-      "no_intra_emphasis", 
-      "fenced_code_blocks", 
-      "autolink", 
-      "strikethrough", 
-      "superscript",
-      "tables",
-      "with_toc_data",
-  ]
+  name: 囧尼
+  url: https://github.com/jwu

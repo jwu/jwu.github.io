@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{{ content }}
+{% assign lessons = site.pages | where: "series", "agent" | sort: "number" %}
+{% for lesson in lessons %}
+  {% if lesson.url == page.url %}
+    {% assign next = lessons[forloop.index] %}
+    {% if next %}<a class="next" href="{{ next.url }}">下一篇 · {{ next.title }} →</a>
+    {% else %}<a class="next" href="/wiki/">回到系列目录 →</a>{% endif %}
+  {% endif %}
+{% endfor %}
