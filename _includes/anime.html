@@ -19,7 +19,7 @@
     <div class="anime-shots" role="group" aria-label="选择动画片段">
       {% for item in group.items %}
       {% assign cut = item.cover | remove_first: 'a' %}
-      <button type="button" class="work" data-cut="{{ cut }}" data-author="{{ item.credit | split: '　' | last | escape }}" data-year="{{ item.released | slice: 0, 4 }}" aria-controls="anime-info"{% if forloop.index == 6 %} aria-current="true"{% endif %}>
+      <button type="button" class="work"{% if item.desktop_default %} data-desktop-default{% endif %} data-cut="{{ cut }}" data-author="{{ item.credit | split: '　' | last | escape }}" data-year="{{ item.released | slice: 0, 4 }}" aria-controls="anime-info"{% if forloop.index == 6 %} aria-current="true"{% endif %}>
         <img src="/public/anime/thumb{{ cut }}.webp" width="360" height="203" alt="" loading="lazy">
         <span>{{ item.title }}</span>
       </button>

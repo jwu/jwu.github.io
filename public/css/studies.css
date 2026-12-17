@@ -1,7 +1,8 @@
 .study {position:relative;isolation:isolate;margin:28px auto 42px}
 .study h1 {font-size:clamp(40px,5vw,72px);line-height:1.2;letter-spacing:-.035em;margin:0}
 .study-copy p {font-size:clamp(16px,1.32vw,19px);line-height:1.85;color:var(--body);margin:16px 0 0}
-.study-copy p a {text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.study-copy p a {text-decoration:underline;text-underline-offset:4px;color:var(--signal)}
+.study-copy p a:hover {color:var(--signal-hover)}
 .study-art {margin:0;position:relative}
 .study-art #matter {position:absolute;inset:0;height:100%!important;aspect-ratio:auto;background-size:100% 100%}
 .study-art #matter:not(.ready) {background-image:var(--poster)}

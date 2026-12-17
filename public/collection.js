@@ -18,6 +18,7 @@
   addEventListener('resize', markSection)
   markSection()
 
+  const mobile = matchMedia('(max-width:767px)')
   const music = document.querySelector('#shelf-s')
   const albums = [...music.querySelectorAll('.work')]
   const panel = music.querySelector('.track-panel')
@@ -58,7 +59,9 @@
     album.addEventListener('pointermove', event => {
       if (event.pointerType === 'mouse') selectTrack(i)
     })
-    album.addEventListener('focus', () => selectTrack(i))
+    album.addEventListener('focus', () => {
+      if (album.matches(':focus-visible')) selectTrack(i)
+    })
     album.addEventListener('click', () => selectTrack(i, true))
     album.addEventListener('keydown', event => {
       if (!['ArrowLeft','ArrowRight'].includes(event.key)) return
@@ -71,10 +74,10 @@
     button.onclick = () => selectTrack(selected + Number(button.dataset.track), true)
   })
   music.classList.add('albums')
-  selectTrack(0)
+  const defaultTrack = albums.findIndex(album => album.parentElement.hasAttribute('data-desktop-default'))
+  selectTrack(mobile.matches || defaultTrack < 0 ? 0 : defaultTrack)
   panel.hidden = false
 
-  let active
   const film = document.querySelector('#shelf-t')
   const gate = film.querySelector('.film-window')
   for (const row of gate.querySelectorAll('ol')) {
@@ -103,32 +106,54 @@
   }
 
   const notes = new Map()
-  function dismiss() {
-    if (!active) return
-    active.classList.remove('show-detail')
-    notes.get(active).classList.remove('show-detail')
-    active = null
+  const games = document.querySelector('#shelf-g')
+  const selections = new Map()
+
+  function pairStart(item) {
+    return item.matches(':nth-child(odd)') ? item : item.previousElementSibling
+  }
+
+  function groupFor(item) {
+    const shelf = item.closest('.shelf')
+    return mobile.matches && shelf === games ? pairStart(item) : shelf
   }
 
   function describe(item) {
-    if (active === item) return
-    dismiss()
-    active = item
+    const previous = selections.get(groupFor(item))
+    const shelf = item.closest('.shelf')
+    selections.set(shelf, item)
+    if (shelf === games) selections.set(pairStart(item), item)
+    if (previous === item) return
+    update(previous)
+    update(item)
+  }
+
+  function update(item) {
     const detail = notes.get(item)
+    const visible = selections.get(groupFor(item)) === item
+    item.classList.toggle('show-detail', visible)
+    if (film.contains(item)) detail.classList.toggle('show-detail', visible)
+    if (visible) position(item, detail)
+  }
+
+  function layout() {
+    for (const item of notes.keys()) update(item)
+  }
+
+  function position(item, detail) {
     const isFilm = film.contains(item)
     const rect = item.getBoundingClientRect()
     const bounds = (isFilm ? gate : item.parentElement).getBoundingClientRect()
-    if (isFilm) detail.classList.add('show-detail')
     const origin = isFilm ? film.getBoundingClientRect() : rect
     const width = document.documentElement.clientWidth
-    item.classList.add('show-detail')
-    if (matchMedia('(max-width:767px)').matches) {
+    if (mobile.matches) {
       // On phones the two adjacent covers share a space beneath their row.
       let edge = bounds.bottom
       if (isFilm || item.closest('#shelf-m')) edge += 18
       else {
-        const pair = item.matches(':nth-child(odd)') ? item.nextElementSibling : item.previousElementSibling
-        edge = Math.max(rect.bottom, pair.getBoundingClientRect().bottom) + 18
+        const first = pairStart(item)
+        const second = first.nextElementSibling || first
+        edge = Math.max(first.getBoundingClientRect().bottom, second.getBoundingClientRect().bottom) + 18
       }
       detail.style.width = bounds.width + 'px'
       detail.style.left = bounds.left - origin.left + 'px'
@@ -143,8 +168,8 @@
     detail.style.width = noteWidth + 'px'
     detail.style.left = x - origin.left + 'px'
     const height = detail.offsetHeight
-    const top = Math.max(bounds.top, links[0].parentElement.offsetHeight + 18)
-    const bottom = Math.min(bounds.bottom, innerHeight - 16) - height
+    const top = bounds.top
+    const bottom = bounds.bottom - height
     const center = rect.top + (rect.height - height) / 2
     detail.style.top = Math.max(top, Math.min(center, bottom)) - origin.top + 'px'
   }
@@ -156,22 +181,21 @@
     item.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') describe(item)
     })
-    item.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'touch' && active === item) dismiss()
-    })
-    item.addEventListener('focusin', () => describe(item))
-    item.addEventListener('focusout', event => {
-      if (active === item && !item.contains(event.relatedTarget)) dismiss()
+    item.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) describe(item)
     })
     item.addEventListener('click', event => {
       if (event.target.closest('.work')) describe(item)
     })
+    const shelf = item.closest('.shelf')
+    if (!selections.has(shelf) || (!mobile.matches && item.hasAttribute('data-desktop-default'))) {
+      selections.set(shelf, item)
+    }
+    if (shelf === games && pairStart(item) === item) selections.set(item, item)
   }
-  document.addEventListener('pointerdown', event => {
-    if (active && !active.contains(event.target)) dismiss()
-  })
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') dismiss()
-  })
-  addEventListener('resize', dismiss)
+  layout()
+  const observer = new ResizeObserver(layout)
+  for (const shelf of [games, film, document.querySelector('#shelf-m')]) observer.observe(shelf)
+  addEventListener('resize', layout)
+  document.fonts.ready.then(layout)
 })()

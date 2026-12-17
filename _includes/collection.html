@@ -17,7 +17,7 @@
     {% for item in group.items %}
       {% if group.id == 't' and forloop.index == 6 %}</ol><ol start="6">{% endif %}
       {% assign detail_id = item.cover | prepend: 'detail-' %}
-      <li>
+      <li{% if item.desktop_default %} data-desktop-default{% endif %}>
         <button type="button" class="work" {% if item.artist %}data-artist="{{ item.artist | escape }}" data-year="{{ item.year }}" data-duration="{{ item.duration }}" data-note="{{ item.note | escape }}" data-source="{{ item.source | escape }}" aria-controls="track-info"{% else %}aria-describedby="{{ detail_id }}"{% endif %}>
           {% if item.platform %}
           {% include game-case.html %}

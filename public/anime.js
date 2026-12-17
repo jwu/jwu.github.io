@@ -72,7 +72,9 @@
 
   shots.forEach((shot, i) => {
     shot.onpointerenter = event => { if (event.pointerType === 'mouse') play(shot) }
-    shot.onfocus = () => play(shot)
+    shot.onfocus = () => {
+      if (shot.matches(':focus-visible')) play(shot)
+    }
     shot.onclick = () => play(shot, true)
     shot.onkeydown = event => {
       if (!['ArrowLeft','ArrowRight'].includes(event.key)) return
@@ -148,5 +150,8 @@
     sync()
   }).observe(screen)
   reduced.onchange = stop
-  select(shots.find(shot => shot.hasAttribute('aria-current')))
+  const initial = shots.find(shot => shot.hasAttribute('aria-current'))
+  const desktop = shots.find(shot => shot.hasAttribute('data-desktop-default'))
+  initial.removeAttribute('aria-current')
+  select(matchMedia('(max-width:767px)').matches ? initial : desktop || initial)
 })()

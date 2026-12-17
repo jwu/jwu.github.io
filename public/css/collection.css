@@ -1,4 +1,5 @@
 #collection {border-top:1px solid var(--line);margin-top:72px;padding-top:50px}
+#collection button,#collection .shelf-links a,#collection .echo {-webkit-tap-highlight-color:transparent}
 .collection-label {font:500 12px Plex,monospace;letter-spacing:.06em;color:var(--muted)}
 .collection-label {margin:0 0 14px}
 .collection-label::before {content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--signal);margin-right:10px}
@@ -41,7 +42,7 @@
   .item-detail small {margin-top:0}
   .item-detail p {margin-top:6px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .show-detail .item-detail {animation:detail-in .18s ease-out}
   @keyframes detail-in {from {opacity:0;transform:translateY(4px)}}
 }
@@ -160,7 +161,10 @@
 @media(prefers-reduced-motion:no-preference) {
   #shelf-t .rolling li {animation:film-roll 80s linear calc((var(--slot) + .85) * -16s) infinite}
   #shelf-t .rolling:first-child li {animation-direction:reverse;animation-delay:calc((4.8 - var(--slot)) * -16s)}
-  #shelf-t .rolling:has(.show-detail) li {animation-play-state:paused}
+  #shelf-t .rolling:has(:focus-visible) li {animation-play-state:paused}
+  @media (hover:hover) {
+    #shelf-t .rolling:hover li {animation-play-state:paused}
+  }
   @keyframes film-roll {from {transform:translateX(-50%)} to {transform:translateX(450%)}}
 }
 #shelf-t :is(li,.echo)::before,#shelf-t :is(li,.echo)::after {
@@ -289,7 +293,6 @@
   --large:calc(.34 * var(--strip));
   display:flex;align-items:center;gap:var(--gap);overflow-x:auto;
   height:calc(var(--large) + 32px);padding:20px 0 12px;
-  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
 }
 #shelf-s.albums li {flex:0 0 calc(var(--share,.1) * var(--strip));width:auto;margin:0}
 .albums .work {position:relative;display:grid;align-items:end;height:var(--large);padding:0}

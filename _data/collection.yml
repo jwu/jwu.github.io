@@ -101,6 +101,7 @@
       source: "https://github.com/libretro-thumbnails/Sony_-_PlayStation_2/blob/master/Named_Boxarts/Monster%20Hunter%202%20%28Japan%29.png"
     - title: "装甲核心 3 寂静前线"
       cover: g03
+      desktop_default: true
       platform: PS2
       spine: "SILENT LINE"
       category: "机甲动作"
@@ -201,6 +202,7 @@
   items:
     - title: "无限的未知"
       cover: a01
+      desktop_default: true
       clip: "OP · Dis-"
       uploader: "圣斗士天矢"
       video_source: "https://www.bilibili.com/video/BV19s41197tJ/?t=24"
@@ -355,6 +357,7 @@
       source: "https://myanimelist.net/manga/53/Yuu%E2%98%86Yuu%E2%98%86Hakusho"
     - title: "剑风传奇"
       cover: m02
+      desktop_default: true
       category: "黑暗奇幻"
       credit: "作者　三浦建太郎"
       released: "1989-08-25"
@@ -452,6 +455,7 @@
     - title: "浩瀚苍穹"
       subtitle: "The Expanse"
       cover: t02
+      desktop_default: true
       category: "太空科幻"
       credit: "主创　Mark Fergus、Hawk Ostby"
       studio: "Alcon Television Group"
@@ -578,6 +582,7 @@
       duration: "11:52"
       note: "序章「格雷兰事件」的配乐。阿什利潜入公爵宅邸，与西德尼对峙，随后迎来第一场飞龙战。"
       cover: s03
+      desktop_default: true
       width: 600
       height: 600
       source: "https://music.apple.com/jp/album/%E3%82%B0%E3%83%AC%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E4%BA%8B%E4%BB%B6%E3%82%AF%E3%83%A9%E3%82%A4%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9/647861379?i=647861893"
