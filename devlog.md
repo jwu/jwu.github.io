@@ -2,7 +2,7 @@
 layout: page
 study: terrain
 lead: 从 Godot 的第一个空场景开始，记录做游戏时的实验和取舍。
-title: DevLog
+title: 开发日志
 lang: zh-CN
 description: 从 Godot 入口场景开始，记录游戏开发里的具体取舍。
 ---
@@ -32,4 +32,4 @@ just play
 
 如果游戏以后改用 `Node2D` 做入口，这条测试也得跟着改。它记录的是这个模板当前的选择。
 
-[读这条测试 ↗](https://github.com/jwu/godot-template/blob/main/game/tests/unit/main_test.gd)
+[读这条测试](https://github.com/jwu/godot-template/blob/main/game/tests/unit/main_test.gd)

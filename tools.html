@@ -17,7 +17,7 @@ lead: |
       <div class="catalog">
         {% for item in group.items %}
           <a href="{% if item[3] %}{{ item[3] }}{% else %}{{ site.author.url }}/{{ item[0] }}{% endif %}">
-            <small>{{ item[1] }} <span aria-hidden="true">↗</span></small>
+            <small>{{ item[1] }}</small>
             <h3>{{ item[0] }}</h3>
             <p>{{ item[2] }}</p>
           </a>

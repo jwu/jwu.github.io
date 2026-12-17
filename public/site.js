@@ -1,3 +1,11 @@
+const siteHost = new URL(document.currentScript.dataset.siteUrl, location.href).hostname
+for (const link of document.links) {
+  if (['http:', 'https:'].includes(link.protocol) &&
+      link.hostname !== location.hostname && link.hostname !== siteHost) {
+    link.classList.add('external')
+  }
+}
+
 const root = document.documentElement
 const toggle = document.querySelector('#theme')
 toggle.hidden = false

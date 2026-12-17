@@ -10,23 +10,54 @@ description: 嗨，我叫囧尼，一名数字艺术创作者。我用代码做�
     <h1>Johnny Wu</h1>
     <p class="intro">嗨，我叫囧尼，一名数字艺术创作者。<br>我用代码做游戏、创作数字艺术，也写开发工具。<br>我最近正专注于和 AI 配合进行新颖的创作，<span>请关注我~</span></p>
     <div class="actions">
-      <a class="primary" href="/about/">关于我 <span>↗</span></a>
-      <a href="{{ site.author.url }}">GitHub <span>↗</span></a>
+      <a class="primary" href="/about/">关于我</a>
+      <a class="social" href="{{ site.author.url }}" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      <a class="social" href="mailto:karasaya@gmail.com" aria-label="发送邮件至 karasaya@gmail.com" title="karasaya@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1.5" y="4" width="21" height="16" rx="2.5"/>
+            <path d="m2 6 10 7 10-7"/>
+          </g>
+        </svg>
+      </a>
     </div>
   </div>
   <figure class="sculpture">
     <canvas id="matter" style="width:100%;height:auto" width="600" height="500" role="img" aria-label="悬浮的粒子球，表面缓慢起伏，高光沿曲面流动"></canvas>
-    <figcaption>01 / MATTER <button hidden id="motion" aria-label="暂停粒子动画"></button></figcaption>
+    <figcaption><button hidden id="motion" aria-label="暂停粒子动画"></button></figcaption>
   </figure>
 </section>
 <script src="/public/matter.js?v={{ site.time | date: '%s' }}" defer></script>
-<section id="studio" class="portals" aria-label="工作室栏目">
+<section id="studio" class="portals" aria-label="工坊栏目">
   {% for item in site.data.sections %}
     <a href="{{ item.path }}">
-      <small>0{{ forloop.index }} / {{ item.en }}</small>
-      <h2>{{ item.name }} <span aria-hidden="true">↗</span></h2>
+      <h2>{{ item.name }}</h2>
       <p>{{ item.intro }}</p>
     </a>
   {% endfor %}
 </section>
-{% include featured.html %}
+{% assign news_count = 0 %}
+{% capture news_items %}
+  {% for item in site.data.news %}
+    {% unless item.verified_public == true and site.data.news_repos contains item.repo %}{% continue %}{% endunless %}
+    <div class="update">
+      <time datetime="{{ item.date }}">{{ item.date }}</time>
+      <div>
+        <h3><a href="https://github.com/{{ item.repo | escape }}/releases/tag/{{ item.tag | url_encode }}">{{ item.title | escape }}</a></h3>
+        <p>{{ item.summary | escape }}</p>
+      </div>
+    </div>
+    {% assign news_count = news_count | plus: 1 %}
+    {% if news_count == 5 %}{% break %}{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if news_count > 0 %}
+<section id="news" class="news" aria-labelledby="news-title">
+  <h2 id="news-title">新闻</h2>
+  {{ news_items }}
+</section>
+{% endif %}

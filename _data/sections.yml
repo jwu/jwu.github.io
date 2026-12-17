@@ -1,4 +1,4 @@
-- name: Wiki
+- name: 博客
   path: /wiki/
   en: NOTES
   intro: 技术文章与课程笔记
@@ -10,7 +10,8 @@
   path: /tools/
   en: TOOLS
   intro: 开源项目与插件
-- name: DevLog
+- name: 开发日志
   path: /devlog/
   en: PLAY
-  intro: 游戏开发日志
+  intro: 用 Godot 做游戏的实验与取舍
+  nav: false

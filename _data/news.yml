@@ -1,0 +1,26 @@
+# 仅收录匿名访问 GitHub API 确认为 public 的仓库及其已发布版本。
+# 核验后才设置 verified_public。不要将私有仓库的信息写入此文件。
+- date: "2026-12-17"
+  title: pi-webfetch v3.1.0
+  summary: 抓取网页时可以直接发起 HTTP 请求，也可以按域名复用 Chrome 的登录状态。
+  repo: jwu/pi-webfetch
+  tag: v3.1.0
+  verified_public: true
+- date: "2026-12-15"
+  title: pi-herdr-agents v0.13.3
+  summary: Pi 启动时先接收消息，再检查已关闭的终端。即使终端列表加载慢，也能及时收信。
+  repo: jwu/pi-herdr-agents
+  tag: v0.13.3
+  verified_public: true
+- date: "2026-12-14"
+  title: pi-powerline v0.11.4
+  summary: 修复了欢迎页上扩展数量与列表不一致的问题，两者现在使用相同的过滤规则。
+  repo: jwu/pi-powerline
+  tag: v0.11.4
+  verified_public: true
+- date: "2026-12-14"
+  title: pi-tasks v0.3.5
+  summary: 等待答复的任务可以直接移回待办列表，同时撤下原来的提问。
+  repo: jwu/pi-tasks
+  tag: v0.3.5
+  verified_public: true

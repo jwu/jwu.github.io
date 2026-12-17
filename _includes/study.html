@@ -2,7 +2,7 @@
 {% assign study = site.data.studies[form] %}
 <div class="study study-{{ form | default: 'article' }}">
   <div class="study-copy">
-    {% if page.url contains '/wiki/' and page.url != '/wiki/' or page.url == '/bookmarks/' %}<a class="back" href="/wiki/">← 返回 Wiki</a>{% endif %}
+    {% if page.url contains '/wiki/' and page.url != '/wiki/' or page.url == '/bookmarks/' %}<a class="back" href="/wiki/">返回博客</a>{% endif %}
     {% if page.series %}<p class="eyebrow">一张工单的旅程 / {{ page.number }} · 文章提纲</p>{% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.lead %}{{ page.lead | markdownify }}{% endif %}

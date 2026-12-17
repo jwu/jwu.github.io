@@ -78,4 +78,4 @@ chezmoi diff --include=files
 
 这条命令只展示文件变化。完整仓库还包含装机脚本，整套应用前请单独检查脚本和平台条件。
 
-[浏览我的 dotfiles ↗](https://github.com/jwu/dotfiles)
+[浏览我的 dotfiles](https://github.com/jwu/dotfiles)

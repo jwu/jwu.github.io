@@ -1,5 +1,5 @@
 <section class="series">
-  <p class="eyebrow">Wiki / 系列提纲</p>
+  <p class="eyebrow">博客 / 系列提纲</p>
   <h2>一张工单的旅程</h2>
   <p>AI Agent 时代的游戏项目协作。先搭好自己的工作台，再跟着一项游戏需求走到试玩验收。</p>
   {% assign lessons = site.pages | where: "series", "agent" | sort: "number" %}
@@ -8,7 +8,6 @@
       <span class="num">{{ lesson.number }}</span>
       <strong>{{ lesson.title }}</strong>
       <span class="topic">{{ lesson.topic }}</span>
-      <span aria-hidden="true">→</span>
     </a>
   {% endfor %}
 </section>

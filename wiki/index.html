@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Wiki
+title: 博客
 description: Pi + Herdr、Harness 维护、Pi 插件和 Arch Linux 配置，附课程提纲与编程笔记。
 wide: true
 study: pages
@@ -16,7 +16,7 @@ study: pages
     <section>
       <h3>{{ category.title }}</h3>
       {% for link in category.links %}
-        <a data-keywords="{{ category.en | escape }} {{ link[2] | escape }}" href="{% if link[1] contains '/' %}{{ link[1] }}{% else %}/wiki/{{ link[1] }}/{% endif %}">{{ link[0] }}<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a data-keywords="{{ category.en | escape }} {{ link[2] | escape }}" href="{% if link[1] contains '/' %}{{ link[1] }}{% else %}/wiki/{{ link[1] }}/{% endif %}">{{ link[0] }}</a>
       {% endfor %}
     </section>
     {% endfor %}

@@ -22,8 +22,8 @@ a {color:inherit;text-decoration:none}
 a:hover,nav [aria-current],h1 span,.hello,.back,article a {color:var(--accent)}
 :focus-visible {outline:3px solid var(--accent);outline-offset:3px}
 svg {fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
-header,nav,.brand,.hero,.actions,.actions a,.toolbar,label,.grid a,h3,footer,.hello {display:flex;align-items:center}
-header,.hero,.toolbar,.grid a,footer {justify-content:space-between}
+header,nav,.brand,.hero,.actions,.actions a,.toolbar,label,.grid a,h3,.hello {display:flex;align-items:center}
+header,.hero,.toolbar,.grid a {justify-content:space-between}
 header {height:88px}
 .brand {font-size:19px;font-weight:650;letter-spacing:.01em;gap:11px}
 nav {gap:34px;font-size:15px;font-weight:450}
@@ -49,9 +49,8 @@ kbd {font:500 13px Plex,monospace;border:1px solid var(--line);border-radius:4px
 h3 {font-size:21px;letter-spacing:-.035em;gap:13px;margin-bottom:14px}
 .grid a {color:var(--body);padding:10px 0;font-size:16px;font-weight:500}
 .grid a+a {border-top:1px solid var(--soft)}
-.grid svg {width:16px;color:var(--muted)}
-.grid a:hover,.grid a:hover svg {color:var(--accent)}
-footer.wrap {border-top:1px solid var(--line);margin-top:64px;padding:26px 0 40px;color:var(--body);font-size:14px}
+.grid a:hover {color:var(--accent)}
+main.wrap {padding-bottom:clamp(40px,6vw,72px)}
 article {max-width:780px;margin:50px auto;overflow-wrap:anywhere;font-size:18px;line-height:1.75;min-height:50vh}
 article h1 {font-size:clamp(36px,5vw,56px);margin:30px 0}
 h2 {font-size:34px}
@@ -73,7 +72,12 @@ pre code {font-size:inherit}
 .portals a,.catalog a,.series {border:1px solid var(--line);background:var(--card);border-radius:6px;padding:24px}
 
 .portals h2,.catalog h3 {display:block;margin:12px 0;font-size:22px;overflow-wrap:anywhere}
-.portals span,.catalog span {float:right;color:var(--accent)}
+a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
+  content:"";display:inline-block;width:.88em;height:.88em;margin-inline-start:.32em;vertical-align:-.06em;
+  background-color:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.catalog a small::after {float:right}
 .portals p,.catalog p,.series p,.directory>p,.archive p {color:var(--body);margin:0;line-height:1.8}
 .portals p,.catalog p {font-size:15px}
 .directory {margin-top:50px}
@@ -90,14 +94,13 @@ pre code {font-size:inherit}
 .jump a:hover {border-color:var(--accent);text-decoration:none}
 .featured {margin-bottom:46px}
 .featured h2 {margin-bottom:18px}
-.featured a {display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.featured a {display:grid;grid-template-columns:32px 1fr;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
 .featured strong {font-size:21px;font-weight:550}
 .featured p {margin:5px 0 0;color:var(--body)}
-.featured a>span:last-child {color:var(--accent);font-size:22px}
 .series {padding:32px}
 .series h2 {margin-bottom:12px}
 .series p+a {margin-top:22px}
-.series a {display:grid;align-items:center;grid-template-columns:35px 1fr auto auto;gap:16px;border-top:1px solid var(--line);padding:17px 0}
+.series a {display:grid;align-items:center;grid-template-columns:35px 1fr auto;gap:16px;border-top:1px solid var(--line);padding:17px 0}
 .series a:last-child {padding-bottom:0}
 .topic {color:var(--body);font-size:14px}
 .num,.eyebrow {font:500 15px/1.6 Plex,monospace}
@@ -118,11 +121,11 @@ article div[lang=zh-CN] :is(ul,ol) {padding-left:1.4em}
 @media(max-width:760px){
   header {height:auto;flex-wrap:wrap;padding-top:14px}
   nav {width:100%;gap:0;justify-content:space-between;font-size:14px;padding:4px 0 9px}
-  .featured a {grid-template-columns:20px 1fr auto;gap:12px;padding:17px 0}
+  .featured a {grid-template-columns:20px 1fr;gap:12px;padding:17px 0}
   .featured strong {font-size:18px}
   .featured p {font-size:14px}
   .series {padding:20px}
-  .series a {grid-template-columns:24px 1fr auto;gap:10px;font-size:15px}
+  .series a {grid-template-columns:24px 1fr;gap:10px;font-size:15px}
   .topic {display:none}
   .series h2 {font-size:26px}
 
@@ -159,15 +162,17 @@ article div[lang=zh-CN] :is(ul,ol) {padding-left:1.4em}
 .brand svg {width:38px;height:38px;color:var(--signal)}
 .hero {position:relative;min-height:490px;height:clamp(490px,43vw,630px)}
 .identity {position:relative;z-index:1;pointer-events:none}
-.hello,.portals small,figcaption {font:500 12px/1.5 DM,sans-serif;letter-spacing:.055em}
+.hello {font:500 12px/1.5 DM,sans-serif;letter-spacing:.055em}
 .hello {margin:0 0 23px;gap:12px}
 .hello::before {content:'';width:7px;height:7px;border-radius:50%;background:var(--signal)}
 .hero h1 {font-weight:590;font-size:clamp(70px,7.45vw,104px);line-height:1.04;letter-spacing:-.055em;margin-left:-.045em}
 .intro {max-width:46vw;font-size:clamp(16px,1.34vw,19px);line-height:1.75;color:var(--body);margin:23px 0 33px}
 .intro span {display:inline-block;white-space:nowrap}
-.actions {gap:12px}
+.actions {display:grid;grid-template-columns:repeat(auto-fill,46px);gap:12px;justify-items:start}
+.actions .primary {grid-column:1 / -1}
 .actions a {pointer-events:auto;gap:14px;padding:11px 23px;border-radius:10px;border:1px solid currentColor;font-size:15px;font-weight:500;transition:opacity .35s}
-.actions span {font:18px system-ui}
+.actions a.social {justify-content:center;width:46px;height:46px;padding:0;border:0}
+.actions .social svg {width:26px;height:26px;fill:currentColor;stroke:none}
 .actions a:hover {opacity:.75}
 .actions .primary:hover {opacity:1;background:var(--signal-hover);border-color:var(--signal-hover)}
 .actions .primary {color:var(--on-signal);background:var(--signal);border-color:var(--signal)}
@@ -182,22 +187,30 @@ figcaption {display:flex;align-items:center;position:absolute;bottom:3%;right:5.
 #motion:hover {border-color:currentColor}
 #motion::after {content:'';border:5px solid transparent;border-left:7px solid currentColor;margin-right:-8px}
 #motion[data-playing=true]::after {border:0;border-inline:2px solid;width:3px;height:10px;margin:0}
-.portals {gap:0;padding:22px 0 76px}
+.portals {grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:22px 0 76px}
 .portals a {background:transparent;position:relative;padding:25px 10% 24px 0;border:0;border-top:1px solid var(--line);border-radius:0;transition:background .4s}
 .portals a::before {content:'';position:absolute;inset:-1px 0 auto;height:1px;transform-origin:left;transform:scaleX(.065);background:var(--ink);transition:transform .55s}
 .portals a:is(:hover,:focus-visible)::before {transform:scaleX(1)}
-.portals small {color:var(--muted)}
-.portals h2 {font-size:clamp(23px,2vw,30px);font-weight:550;margin:21px 0 9px}
-.portals span {font:20px system-ui;transition:transform .5s}
-.portals a:hover span {transform:translate(3px,-3px)}
+.portals h2 {font-size:clamp(23px,2vw,30px);font-weight:550;margin:0 0 9px}
 .portals p {color:var(--muted)}
-.featured h2 {font-size:25px;font-weight:550}
+.featured h2,.news h2 {font-size:25px;font-weight:550}
+.news h2 {margin-bottom:18px}
+.update {display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.update time {color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;padding-top:4px}
+.update h3 {margin:0;font-size:20px;font-weight:550}
+.update a:hover {text-decoration:underline;text-underline-offset:5px}
+.update p {margin:5px 0 0;color:var(--body)}
+@media(max-width:760px){
+  .update {grid-template-columns:1fr;gap:5px;padding:17px 0}
+  .update time {padding:0;font-size:13px}
+  .update h3 {font-size:18px}
+  .update p {font-size:14px}
+}
 .featured a:hover strong {text-decoration:underline;text-underline-offset:5px}
 @media(max-width:1000px){
   .hero {height:49vw;min-height:440px}
   .hero h1 {font-size:7.8vw}
   .intro {font-size:15px}
-  .portals {grid-template-columns:repeat(4,1fr)}
   .portals p {font-size:13px}
   .portals h2 {font-size:20px}
 }
@@ -212,19 +225,18 @@ figcaption {display:flex;align-items:center;position:absolute;bottom:3%;right:5.
   figcaption {bottom:0}
   .portals {grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 0 48px}
   .portals a {padding:18px 12px 22px 0}
-  .portals h2 {margin:12px 0 6px}
-  .portals small {font-size:10px}
+  .portals h2 {margin-bottom:6px}
 }
 @media (prefers-reduced-motion:no-preference) {
   :root {--fade:color .82s ease-in-out, background-color .82s ease-in-out, border-color .82s ease-in-out}
-  body, .brand svg, #theme, .hello, .hello::before, .intro, .portals :is(p,small),
-  figcaption, #motion:not(:hover), footer, .featured :is(p,span), .series, .series :is(a,p,span),
-  .directory p, .catalog a, .catalog :is(p,small), .jump a, .grid :is(section,a,svg),
+  body, .brand svg, #theme, .hello, .hello::before, .intro, .portals p,
+  figcaption, #motion:not(:hover), .featured :is(p,span), .series, .series :is(a,p,span),
+  .directory p, .catalog a, .catalog :is(p,small), .jump a, .grid :is(section,a),
   article :is(a,pre,code,td,th), label, kbd, .num, .eyebrow, .archive p {
     transition:var(--fade);
   }
   .actions a {transition:var(--fade),opacity .35s}
-  .portals a::before, .portals span {transition:var(--fade),transform .55s}
+  .portals a::before {transition:var(--fade),transform .55s}
   #matter:not(.ready) {transition:background-image .82s ease-in-out}
   #motion:hover {transition:color .82s ease-in-out}
 }

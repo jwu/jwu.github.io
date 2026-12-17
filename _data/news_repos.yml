@@ -1,0 +1,19 @@
+# 允许在首页播报的公开仓库，按 owner/repo 精确匹配。清空时使用 []。
+- jwu/pi-webfetch
+- jwu/dotfiles
+- jwu/pi-herdr-agents
+- jwu/pi-media-gen
+- jwu/pi-config
+- jwu/pi-powerline
+- jwu/pi-tasks
+- jwu/jstack
+- jwu/godot-template
+- jwu/herdr-sidebar-mods
+- jwu/pi-subagents
+- jwu/pi-agent-profiles
+- jwu/pi-filechanges
+- jwu/pi-btw
+- jwu/obsidian-vault-template
+- jwu/waybar-niri-windows
+- jwu/searchcmp.nvim
+- jwu/easyhl.nvim
