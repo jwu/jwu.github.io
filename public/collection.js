@@ -22,7 +22,36 @@
   const music = document.querySelector('#shelf-s')
   const albums = [...music.querySelectorAll('.work')]
   const panel = music.querySelector('.track-panel')
+  const row = music.querySelector('ol')
+  row.style.setProperty('--slots', albums.length)
   let selected = -1
+  let scrollFrame
+
+  function stopCentering() {
+    cancelAnimationFrame(scrollFrame)
+  }
+  row.addEventListener('pointerdown', stopCentering)
+  row.addEventListener('wheel', stopCentering, {passive:true})
+
+  function centerTrack(left) {
+    stopCentering()
+    const start = row.scrollLeft
+    const end = Math.max(0, Math.min(left, row.scrollWidth - row.clientWidth))
+    const duration = parseFloat(getComputedStyle(row).getPropertyValue('--track-ms')) || 0
+    if (!duration || start === end) {
+      row.scrollLeft = end
+      return
+    }
+    let began
+    function step(now) {
+      began ??= now
+      const t = Math.min(1, (now - began) / duration)
+      // Match the sleeve's cubic-bezier(1/3, 0, 2/3, 1).
+      row.scrollLeft = start + (end - start) * t * t * (3 - 2 * t)
+      if (t < 1) scrollFrame = requestAnimationFrame(step)
+    }
+    scrollFrame = requestAnimationFrame(step)
+  }
 
   function selectTrack(i, reveal = false) {
     const next = (i + albums.length) % albums.length
@@ -31,17 +60,21 @@
     // Normalize the falloff so the row keeps its width even at either end.
     const weights = albums.map((_, j) => [2.7, 1.8, 1.35, 1.1][Math.abs(j - next)] ?? 1)
     const total = weights.reduce((sum, value) => sum + value, 0)
+    // Keep equal layout slots. Translate and scale each sleeve without reflowing the row.
+    let start = 0
     albums.forEach((cover, j) => {
       const sleeve = cover.parentElement
-      sleeve.style.setProperty('--share', weights[j] / total)
+      const zoom = weights[j] * albums.length / total
+      sleeve.style.setProperty('--shift', (start - j) * 100 + '%')
+      sleeve.style.setProperty('--zoom', zoom)
+      start += zoom
       sleeve.style.setProperty('--lift', ['-59%', '-17%', '-12%', '-7%'][Math.abs(j - next)] ?? '0%')
     })
     if (reveal) {
-      const row = music.querySelector('ol')
       const gap = parseFloat(getComputedStyle(row).columnGap)
       const strip = row.scrollWidth - gap * (albums.length - 1)
       const center = weights.slice(0, next).reduce((sum, value) => sum + value, weights[next] / 2)
-      row.scrollLeft = next * gap + strip * center / total - row.clientWidth / 2
+      centerTrack(next * gap + strip * center / total - row.clientWidth / 2)
     }
     if (selected === next) return
     albums[selected]?.removeAttribute('aria-current')
@@ -80,6 +113,9 @@
 
   const film = document.querySelector('#shelf-t')
   const gate = film.querySelector('.film-window')
+  new IntersectionObserver(([entry]) => {
+    gate.classList.toggle('in-view', entry.isIntersecting)
+  }, {rootMargin:'120px'}).observe(gate)
   for (const row of gate.querySelectorAll('ol')) {
     const frames = [...row.children]
     const count = frames.length

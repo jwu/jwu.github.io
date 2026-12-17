@@ -3,7 +3,8 @@
   const canvas = document.querySelector('#matter')
   const control = document.querySelector('#motion')
   // Keep the last rendered frame available when animation stops or the browser recomposites.
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: true })
+  // Point sprites compute their circular silhouettes in the fragment shader.
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, preserveDrawingBuffer: true })
   if (!gl) return
 
   const form = canvas.dataset.form
@@ -510,13 +511,17 @@
     ({ step, chord: 4 * Math.sin(step * 2.399963229728653 / 2) ** 2 }))
   const left = new Float32Array(seeds.length), right = new Float32Array(seeds.length)
   let neighborhood = -1
+  let sphereOffsets
   function chooseNeighbors(index) {
     if (index === neighborhood) return
     neighborhood = index
+    const cached = sphereOffsets
+    if (!framed && index === 0 && !cached) sphereOffsets = new Uint16Array(count)
     for (let i = 0; i < count; i++) {
       const h = seeds[3*i+1], v = .5 + .5*h
       let offset
       if (framed) offset = v>=.76 ? 34 : 377
+      else if (index === 0 && cached) offset = cached[i]
       else if (index === 0) {
         const r2 = 1 - h*h
         let best = Infinity
@@ -524,6 +529,7 @@
           const distance = chord*r2 + (2*step/count)**2 / r2
           if (distance < best) { best = distance; offset = step }
         }
+        sphereOffsets[i] = offset
       } else if (index === 1) offset = v >= .76 ? 55 : 377
       else if (index === 3) offset = 55
       else offset = index === 5 ? 377 : 233

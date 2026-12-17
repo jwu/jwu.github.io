@@ -100,7 +100,15 @@
     if (clip.requestVideoFrameCallback) clip.requestVideoFrameCallback(() => blendEdges(clip))
   }
 
-  // Dust moves independently of the full-width illustration.
+  // Reuse one soft sprite for every mote instead of building gradients per frame.
+  const glow = document.createElement('canvas')
+  glow.width = glow.height = 96
+  const brush = glow.getContext('2d')
+  const gradient = brush.createRadialGradient(48,48,0,48,48,48)
+  gradient.addColorStop(0,'#ffeabe')
+  gradient.addColorStop(1,'#ffe3a900')
+  brush.fillStyle = gradient
+  brush.fillRect(0,0,96,96)
   const dust = Array.from({length:165}, (_, i) => [Math.sin(21.47*i)*1.7, Math.sin(99.151*i)*1.25, (i*173%167)/167, .3+.7*Math.abs(Math.sin(i*3.4))])
   let frame, time = 0, last = 0, mx = 0, my = 0, px = 0, py = 0
   function draw(now) {
@@ -119,12 +127,8 @@
       const v = h*(.5+(b+.09*Math.cos(time*.24+c*31)-y)/z)
       const r = (z < .66 ? 15 : 2.65)*w/1100*l/z
       if (u < -r || u > w+r || v < -r || v > h+r) continue
-      const glow = ctx.createRadialGradient(u,v,0,u,v,r)
-      const alpha = (z < .66 ? .13 : .78)*l*Math.min(1,(z-.38)*5,(2.88-z)*5)
-      glow.addColorStop(0,`rgba(255,234,190,${alpha})`)
-      glow.addColorStop(1,'rgba(255,227,169,0)')
-      ctx.fillStyle = glow
-      ctx.fillRect(u-r,v-r,r*2,r*2)
+      ctx.globalAlpha = (z < .66 ? .13 : .78)*l*Math.min(1,(z-.38)*5,(2.88-z)*5)
+      ctx.drawImage(glow,u-r,v-r,r*2,r*2)
     }
     if (!reduced.matches) frame = requestAnimationFrame(draw)
   }

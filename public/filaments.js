@@ -117,9 +117,11 @@
   function resize() {
     const w=canvas.clientWidth, h=canvas.clientHeight
     if (!w || !h) return
-    const ratio=Math.min(devicePixelRatio,2,2560/Math.max(w,h))
-    canvas.width=Math.round(w*ratio)
-    canvas.height=Math.round(h*ratio)
+    // The soft background needs fewer pixels than the foreground artwork.
+    const ratio=Math.min(devicePixelRatio,1.5,2160/Math.max(w,h))
+    const width=Math.round(w*ratio), height=Math.round(h*ratio)
+    if (canvas.width!==width) canvas.width=width
+    if (canvas.height!==height) canvas.height=height
     gl.viewport(0,0,canvas.width,canvas.height)
     gl.uniform1f(uniform('aspect'),w/h)
     gl.uniform1f(uniform('scale'),ratio*Math.min(1.6,h/850))
