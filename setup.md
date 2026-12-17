@@ -41,7 +41,7 @@ description: 我的 Arch Linux 桌面、Neovim 插件、Pi 配置和 Herdr 多�
 
 插件由 lazy.nvim 管理，界面用 One Dark。代码补全交给 blink.cmp，按下 `/` 搜索时则用自己的 searchcmp.nvim。改完代码，用 Gitsigns 看行级变化，用 Diffview 看整个改动。
 
-[查看 init.lua](https://github.com/jwu/dotfiles/blob/main/dot_config/nvim/init.lua) · [我维护的 Neovim 插件](/tools/#neovim)
+[我的 Neovim 配置](/wiki/neovim/) · [查看 init.lua](https://github.com/jwu/dotfiles/blob/main/dot_config/nvim/init.lua) · [我维护的 Neovim 插件](/tools/#neovim)
 
 ## Pi · 把常用操作放回终端 {#pi}
 

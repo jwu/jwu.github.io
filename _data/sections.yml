@@ -1,7 +1,7 @@
 - name: 博客
   path: /wiki/
   en: NOTES
-  intro: 技术文章与课程笔记
+  intro: 开发工具与配置笔记
 - name: 开发环境
   path: /setup/
   en: SETUP

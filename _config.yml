@@ -1,6 +1,9 @@
 markdown: kramdown
 highlighter: rouge
 permalink: pretty
+exclude:
+  - AGENTS.md
+  - specs/
 title: 囧尼的工坊
 url: https://jwu.github.io
 author:

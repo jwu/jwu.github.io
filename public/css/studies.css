@@ -10,12 +10,19 @@
 .study + article h2:first-child {margin-top:0}
 
 
+.blog-list a {display:block;padding:24px 0;border-block:1px solid var(--line)}
+.blog-list a+a {border-top:0}
+.blog-list h2 {font-size:clamp(22px,2vw,28px);font-weight:550;margin:0}
+.blog-list p {color:var(--body);line-height:1.8;margin:8px 0 0;max-width:42em}
+.blog-list a:is(:hover,:focus-visible) h2 {text-decoration:underline;text-underline-offset:5px}
+
 .study-pages {display:flex;justify-content:space-between;align-items:center;gap:24px}
 .study-pages .study-copy {display:contents}
 .study-modules .study-copy {max-width:650px}
 .study-modules + .directory {margin-top:0}
 .study-article,.study-terrain,.study-orbits {margin:0 auto 28px}
 article .study h1 {font-size:clamp(28px,3.2vw,43px);line-height:1.28;letter-spacing:0;margin:12px 0}
+article .study .blog-title {font-size:clamp(min(24px,7vw),4vw,36px);word-break:keep-all}
 .study-article .study-copy .eyebrow,.study-article .back {font-size:15px}
 .study-fragments {min-height:calc(100svh - 175px);display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;text-align:center;margin:0}
 .study-fragments .study-art {width:min(90%,55vh,540px);aspect-ratio:1.2}
