@@ -12,6 +12,8 @@
 
 .blog-list a {display:block;padding:24px 0;border-block:1px solid var(--line)}
 .blog-list a+a {border-top:0}
+.blog-date {display:block;color:var(--muted);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.blog-list .blog-date {margin-bottom:6px}
 .blog-list h2 {font-size:clamp(22px,2vw,28px);font-weight:550;margin:0}
 .blog-list p {color:var(--body);line-height:1.8;margin:8px 0 0;max-width:42em}
 .blog-list a:is(:hover,:focus-visible) h2 {text-decoration:underline;text-underline-offset:5px}

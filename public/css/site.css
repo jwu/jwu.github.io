@@ -20,7 +20,13 @@ body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 DM,"PingFa
 .wrap {width:min(1232px,88%);margin:auto}
 a {color:inherit;text-decoration:none}
 a:hover,nav [aria-current],h1 span,.hello,.back,article a {color:var(--accent)}
-:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+:focus {outline:none}
+:focus-visible {background-color:var(--soft);color:var(--signal)}
+a:focus-visible {text-decoration:underline;text-underline-offset:4px}
+:focus-visible > img {filter:brightness(.8)}
+@media (forced-colors:active) {
+  :focus-visible {outline:2px solid Highlight}
+}
 svg {fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
 header,nav,.brand,.hero,.actions,.actions a,.toolbar,label,.grid a,h3,.hello {display:flex;align-items:center}
 header,.hero,.toolbar,.grid a {justify-content:space-between}
@@ -40,7 +46,7 @@ h1,h2,h3 {margin:0;line-height:1.12;letter-spacing:-.04em;font-weight:580}
 #wiki {scroll-margin-top:12px}
 .toolbar {margin:44px 0 26px}
 label {background:var(--card);border:1px solid var(--line);border-radius:9px;height:43px;width:260px;gap:10px;padding:0 12px;color:var(--muted)}
-label:focus-within {border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+label:focus-within {background:var(--soft)}
 input {min-width:0;flex:1;outline:none!important;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:0}
 input::placeholder {color:var(--muted)}
 kbd {font:500 13px Plex,monospace;border:1px solid var(--line);border-radius:4px;padding:1px 6px;background:var(--paper)}

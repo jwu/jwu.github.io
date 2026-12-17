@@ -13,7 +13,8 @@
       <kbd>/</kbd>
     </label>
     {% endif %}
-    {% if page.date %}<span class="post-date">{{ page.date | date_to_string }}</span>{% endif %}
+    {% if page.blog and page.date %}<time class="blog-date" datetime="{{ page.date }}">{{ page.date }}</time>
+    {% elsif page.date %}<span class="post-date">{{ page.date | date_to_string }}</span>{% endif %}
   </div>
   {% if study %}
   <figure class="study-art" style="--poster:url('/public/studies/{{ form }}.webp?v=2');--night-poster:url('/public/studies/{{ form }}-dark.webp?v=2')">

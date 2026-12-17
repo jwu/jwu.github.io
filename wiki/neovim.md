@@ -4,6 +4,7 @@ lang: zh-CN
 title: 我的 Neovim 配置
 description: 我用 One Dark 配色，用 blink.cmp 补全代码。搜索、窗口切换和临时高亮，我写了几个自己的插件。
 blog: true
+date: "2026-12-17"
 ---
 
 我的 Neovim 配置放在 [dotfiles 的 `init.lua`](https://github.com/jwu/dotfiles/blob/d23343d194f34ac149911a86320514942b8b2719/dot_config/nvim/init.lua) 里。插件由 [lazy.nvim](https://github.com/folke/lazy.nvim) 管理。算上它自己和各个插件的依赖，这份配置一共用了 35 个插件。

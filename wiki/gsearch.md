@@ -4,6 +4,7 @@ lang: zh-CN
 title: 用 gsearch.nvim，给搜索结果再搜一次的机会
 description: 在 Aseprite 源码里搜 color，找到了 20,435 行。接下来该搜什么？我看一眼结果，再决定下一个关键词，最后只剩下 2 行。
 blog: true
+date: "2026-12-17"
 ---
 
 在大型项目里做全局搜索，我们常常会遇到一个头疼的问题。搜出来的结果太多，根本不知道从哪儿看起。
@@ -28,7 +29,7 @@ blog: true
 
 看过高亮，确定这些行值得留下，我才按 `\r`。现在剩下 652 行。
 
-<video controls playsinline preload="none" src="/public/gsearch.mp4?v=3" poster="/public/gsearch.webp" width="1936" style="display:block;width:100%;height:auto;aspect-ratio:1936/1200" aria-label="在 Aseprite 源码里搜索 color，反复用斜杠搜索和前导键加 r 筛选，最后撤销一次筛选并打开源码"><a href="/public/gsearch.mp4">播放 gsearch.nvim 操作演示</a></video>
+<video controls playsinline preload="metadata" src="/public/gsearch.mp4?v=5" poster="/public/gsearch.webp" width="1936" height="1060" aria-label="在 Aseprite 源码里搜索 color，反复用斜杠搜索和前导键加 r 筛选，最后用上下方向键选中两行结果，分别按回车查看源码"><a href="/public/gsearch.mp4">播放 gsearch.nvim 操作演示</a></video>
 
 画面中间会依次显示按键，蓝色标出当前按下的键。留意右上角的行数，按回车确认搜索时，它还没变。等我按完 `\r`，数字才从 20,435 变成 652。
 
@@ -55,21 +56,19 @@ blog: true
 
 ## 这两行正好回答了两个问题
 
-一行在 XML 里，一行在 C++ 里。我想先看默认值，于是又搜了 `/default`，按回车，再按 `\r`。这次只剩下 [data/pref.xml 的第 347 行](https://github.com/aseprite/aseprite/blob/89a9ddcbe0ca3b9cda6d21aa0be0058ae49e72ca/data/pref.xml#L346-L348)。
+我先按 `↓` 选中第二行，再按回车。上方窗口打开了 [data/pref.xml 的第 347 行](https://github.com/aseprite/aseprite/blob/89a9ddcbe0ca3b9cda6d21aa0be0058ae49e72ca/data/pref.xml#L346-L348)。
 
 ```xml
 <option id="channel" type="EyedropperChannel" default="EyedropperChannel::COLOR_ALPHA" />
 ```
 
-吸管默认选的通道叫 `COLOR_ALPHA`。那它和只取颜色的 `COLOR` 有什么区别？刚才那行 C++ 代码呢？
+吸管默认选的通道叫 `COLOR_ALPHA`。那它和只取颜色的 `COLOR` 有什么区别？
 
-在结果窗口按一下 `u`，两行就都回来了。选中 [cmd_eyedropper.cpp 的第 64 行](https://github.com/aseprite/aseprite/blob/89a9ddcbe0ca3b9cda6d21aa0be0058ae49e72ca/src/app/commands/cmd_eyedropper.cpp#L62-L71)，按回车。上方窗口打开源码，光标回到下面的列表里。
+光标还在下面的结果列表里。我按 `↑` 选中上一行，再按回车，上方窗口就跳到了 [cmd_eyedropper.cpp 的第 64 行](https://github.com/aseprite/aseprite/blob/89a9ddcbe0ca3b9cda6d21aa0be0058ae49e72ca/src/app/commands/cmd_eyedropper.cpp#L62-L71)。
 
 [![Aseprite 的吸管代码和筛选后剩下的两行结果。第 64 行把 picked 赋给 color，第 70 行读取原有颜色的透明度。](/public/gsearch.webp)](/public/gsearch.webp)
 
 `COLOR_ALPHA` 直接执行 `color = picked`，取到的颜色连同透明度一起复制过来。下面的 `COLOR` 分支在取到的像素不完全透明时，用它的红、绿、蓝分量重新组合颜色，最后一个参数却是原来的 `color.getAlpha()`。
-
-这就是我喜欢把搜索结果留在分屏里的原因。刚才为了找默认值，我亲手把回答下一个问题的那行代码筛掉了。按一下 `u`，它又回来了。
 
 ## 在自己的项目里试试
 
