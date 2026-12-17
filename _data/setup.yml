@@ -1,0 +1,20 @@
+- id: arch
+  name: Arch Linux
+  path: /setup/arch-linux/
+  summary: 我用 niri 把编辑器、终端和游戏并排放。读代码时，按一个键就能把编辑器拉宽。
+- id: neovim
+  name: Neovim
+  path: /wiki/neovim/
+  summary: 我用了 35 个插件。写代码和搜代码，为什么要用两套补全？
+- id: pi
+  name: Pi
+  path: /setup/pi/
+  summary: 我给对话搜索换了个快捷键，方便找回最早的报错。提交前，再对照任务列表和 Git 检查改动。
+- id: herdr
+  name: Herdr
+  path: /setup/herdr/
+  summary: 哪台机器正在忙？哪个 Agent 在等我？我给侧栏加了两个面板，分开看项目和会话。
+- id: terminal
+  name: Terminal
+  path: /setup/terminal/
+  summary: 在 Ghostty 里，一个键贴文字，另一个键贴截图。切换项目时，我用 zoxide 找目录。
