@@ -7,12 +7,16 @@ wide: true
 study: blog
 ---
 <div class="blog-list">
-  {% assign articles = site.pages | where: "blog", true | sort: "date" | reverse %}
-  {% for item in articles %}
-    <a href="{{ item.url }}">
-      {% if item.date %}<time class="blog-date" datetime="{{ item.date }}">{{ item.date }}</time>{% endif %}
-      <h2>{{ item.title | escape }}</h2>
-      <p>{{ item.description | escape }}</p>
-    </a>
+  {% assign articles = site.pages | where: "blog", true %}
+  {% assign dates = articles | map: "date" | uniq | sort | reverse %}
+  {% for day in dates %}
+    {% assign entries = articles | where: "date", day | sort: "day_order" | reverse %}
+    {% for item in entries %}
+      <a href="{{ item.url }}">
+        <time class="blog-date" datetime="{{ item.date }}">{{ item.date }}</time>
+        <h2>{{ item.title | escape }}</h2>
+        <p>{{ item.description | escape }}</p>
+      </a>
+    {% endfor %}
   {% endfor %}
 </div>

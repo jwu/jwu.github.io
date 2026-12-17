@@ -4,6 +4,7 @@ lang: zh-CN
 title: 我的 Neovim 配置
 description: 我用 One Dark 配色，用 blink.cmp 补全代码。搜索、窗口切换和临时高亮，我写了几个自己的插件。
 blog: true
+day_order: 2
 date: "2026-12-17"
 ---
 

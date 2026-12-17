@@ -4,6 +4,7 @@ lang: zh-CN
 title: 用 gsearch.nvim，给搜索结果再搜一次的机会
 description: 在 Aseprite 源码里搜 color，找到了 20,435 行。接下来该搜什么？我看一眼结果，再决定下一个关键词，最后只剩下 2 行。
 blog: true
+day_order: 3
 date: "2026-12-17"
 ---
 
