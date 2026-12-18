@@ -23,6 +23,29 @@ toggle.addEventListener('click', () => {
   try { localStorage.theme = root.dataset.theme } catch {}
 })
 
+// Keep short headings at their designed size. Very long ones can scroll locally.
+const headings = document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6)')
+function fitHeadings() {
+  for (const heading of headings) heading.style.removeProperty('font-size')
+  const changes = []
+  for (const heading of headings) {
+    const width = heading.clientWidth
+    if (!width || heading.scrollWidth <= width) continue
+    const size = parseFloat(getComputedStyle(heading).fontSize)
+    const fit = Math.floor(size * (width - 2) / heading.scrollWidth * 10) / 10
+    changes.push([heading, Math.min(size, Math.max(13, fit))])
+  }
+  for (const [heading, size] of changes) heading.style.fontSize = size + 'px'
+  const overflow = new Set(changes.filter(([heading]) => heading.scrollWidth > heading.clientWidth).map(([heading]) => heading))
+  for (const heading of headings) heading.classList.toggle('heading-scroll', overflow.has(heading))
+}
+document.fonts.ready.then(fitHeadings)
+let headingFrame
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(headingFrame)
+  headingFrame = requestAnimationFrame(fitHeadings)
+})
+
 const search = document.querySelector('.study input[type="search"]')
 if (search) {
   search.closest('label').hidden = false

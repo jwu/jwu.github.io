@@ -157,7 +157,13 @@
       open(link, full)
     }
   }
-  for (const video of document.querySelectorAll('article video')) {
+  const videos = document.querySelectorAll('article video')
+  for (const video of videos) {
+    video.addEventListener('play', () => {
+      for (const other of videos) {
+        if (other !== video && !other.paused) other.pause()
+      }
+    })
     const container = document.createElement('div')
     container.className = 'inline-video'
     const button = document.createElement('button')
@@ -173,4 +179,31 @@
     video.before(container)
     container.append(video, button)
   }
+
+  // 只让靠近视口中央的循环演示自动播放。观察外层，放大时播放器会移入弹窗。
+  const demos = [...videos].filter(video => video.loop && video.muted)
+  if (!demos.length || !window.IntersectionObserver) return
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let observer
+  function observeDemos() {
+    observer?.disconnect()
+    if (reduced.matches || navigator.connection?.saveData) return
+    const inset = Math.floor(document.documentElement.clientHeight * .42)
+    observer = new IntersectionObserver(entries => {
+      if (dialog.open) return
+      for (const entry of entries) {
+        const video = entry.target.querySelector('video')
+        if (!video) continue
+        if (entry.isIntersecting) video.play().catch(() => {})
+        else video.pause()
+      }
+    }, {rootMargin:`-${inset}px 0px`})
+    for (const video of demos) observer.observe(video.closest('.inline-video') || origin)
+  }
+  observeDemos()
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) demos.forEach(video => video.pause())
+    observeDemos()
+  })
+  window.addEventListener('resize', observeDemos)
 })()

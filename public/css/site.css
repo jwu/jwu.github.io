@@ -140,7 +140,12 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
 .series a:last-child {padding-bottom:0}
 .topic {color:var(--body);font-size:14px}
 .num,.eyebrow {font:500 15px/1.6 Plex,monospace}
-article :is(h1,h2),.directory h2,.series h2 {line-height:1.35;text-wrap:balance}
+article :is(h1,h2),.directory h2,.series h2 {line-height:1.35}
+main :is(h1,h2,h3,h4,h5,h6) {min-width:0;white-space:nowrap}
+.heading-scroll {overflow-x:auto;line-height:1.5}
+@media (scripting:none) {
+  main :is(h1,h2,h3,h4,h5,h6) {overflow-x:auto}
+}
 article div[lang=zh-CN] {line-height:1.9}
 article div[lang=zh-CN] h1 {font-size:clamp(32px,4vw,48px)}
 article div[lang=zh-CN] h2 {font-size:clamp(24px,3vw,30px)}

@@ -20,7 +20,7 @@ body:has(#filaments) {isolation:isolate}
 .shelf-links {justify-content:center;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px)}
 .shelf {padding-top:64px}
 .shelf + .shelf {margin-top:clamp(40px,7vw,104px)}
-.shelf h3 {justify-content:center;text-align:center;text-wrap:balance}
+.shelf h3 {justify-content:safe center;text-align:center}
 .caption {text-align:center}
 @media(max-width:680px){
   .biography {line-height:1.9}

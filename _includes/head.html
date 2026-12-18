@@ -15,7 +15,7 @@
   {% assign asset_version = site.time | date: '%s' %}
   <link rel="stylesheet" href="/public/css/site.css?v={{ asset_version }}">
   {% unless page.url == '/' %}<link rel="stylesheet" href="/public/css/studies.css?v={{ asset_version }}">{% endunless %}
-  {% if page.blog %}
+  {% if page.blog or page.media_preview %}
     <link rel="stylesheet" href="/public/css/preview.css?v={{ asset_version }}">
     <script src="/public/preview.js?v={{ asset_version }}" defer></script>
   {% endif %}

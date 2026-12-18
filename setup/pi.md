@@ -30,7 +30,7 @@ description: 我用全屏模式搜索对话，给 Pi 指定文件，再用任务
 }
 ```
 
-这两行放在 [keybindings.json](https://github.com/jwu/dotfiles/blob/c1ab9973d28f9783f6638816bff6251d863ed14a/private_dot_pi/private_agent/keybindings.json) 里。第二行用来贴截图，还得让[终端把这个按键传给 Pi](/setup/terminal/#paste)。
+这两行放在 [keybindings.json](https://github.com/jwu/dotfiles/blob/c1ab9973d28f9783f6638816bff6251d863ed14a/private_dot_pi/private_agent/keybindings.json) 里。第二行用来贴截图，前提是终端把这个按键传给 Pi。
 
 ## 我知道该看哪个文件时
 

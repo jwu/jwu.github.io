@@ -30,6 +30,6 @@
       </article>
     {% endif %}
   </main>
-  {% if page.blog %}{% include media-preview.html %}{% endif %}
+  {% if page.blog or page.media_preview %}{% include media-preview.html %}{% endif %}
 </body>
 </html>

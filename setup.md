@@ -9,7 +9,7 @@ lead: 我常在几台机器之间切换。换了台电脑，我还想用熟悉�
 <div class="setup-list">
 {% for entry in site.data.setup %}
   <a id="{{ entry.id }}" href="{{ entry.path }}">
-    <h2><span aria-hidden="true">0{{ forloop.index }}</span>{{ entry.name }}</h2>
+    <h2><img src="/public/tech/{{ entry.icon }}" width="44" height="44" alt="">{{ entry.name }}</h2>
     <p>{{ entry.summary }}</p>
   </a>
 {% endfor %}
