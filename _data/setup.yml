@@ -12,7 +12,7 @@
   icon: pi.svg
   name: Pi
   path: /setup/pi/
-  summary: 我给对话搜索换了个快捷键，方便找回最早的报错。提交前，再对照任务列表和 Git 检查改动。
+  summary: 我用自己写的 pi-powerline 显示模型状态，用动画区分思考、干活和工具调用。想从当前对话分出一个新会话，我就用 Herdr 分屏。
 - id: herdr
   icon: herdr.png
   name: Herdr

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1544" viewBox="0 0 720 772" role="img" aria-labelledby="title desc">
+  <title id="title">pi-webfetch 如何选择读取链接的工具</title>
+  <desc id="desc">默认 Markdown 模式下，GitHub 和 Gist 交给 gh，YouTube 和哔哩哔哩视频交给 yt-dlp。X 和 Shadertoy 直接用 Scrapling 的浏览器。其他链接先发 HTTP 请求，再按响应类型处理图片、HTML 或文本。普通网页提取失败时可以改用 Scrapling 重试。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8 2 4Z" fill="#93abc4"/></marker>
+    <style>
+      text{fill:#e6edf5;font:500 23px system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
+      .code{font:600 23px Menlo,Consolas,monospace;fill:#91ceff}
+      .label{font-size:21px;fill:#bac9da}
+      .link{fill:none;stroke:#93abc4;stroke-width:2.2;marker-end:url(#arrow)}
+      .tool{fill:#203f5b;stroke:#42759d;stroke-width:1.5}
+      .result{fill:#a5dfbf}
+    </style>
+  </defs>
+  <rect width="720" height="772" rx="19" fill="#1b222d"/>
+  <g transform="translate(24 21)">
+    <rect width="248" height="54" rx="12" fill="#304964"/>
+    <path d="m19 18 10 9-10 9m17 0h12" fill="none" stroke="#91ceff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="61" y="35" class="code" style="fill:#fff">webfetch(URL)</text>
+  </g>
+  <text x="693" y="56" text-anchor="end" class="label">默认 Markdown 模式</text>
+  <path d="M46 75V362" stroke="#93abc4" stroke-width="2.2"/>
+  <g transform="translate(0 122)">
+    <path class="link" d="M46 0H75"/><text x="87" y="8">GitHub、Gist</text>
+    <path class="link" d="M292 0H325"/><rect x="337" y="-25" width="158" height="50" rx="10" class="tool"/>
+    <text x="416" y="8" text-anchor="middle" class="code">gh</text>
+    <path class="link" d="M506 0H537"/><text x="549" y="8" class="result">源码、Issue 等</text>
+  </g>
+  <g transform="translate(0 202)">
+    <path class="link" d="M46 0H75"/><text x="87" y="8">YouTube、B 站</text>
+    <path class="link" d="M292 0H325"/><rect x="337" y="-25" width="158" height="50" rx="10" class="tool"/>
+    <text x="416" y="8" text-anchor="middle" class="code">yt-dlp</text>
+    <path class="link" d="M506 0H537"/><text x="549" y="-5" class="result">视频信息</text><text x="549" y="23" class="result">可用的字幕</text>
+  </g>
+  <g transform="translate(0 282)">
+    <path class="link" d="M46 0H75"/><text x="87" y="8">X、Shadertoy</text>
+    <path class="link" d="M292 0H325"/><rect x="337" y="-25" width="158" height="50" rx="10" class="tool"/>
+    <text x="416" y="8" text-anchor="middle" class="code">Scrapling</text>
+    <path class="link" d="M506 0H537"/><text x="549" y="8" class="result">浏览器加载</text>
+  </g>
+  <g transform="translate(0 362)">
+    <path class="link" d="M46 0H75"/><text x="87" y="8">其他链接</text>
+    <path class="link" d="M292 0H325"/><rect x="337" y="-25" width="158" height="50" rx="10" class="tool"/>
+    <text x="416" y="8" text-anchor="middle" class="code">HTTP GET</text>
+    <path class="link" d="M416 25V55"/>
+  </g>
+  <rect x="24" y="429" width="672" height="242" rx="14" fill="#252f3e"/>
+  <text x="49" y="468" class="label">看服务器返回的 <tspan class="code">Content-Type</tspan></text>
+  <path d="M48 485H672" stroke="#475769" stroke-width="1.5"/>
+  <g transform="translate(0 521)">
+    <text x="49" y="8">图片</text><path class="link" d="M236 0H279"/><text x="302" y="8" class="result">把图片交给模型</text>
+  </g>
+  <g transform="translate(0 579)">
+    <text x="49" y="8">HTML</text><path class="link" d="M236 0H279"/><text x="302" y="8" class="code">Defuddle</text><path class="link" d="M435 0H475"/><text x="496" y="8" class="result">Markdown 正文</text>
+  </g>
+  <g transform="translate(0 637)">
+    <text x="49" y="8">纯文本、JSON 等</text><path class="link" d="M236 0H279"/><text x="302" y="8" class="result">直接返回内容</text>
+  </g>
+  <path d="M56 671V720H87" stroke-dasharray="6 5" class="link"/>
+  <text x="103" y="728" style="fill:#f6c683">网页正文为空或只拿到验证页</text>
+  <path class="link" d="M419 720H457"/>
+  <text x="478" y="728" class="code">Scrapling<tspan style="font:500 23px system-ui,'PingFang SC',sans-serif"> 重试</tspan></text>
+</svg>

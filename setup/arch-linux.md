@@ -3,6 +3,9 @@ layout: page
 lang: zh-CN
 title: 用 ArchLinux 帮你的老机器秒变 AI 专用机
 media_preview: true
+blog: true
+day_order: 2
+date: "2026-12-18"
 description: 我想把手头的旧电脑用作 AI 主机。为什么没直接装 Omarchy，而是自己在 Arch Linux 上配了 niri 和 Waybar？
 ---
 

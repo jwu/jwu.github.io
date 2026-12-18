@@ -3,6 +3,9 @@ layout: page
 lang: zh-CN
 title: 我的终端配置
 media_preview: true
+blog: true
+day_order: 1
+date: "2026-12-18"
 description: 我给 Ghostty 和 Starship 配了一套颜色，让 bat、Yazi 和 GitUI 也用上。再聊聊我日常怎么补全命令、查历史和找文件。
 ---
 

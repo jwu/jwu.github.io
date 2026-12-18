@@ -11,6 +11,10 @@
 
 这 4 份文件原样复制自 `dwbonk-godot` 的 `specs/writing/`，来源版本为 `ca934a93`。其中指向目录外的游戏工程文档、工单模板和 `just check punctuation` 属于源项目。本站按上面的范围应用写作规则，手动自查。同步规范时保留上游出处并核对根目录的 [LICENSE](LICENSE)。
 
+## 视频录制
+
+录制或修改技术博客视频前，先读[视频录制规范](specs/video-recording.md)，看一段同类旧片。先在正文里检查一段样片，再批量录制。交付前运行[视频检查脚本](specs/check-video.py)，逐段核对按键时机、字幕位置和操作结果，预览手机与桌面上的播放和放大效果。
+
 ## 技术博客
 
 - 写个人配置时，先从 [dotfiles](https://github.com/jwu/dotfiles) 核对实现。用 `chezmoi source-path` 定位源文件。区分平台、按键模式和外部依赖，说明每个操作能看到的结果。引用具体实现时链接到对应版本。不要把未核实的使用习惯写成作者经历。
