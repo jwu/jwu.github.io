@@ -33,13 +33,19 @@ Herdr 的默认侧边栏并不适合大量 Agent 加大量机器的工作环境�
 
 ### 工作区列表（Spaces）
 
-下图里，两台机器上都开了 `dwbonk`。只看项目名，很容易进错终端。把工作区按机器分组以后，先找 **Local** 或 **macbook-m5**，再看项目名和分支，就知道该点哪一行了。拖动机器名可以调整顺序，点旁边的箭头可以收起整组工作区。
+下图里，两台机器上都开了 `dwbonk`。只看项目名，很容易进错终端。把工作区按机器分组以后，先找 **Local** 或 **macbook-m5**，再看项目名和分支，就知道该点哪一行了。点机器名旁边的箭头，可以收起整组工作区。
 
 选中的工作区有一整条底色。工作区里有多个 Agent 时，状态图标优先显示需要我回答的任务。展开工作区，还能看到各个终端下面的子 Agent。
 
 为了方便对照，我把两个面板并排放在一起。实际用的时候，**Spaces** 在上，**Agents** 在下。
 
 [![左边是按机器分组的 Spaces，可以看到项目、分支和端口。右边是按状态分组的 Agents，展开后能看到 pi-test 和 pi-test2 两个子终端。](/public/herdr/sidebar.webp)](/public/herdr/sidebar.webp)
+
+#### 拖动机器和工作区排序
+
+拖动排序后，快捷键也跟着变。把 `editor` 从第二位拖到第一位，切到它的快捷键就从 `Ctrl+2` 变成了 `Ctrl+1`。
+
+{% include terminal-demo.html folder="herdr" clip="reorder" width="1968" height="1420" label="把 build-box 拖到 Local 上方，用 Ctrl+2 切到 editor。将 editor 拖到第一位后，用 Ctrl+1 切到同一个工作区。" %}
 
 #### 机器的负载和连接状态
 
@@ -122,6 +128,8 @@ Herdr 的默认侧边栏并不适合大量 Agent 加大量机器的工作环境�
 <a href="/public/herdr/tabs.webp" style="max-width:520px;margin:1.5em auto"><img src="/public/herdr/tabs.webp" alt="Sidebar 是当前标签页，Tests 旁边有黄色圆环，Docs 旁边有绿点。"></a>
 
 左边的程序图标告诉我窗格里跑的是什么。图里的 **Tests** 还在跑，**Docs** 已经完成了。一个标签页里有多个窗格时，Herdr 会选出最需要处理的状态。有 Agent 等我回答时，标签栏优先显示红点。
+
+同一个工作区里的标签页也能[左右拖动排序](https://github.com/jwu/herdr-sidebar-mods/blob/5b3ef9f94afa1c1a5ad356fb9851eea05b793c23/mods/sheet-tabs-mine/main.js#L224-L229)。比如，把 **Docs** 拖到 **Tests** 上松手，**Docs** 就排到了第二位。按 `Cmd+2` 就能切到它。
 
 标签栏右边的 **Files** 和 **Changes** 分别打开文件列表和改动列表。写博客时打开 **Files** 找配图，切到插件项目打开 **Changes** 看代码，再切回来，博客这边仍然是 **Files**。我把[面板的打开状态](https://github.com/jwu/herdr-sidebar-mods/blob/5b3ef9f94afa1c1a5ad356fb9851eea05b793c23/mods/sheet-tabs-mine/main.js#L41-L80)按工作区分开保存了。
 
@@ -247,6 +255,7 @@ herdr-app do layout.switch '{"name":"main-mine"}'
 - [`layouts/main-mine.json`](https://github.com/jwu/herdr-sidebar-mods/blob/5b3ef9f94afa1c1a5ad356fb9851eea05b793c23/layouts/main-mine.json) 决定窗口分成哪几块，每块用哪个模块。
 
 {% comment %}
+排序演示用两个隔离的本地 Core，Local 打开 Blog，build-box 依次打开 docs 和 editor。给插件副本加临时命令，依次调用机器标题和工作区行的按下、移动、松开处理函数。保留插件渲染的插入线和松手后的真实排序，右侧换用同一窗口的英文 Pi 示例会话。后期合成指针和波纹。先把 build-box 拖到 Local 上，调用 sidebar-spaces.pick2 选中 editor，再用 pick3 回到 Blog。把 editor 拖到 docs 上后调用 pick1，核对两次选中的工作区 ID 一致。键帽按本机绑定提前显示，切换镜头沿用上一段的机器采样和 Agents 列表。松手前分别停 26 帧和 24 帧。每秒 30 帧，H.264 CRF 15，关键帧间隔 60 帧。
 机器状态演示用 hc machine add --via 连接第二个本地 Core，命名为 build-box，窗口为 984×710，缩放 120%，侧栏宽度设为 335。右边是插件开发时的英文 Pi 会话副本。记录已连接、重连中、无法连接、恢复连接四种画面，剪去轮询等待时间。第 0.85 秒标连接状态，第 2.25 秒标负载，第 6、8.5、11.5 秒切换状态，14.5 秒结束。保留完整窗口，导出 1968×1420，编码参数同下。
 英文界面复录用独立的 Herdr App 和 Core，保留 One Half Dark 和本机 Pi 扩展。全景图用两个历史 Pi 会话副本，本地示例模型驱动后台状态。Agent 列表分组和父子状态合为一段短片，沿用机器状态短片的窗口和编码参数，右侧为英文 Pi 会话副本。用本地示例模型控制后台 Pi 的回复时间，每秒采集 30 帧。前 17 秒调用 sidebar-agents.sort-grouped 和 sidebar-agents.sort-priority 切换分组，再让 pi-tasks 完成。后 13 秒用 hc run --parent t1 --no-notify --bg --name scout 启动子会话，保持主会话为 Done，记录子会话从空闲到工作再到完成的过程。
 悬停短片沿用父子会话短片的完整窗口和编码参数。用隔离插件副本设置 hovered 和 hoveredChild，按原插件的悬停样式渲染。主会话 pi-tasks 空闲时，用 markUnread、markRead 和 terminal.pin 依次切换未读、已读、置顶和取消置顶。子会话 scout 的地址写入演示变量，沿用插件的 Copied 提示，不改系统剪贴板。指针移到 Pi 输入框后，提前 17 帧显示 Cmd+V，按本机 terminal.paste 的绑定标键。实际通过 hc attach 向 t2 发送带括号粘贴序列的 scout 地址 t3，不回车。将录到的输入框合入同一窗口，标注 66 帧。用 terminal.keep 打开独立标签页，在顶部标签栏标出 scout，保留 76 帧。点 Send back 对应 terminal.park，标出 Agents 下的 scout，停留 65 帧。再从子会话行点叉号，对应 terminal.kill，标出 Local 旁的垃圾桶计数从 0 变为 1，停留 93 帧。后期叠加英文引线和指针，每次标注 58 帧，指针用 26 帧移到按钮上，点击波纹持续 18 帧，第 4 帧后切换到结果画面。
