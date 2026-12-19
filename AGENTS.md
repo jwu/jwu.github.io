@@ -11,9 +11,11 @@
 
 这 4 份文件原样复制自 `dwbonk-godot` 的 `specs/writing/`，来源版本为 `ca934a93`。其中指向目录外的游戏工程文档、工单模板和 `just check punctuation` 属于源项目。本站按上面的范围应用写作规则，手动自查。同步规范时保留上游出处并核对根目录的 [LICENSE](LICENSE)。
 
-## 开发日志
+## 网站维护
 
-新增或修订逐日日志时，从[网站工作流](WORKFLOW.md)进入[编写开发日志](workflows/devlog.md)，按[开发日志书写规范](specs/devlog.md)验收。
+改动前从[网站工作流](WORKFLOW.md)选择对应任务。博客、首页新闻、作品和发布范围见[网站栏目与交付规范](specs/site.md)。逐日记录、日历、卡片和详情页见[开发日志规范](specs/devlog.md)。
+
+记录新约定时，把可检查的结果写在 `specs/`，把操作步骤写在 `workflows/`。步骤按依赖顺序编号，每步以加粗的动作短句开头。同一条规则只在一处定义，其他位置链接到对应小节。新增流程时更新 [WORKFLOW.md](WORKFLOW.md)。
 
 ## 视频录制
 
@@ -22,5 +24,4 @@
 ## 技术博客
 
 - 写个人配置时，先从 [dotfiles](https://github.com/jwu/dotfiles) 核对实现。用 `chezmoi source-path` 定位源文件。区分平台、按键模式和外部依赖，说明每个操作能看到的结果。引用具体实现时链接到对应版本。不要把未核实的使用习惯写成作者经历。
-- 博客入口是 `wiki/index.html`。文章沿用 `wiki/` 下的 Markdown 页面和 `layout: page`。模板用 `title` 生成一级标题，正文从二级标题开始。用 `description` 写列表摘要。只有在文章头部设置 `blog: true` 的页面才会出现在博客列表中。
-- 调整列表时保留已有文章的公开地址。检查首页、博客入口、文章页和返回链接。Jekyll 构建排除 `AGENTS.md`、`WORKFLOW.md`、`specs/` 和 `workflows/`。
+- 技术文章用 `layout: page`。模板用 `title` 生成一级标题，正文从二级标题开始。收录已有文章时按[更新博客和新闻](workflows/site.md#更新博客和新闻)操作。

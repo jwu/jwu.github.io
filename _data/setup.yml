@@ -17,7 +17,7 @@
   icon: herdr.png
   name: Herdr
   path: /setup/herdr/
-  summary: 我给 Herdr 做了两个侧栏面板，按项目找终端，按状态找 Agent。点一下窗格标题里的终端编号，就能让 Pi 自己去读另一个终端的日志。
+  summary: 我用 Herdr 管理多台机器上的终端和编程 Agent，还给它写了一组界面插件，按项目找终端，按状态找 Agent。
 - id: arch
   icon: arch.svg
   name: Arch Linux

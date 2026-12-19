@@ -74,6 +74,8 @@ article {max-width:780px;margin:50px auto;overflow-wrap:anywhere;font-size:18px;
 article h1 {font-size:clamp(36px,5vw,56px);margin:30px 0}
 h2 {font-size:34px}
 article h2,article h3 {margin:1.5em 0 .7em}
+article > div[lang] h2 {padding-bottom:.3em;border-bottom:1px solid var(--line)}
+article > div[lang] h3 {padding:.45em .65em;border-radius:6px;background:color-mix(in srgb,var(--signal) 10%,transparent);white-space:normal;line-height:1.4}
 article a {color:var(--signal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 article a:hover {color:var(--signal-hover)}
 nav a:hover {opacity:.66}
@@ -356,7 +358,10 @@ figcaption {display:flex;align-items:center;position:absolute;bottom:3%;right:5.
   .portals a {padding:18px 12px 22px 0}
   .portals h2 {margin-bottom:6px}
 }
+.herdr-working {display:inline-block;width:.85em;height:.85em;vertical-align:-.07em;color:#e5c07b;stroke-width:3.2}
+@keyframes herdr-spin {to {transform:rotate(1turn)}}
 @media (prefers-reduced-motion:no-preference) {
+  .herdr-working {animation:herdr-spin .9s linear infinite}
   :root {--fade:color .82s ease-in-out, background-color .82s ease-in-out, border-color .82s ease-in-out}
   body, .brand svg, #theme, .hello, .hello::before, .intro, .portals p,
   figcaption, #motion:not(:hover), .featured :is(p,span), .series, .series :is(a,p,span),

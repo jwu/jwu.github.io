@@ -80,4 +80,4 @@ return platform === 'linux' ? 50 : 10_000;
 | 让子 Agent 在可以随时接入的终端里工作 | [pi-herdr-agents](https://github.com/jwu/pi-herdr-agents) |
 | 在多个扩展里共用 Markdown 角色定义 | [pi-agent-profiles](https://github.com/jwu/pi-agent-profiles) 共享库 |
 
-要在独立终端里试一次派发，可以跟着 [Pi 与 Herdr 配置教程](/wiki/pi-herdr/)操作。所有项目的源码入口都在[「我的作品」](/tools/#pi)里。
+我会在[《Pi + Herdr 多 Agent 工作流设计》](/wiki/pi-herdr/)里介绍多个 Pi 如何分工。所有项目的源码入口都在[「我的作品」](/tools/#pi)里。
