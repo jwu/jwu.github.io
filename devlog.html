@@ -1,0 +1,37 @@
+---
+layout: default
+study: terrain
+wide: true
+title: 开发日志
+lang: zh-CN
+lead: 这里记着我折腾 Pi、Herdr 和 Obsidian 时碰到的问题，还有当时想到的办法。
+description: Pi + Herdr 工作流和 Obsidian 工作流的开发日志。
+---
+<div class="devlog-projects">
+{% for group in site.data.devlog %}
+<section id="{{ group.id | escape }}">
+<h2>{{ group.project | escape }}</h2>
+{% assign journal = site.pages | where: "devlog_project", group.id | sort: "date" | reverse %}
+{% if journal.size > 0 %}
+<ol class="devlog-index">
+  {% for entry in journal %}
+    <li><a href="{{ entry.url }}"><time datetime="{{ entry.date }}">{{ entry.date }}</time>{{ entry.title | escape }}</a></li>
+  {% endfor %}
+</ol>
+{% else %}
+<ol>
+  {% assign entries = group.entries | sort: "time" | reverse %}
+  {% for entry in entries %}
+    <li>
+      <div class="devlog-meta">
+        <time datetime="{{ entry.time | replace: ' ', 'T' }}:00+08:00">{{ entry.time }}</time>
+        {% if entry.commit %}<a href="{{ site.author.url }}/{{ entry.commit | escape }}">查看提交</a>{% endif %}
+      </div>
+      {{ entry.note | markdownify }}
+    </li>
+  {% endfor %}
+</ol>
+{% endif %}
+</section>
+{% endfor %}
+</div>

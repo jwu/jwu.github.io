@@ -40,18 +40,37 @@ description: 嗨，我叫囧尼，一名数字艺术创作者。我用代码做�
     </a>
   {% endfor %}
 </section>
+{% assign articles = site.pages | where: "blog", true %}
+{% assign releases = site.data.news | where: "verified_public", true %}
+{% assign news_dates = releases | concat: articles | map: "date" | uniq | sort | reverse %}
 {% assign news_count = 0 %}
 {% capture news_items %}
-  {% for item in site.data.news %}
-    {% unless item.verified_public == true and site.data.news_repos contains item.repo %}{% continue %}{% endunless %}
-    <div class="update">
-      <time datetime="{{ item.date }}">{{ item.date }}</time>
-      <div>
-        <h3><a href="https://github.com/{{ item.repo | escape }}/releases/tag/{{ item.tag | url_encode }}">{{ item.title | escape }}</a></h3>
-        <p>{{ item.summary | escape }}</p>
+  {% for day in news_dates %}
+    {% assign day_releases = releases | where: "date", day %}
+    {% assign day_articles = articles | where: "date", day | sort: "day_order" | reverse %}
+    {% assign entries = day_releases | concat: day_articles %}
+    {% for item in entries %}
+      {% if forloop.index > day_releases.size %}
+        {% assign kind = "博客" %}
+        {% assign link = item.url %}
+        {% assign summary = item.description %}
+      {% else %}
+        {% unless item.verified_public == true and site.data.news_repos contains item.repo %}{% continue %}{% endunless %}
+        {% assign kind = "软件包" %}
+        {% assign tag = item.tag | url_encode %}
+        {% assign link = "https://github.com/" | append: item.repo | append: "/releases/tag/" | append: tag %}
+        {% assign summary = item.summary %}
+      {% endif %}
+      <div class="update">
+        <div class="update-meta"><time datetime="{{ day }}">{{ day }}</time><span>{{ kind }}</span></div>
+        <div>
+          <h3><a href="{{ link | escape }}">{{ item.title | escape }}</a></h3>
+          <p>{{ summary | escape }}</p>
+        </div>
       </div>
-    </div>
-    {% assign news_count = news_count | plus: 1 %}
+      {% assign news_count = news_count | plus: 1 %}
+      {% if news_count == 5 %}{% break %}{% endif %}
+    {% endfor %}
     {% if news_count == 5 %}{% break %}{% endif %}
   {% endfor %}
 {% endcapture %}

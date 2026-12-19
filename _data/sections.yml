@@ -6,12 +6,11 @@
   path: /setup/
   en: SETUP
   intro: 桌面、编辑器与终端配置
-- name: 开发工具
+- name: 我的作品
   path: /tools/
-  en: TOOLS
+  en: WORKS
   intro: 开源项目与插件
 - name: 开发日志
   path: /devlog/
   en: PLAY
-  intro: 用 Godot 做游戏的实验与取舍
-  nav: false
+  intro: Pi + Herdr 和 Obsidian 工作流

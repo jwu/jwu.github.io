@@ -1,0 +1,550 @@
+"2026-05-02":
+  image: devlog/status.webp
+  alt: 后来版本的状态栏。输入框上方是演示用的模型名和目录，下方是上下文用量。
+"2026-05-04":
+  folder: pi
+  video: signals
+  width: 1490
+  height: 650
+  label: Pi 开始工作后 Ghostty 出现蓝色进度条，任务结束后蓝条消失。
+  caption: 后来在 macOS 上录的短任务。看上方 Ghostty 的蓝条，下面是 Herdr 自己的状态提示。
+"2026-05-05":
+  image: devlog/choices.webp
+  alt: 后来版本的 pi-ask。上面能切换题目，下面可以选现成的答案，也可以自己写。
+"2026-05-07":
+  image: devlog/file-list.webp
+  alt: 后来版本的文件列表。左边是总数，右边展开后能看到每个文件的增删行数。
+  changes:
+    - summary: 移除撤销改动的命令
+      repo: pi-filechanges
+      sha: b8cd25a68621fd44dcde339081932702f776eb10
+      file: extensions/index.ts
+      diff: |2-
+        -  pi.registerCommand('filechanges-decline', {
+        -    description: 'Decline pi-made changes (reverts files, clears log)',
+        -    handler: async (args, ctx) => {
+        -      await declineAll(ctx, splitArgs(args));
+"2026-05-08":
+  changes:
+    - summary: 清空记录时不再等待
+      repo: pi-filechanges
+      sha: 77dd33462ee2b8a9763e6f1770669d82bad31234
+      file: extensions/index.ts
+      diff: |2-
+             },
+             handler: async (args, ctx) => {
+        -      await ctx.waitForIdle();
+        -
+               const tokens = splitArgs(args);
+               if (tokens.length === 0) {
+"2026-05-20":
+  changes:
+    - summary: 把网页正文转成 Markdown
+      repo: pi-webfetch
+      sha: 1c10e2fa02ce7fb669f3c9585bb8c79bb85a68f3
+      file: extensions/utils.ts
+      diff: |2-
+        +  const { Defuddle } = await import('defuddle/node');
+        +  const result = await Defuddle(html, url, {
+        +    markdown: true,
+        +    useAsync: false,
+        +  });
+        +  const markdown = result.contentMarkdown ?? result.content;
+"2026-05-21":
+  changes:
+    - summary: 向 Pi 报告读取错误
+      repo: pi-webfetch
+      sha: 35b55b736b6876461442a9df219b7b136fc8e001
+      file: extensions/index.ts
+      diff: |2-
+        +    if (event.toolName !== 'webfetch') return;
+        +    if (!isFailedWebFetchDetails(event.details)) return;
+        +    return { isError: true };
+        +  });
+         }
+"2026-05-22":
+  changes:
+    - summary: 先选人工字幕，再找自动字幕
+      repo: pi-webfetch
+      sha: 3e965f5ce518a2a36a7970a094c990531b03ea56
+      file: extensions/cli/ytdlp.ts
+      diff: |2-
+        +  const manualLanguage = pickSubtitleLanguage(info.subtitles, info.language);
+        +  if (manualLanguage) return { source: 'manual', language: manualLanguage };
+        +
+        +  const automaticLanguage = pickSubtitleLanguage(info.automatic_captions, info.language);
+        +  if (automaticLanguage) return { source: 'automatic', language: automaticLanguage };
+        +
+        +  return undefined;
+        +}
+"2026-05-29":
+  folder: pi
+  video: subagents
+  width: 1490
+  height: 1210
+  label: 主 Agent 等 scout 查完文章后，才动手改摘要。
+  caption: 后来用博客副本演示的阻塞式调用。主 Agent 收到查找结果后才改摘要。
+  changes:
+    - summary: 接收子进程的工具调用事件
+      repo: pi-subagents
+      sha: b524b4e1f8acb175360e526e99b4f52ca43ee460
+      file: extensions/subagent-executor.ts
+      diff: |2-
+        +      if (event.type === 'tool_execution_start') {
+        +        tools.push({
+        +          id: String(event.toolCallId ?? tools.length),
+        +          name: String(event.toolName ?? 'tool'),
+        +          args:
+        +            event.args && typeof event.args === 'object'
+        +              ? (event.args as Record<string, unknown>)
+        +              : {},
+        +          status: 'running',
+        +        });
+        +        emit();
+"2026-06-01":
+  changes:
+    - summary: 在提示词里列出可用角色
+      repo: pi-subagents
+      sha: 317ed5845379d3edd535bc03dab8460b29a82164
+      file: extensions/subagent-tool.ts
+      diff: |2-
+        +  const promptGuidelines =
+        +    agentNames.length > 0 ? [`Available subagents: ${agentNames}`] : undefined;
+        +
+           pi.registerTool({
+             name: 'subagent',
+"2026-06-05":
+  image: pi/fuzzy-at.webp
+  alt: 后来用同样的路径片段试了一次。左边是 Pi 原版，右边开了模糊补全。
+  changes:
+    - summary: 按路径模糊匹配候选文件
+      repo: pi-config
+      sha: 551a4d1268f8bf5282bedf849984a18f197bda10
+      file: extensions/fuzzy-at.ts
+      diff: |2-
+        +  paths.forEach((path, index) => {
+        +    const match = fuzzyMatchPath(path, query);
+        +    if (match) {
+        +      scored.push({ path, score: match.score, positions: match.positions, index });
+        +    }
+        +  });
+"2026-06-17":
+  changes:
+    - summary: 给子进程传入分支会话文件
+      repo: pi-subagents
+      sha: 50f27f5ea45f559f0125944f4f42c8c955cddd49
+      file: extensions/subagent-executor.ts
+      diff: |2-
+        +    if (options.session?.effective === 'fork' && options.session.file) {
+        +      args.push('--session', options.session.file);
+        +    }
+             args.push(buildTaskArgument(options.task, taskFilePath));
+"2026-07-23":
+  changes:
+    - summary: 读取响应里的图片类型
+      repo: pi-webfetch
+      sha: f6aab996063885790da9ae72086274c3c7b0a424
+      file: extensions/cli/image.ts
+      diff: |2-
+        +  const mimeType = contentType(response);
+        +  if (!response.ok || !mimeType || !SUPPORTED_IMAGE_TYPES.has(mimeType)) {
+        +    await discardBody(response);
+        +    return undefined;
+        +  }
+"2026-09-23":
+  changes:
+    - summary: 按平台设置进度信号间隔
+      repo: pi-config
+      sha: 42742a934a0cf12627a1caf0863d0e13d31299e8
+      file: extensions/terminal-signals.ts
+      diff: |2-
+        +export function progressKeepaliveMs(platform: NodeJS.Platform = process.platform): number {
+        +  return platform === 'linux' ? 50 : 10_000;
+        +}
+"2026-11-10":
+  image: devlog/lists.webp
+  alt: 用当天的版本重现两份列表。左边的 Spaces 列出工作区，右边的 Agents 列出正在使用的 Pi 和子 Agent。
+  changes:
+    - summary: 在 Agent 名下显示机器名
+      repo: herdr-sidebar-mods
+      sha: cbb3de2c18d071af4adef98da22a4ba4e32965f3
+      file: mods/sidebar-agents/main.js
+      diff: |2-
+        +            .child(h_flex().flex_1().min_w(0).gap(4).items_center().text_size(11).text_color(t.dim)
+        +              .child(svg(`mods/workspace-chrome/${machine ? "server" : "monitor"}.svg`).size(12).flex_none().text_color(t.dim))
+        +              .child(div().min_w(0).truncate().child(machine ?? "Local")))
+        +            .when(Boolean(g), (el) => el.child(div().flex_none().max_w(110).min_w(0).child(this.gitTail(g, t))))));
+"2026-11-11":
+  image: devlog/ports.webp
+  alt: 左边是改动前的 Spaces，右边是改动后的同一对工作区。博客用 4018 端口，文档用 4028 端口。
+  folder: devlog
+  video: ports-start
+  width: 1490
+  height: 434
+  label: 启动预览服务，Spaces 里出现 4018 端口。
+  caption: 用当天的侧栏版本重录。右边启动预览服务，左边的工作区名下就多了一个端口。
+  changes:
+    - summary: 在工作区下方显示端口
+      repo: herdr-sidebar-mods
+      sha: 7bed383f68f0c11a6db1a6f499bd74d2d58c8891
+      file: mods/sidebar-spaces/main.js
+      diff: |2-
+        +      .child(this.row(row, t))
+        +      .when(has, (el) => el.child(this.portRow(w, t, row.tree)));
+        +  }
+    - summary: 复制远端端口时带上主机名
+      repo: herdr-sidebar-mods
+      sha: bb1c99e0bfc0288dac9219f144a42c83bedb6925
+      file: mods/sidebar-spaces/main.js
+      diff: |2-
+        -              cx.write_to_clipboard(`localhost:${p.number}`);
+        -              window().push_toast({ title: `localhost:${p.number}`, description: `Copied: no tunnel from here to ${w.machine}.`, level: "info" });
+        +              cx.write_to_clipboard(`${host}:${p.number}`);
+        +              window().push_toast({ title: `${host}:${p.number}`, level: "info" });
+"2026-11-15":
+  image: devlog/awake.webp
+  alt: 「Local」旁边的咖啡杯是防休眠开关。
+  changes:
+    - summary: 保持本机唤醒
+      repo: herdr-sidebar-mods
+      sha: 4451842a97b79946b1697a0e5c8ef47736f4e8db
+      file: mods/sidebar-spaces/main.js
+      diff: |2-
+        +  'if [ "$p" -gt 1 ]; then',
+        +  '  caffeinate -d -i -w "$p" </dev/null >/dev/null 2>&1 &',
+        +  'else',
+        +  '  caffeinate -d -i </dev/null >/dev/null 2>&1 &',
+        +  'fi',
+"2026-11-16":
+  changes:
+    - summary: 切换焦点后定位到对应行
+      repo: herdr-sidebar-mods
+      sha: e6414f396da6dea3bd1d63457f08ad61cd04d177
+      file: mods/sidebar-agents/main.js
+      diff: |2-
+        +    if (navigated || this.activeAt !== this.revealedAt) {
+        +      this.revealed = active;
+        +      this.revealedAt = this.activeAt;
+        +      if (this.activeAt >= 0) this.scroll.scroll_to_item(this.activeAt);
+        +    }
+"2026-11-18":
+  changes:
+    - summary: 给滚动条留出空间
+      repo: herdr-sidebar-mods
+      sha: a3480454af0e1a9bd5bf8eb1feb14375e3adb80e
+      file: mods/sidebar-agents/main.js
+      diff: |2-
+        +// How far the bar's lane reaches in from the right edge (it is 6pt wide, drawn
+        +// 4.5pt in): rows stop exactly where it starts, so nothing sits under it and
+        +// nothing leaves a visible gap either.
+        +const SCROLL_GUTTER = 11;
+"2026-11-19":
+  changes:
+    - summary: 只给可见的工作区编号
+      repo: herdr-sidebar-mods
+      sha: 8460dc23dd4ee19423b624082cd67639e1536322
+      file: mods/sidebar-spaces/main.js
+      diff: |2-
+        +      const folded = this.folded.has(m);
+        +      const visible = !folded && (collapsed || !rebuilt);
+        +      return { m, machine, repair, rebuilt, folded, rows: visible ? rows.filter(r => (r.w.machine ?? null) === m) : [] };
+        +    });
+"2026-11-23":
+  image: devlog/child-tree.webp
+  alt: 在 Spaces 里展开「开发日志」，能看到它的子终端 scout。
+  changes:
+    - summary: 点击编号复制完整地址
+      repo: herdr-sidebar-mods
+      sha: 9455a563629214a2fbce3d1fc4e9affde2f2ecca
+      file: mods/pane-send-back/main.js
+      diff: |2-
+        +        .on_click((_e, cx) => {
+        +          cx.stop_propagation();
+        +          cx.write_to_clipboard(p.terminal);
+        +        })
+        +        .child(p.terminal.split("/").at(-1))))
+    - summary: 注册创建子终端的工具
+      repo: pi-herdr-agents
+      sha: 2f8f18297db94eea857c133bf8bc6d62e0996442
+      file: extensions/hc-tools.ts
+      diff: |2-
+        +    name: 'hc_run',
+        +    label: 'HC Run Pi',
+        +    description:
+        +      'Start an interactive Pi child in a persistent HC terminal and send its first task once Pi is ready.',
+        +    promptSnippet: 'Delegate a scoped task to an interactive Pi child in Herdr Core.',
+"2026-11-24":
+  folder: pi
+  video: herdr-split
+  width: 1490
+  height: 1516
+  label: 用 /split 和 /vsplit 从同一段对话分出两个窗格。
+  caption: 后来重录的分屏操作。两个新窗格接着同一段对话，分别写开头和拟标题。
+  changes:
+    - summary: 优先使用自定义窗格名
+      repo: herdr-sidebar-mods
+      sha: a74f20d1b1e9e0963a46327f6a8cb5880c423c9a
+      file: mods/pane-header/main.js
+      diff: |2-
+        -    const name = ((p.program?.agent || p.program?.shell) && p.program.name) || p.title || p.program?.name || "shell";
+        +    const name = p.name || ((p.program?.agent || p.program?.shell) && p.program.name) || p.title || p.program?.name || "shell";
+             const pic = icon(p.program, 14, t.dim);
+    - summary: 在分屏里启动会话分支
+      repo: pi-config
+      sha: 5903fa59eb3c5cb20d4d493f2cb08e7b5b0476f3
+      file: extensions/herdr-split.ts
+      diff: |2-
+        +): string[] {
+        +  const script = 'cd -- "$1" && pi --fork "$2"; exec "$0" -l';
+        +  const payload = {
+        +    direction,
+        +    pane,
+"2026-11-25":
+  image: devlog/short-id.webp
+  alt: 左边只能看见名称，右边的 scout 旁边多了终端编号 t5。
+  folder: pi
+  video: herdr-agents
+  width: 1490
+  height: 1210
+  label: 子 Agent 查文章时，主 Agent 先改摘要，再接收回报。
+  caption: 后来用博客副本做的演示。scout 还在查文章，主 Agent 已经动手改摘要了。
+  changes:
+    - summary: 在侧栏显示终端短编号
+      repo: herdr-sidebar-mods
+      sha: 0d3534adfdea54cee0d7f37e0fefa4c17d6947cb
+      file: mods/sidebar-agents/main.js
+      diff: |2-
+        -        .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).child(k.name || k.template || k.program?.name || k.address)))
+        +        .child(div().flex_initial().min_w(0).truncate().text_color(t.foreground).child(k.name || k.template || k.program?.name || "Terminal"))
+        +        .child(div().ml(8).flex_none().text_size(11).text_color(t.dim).child(terminalId)))
+    - summary: 移除等待命令 hc_wait
+      repo: pi-herdr-agents
+      sha: 68660475623c0ed6887689352dc006585879037c
+      file: extensions/hc-tools.ts
+      diff: |2-
+        -  pi.registerTool({
+        -    name: 'hc_wait',
+        -    label: 'HC Wait',
+        -    description:
+        -      'Wait for one related agent or for this terminal’s HC children. A message or timeout can end the wait before the work is complete.',
+"2026-11-26":
+  changes:
+    - summary: 从侧栏复制终端地址
+      repo: herdr-sidebar-mods
+      sha: 1419e7c492703641713f5e26c7bd21d5cbe21b69
+      file: mods/sidebar-agents/shared.js
+      diff: |2-
+        +        .on_click((_e, cx) => {
+        +          cx.stop_propagation();
+        +          cx.write_to_clipboard(address);
+        +          timer?.cancel();
+        +          timer = cx.timer.after(2000, cx => {
+    - summary: 从快照创建临时会话
+      repo: pi-btw
+      sha: 551bd927942f79c003c45351c2c8433fb26c2b85
+      file: src/agent.ts
+      diff: |2-
+        +		resourceLoader: loader,
+        +		tools,
+        +		sessionManager: SessionManager.inMemory(ctx.cwd, undefined, snapshot.entries),
+        +		settingsManager,
+        +	});
+"2026-11-27":
+  image: devlog/children.webp
+  alt: 同一个 scout 还在跑。左边旧版的主 Agent 已经亮了绿点，右边改成了黄点。
+  folder: devlog
+  video: child-status
+  width: 538
+  height: 398
+  label: scout 工作时上方的绿点变黄，结束后恢复绿色。
+  caption: 用当天的侧栏版本重录。下方的 scout 开始工作，上方 blog 右边的绿点就变黄。
+  changes:
+    - summary: 根据子任务状态选择圆点颜色
+      repo: herdr-sidebar-mods
+      sha: a100aa35a8c414118a442a6fa7be2ac3c5448977
+      file: mods/sidebar-agents/main.js
+      diff: |2-
+        -    if (a.status === "done") return statusDot(t.done ?? t.dim);
+        +    if (a.status === "done") return statusDot(a.childrenWorking ? t.ansi3 : (t.done ?? t.dim));
+"2026-11-28":
+  changes:
+    - summary: 把回报写入收件箱
+      repo: pi-herdr-agents
+      sha: 96ab3d0642bcfc95ea7087d1c58f5b989875a75d
+      file: extensions/hc-mailbox.ts
+      diff: |2-
+        +    const temporary = join(dir, `${id}.tmp`);
+        +    try {
+        +      await writeFile(temporary, message, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+        +      await rename(temporary, join(dir, `${id}.message`));
+        +    } catch (writeError) {
+        +      await rm(temporary, { force: true }).catch(() => {});
+"2026-11-29":
+  changes:
+    - summary: 通过收件箱发送消息
+      repo: pi-herdr-agents
+      sha: 68853e5da10769b4b678061c8f1873f34002a05c
+      file: extensions/hc-tools.ts
+      diff: |2-
+        +        return result(
+        +          await sendWithMailbox(hc, recipient.address, sender, body, {
+        +            root: inboxRoot,
+        +            signal,
+        +            writeRemote,
+        +          }),
+        +        );
+"2026-11-30":
+  changes:
+    - summary: 统一 CPU 和内存的警示颜色
+      repo: herdr-sidebar-mods
+      sha: da2359ac439987fe3981ef13e3eaa28e77707f84
+      file: mods/sidebar-spaces/main.js
+      diff: |2-
+        +const USAGE_WARN = 70;
+        +const USAGE_HIGH = 85;
+    - summary: 让同一批消息按顺序送达
+      repo: pi-herdr-agents
+      sha: f02f30f4ae813590da750b3aa5b5217a1a1a9979
+      file: extensions/hc-mailbox.ts
+      diff: |2-
+        -          if (!pending.length || reason === 'ack') return;
+        +          // Wait for an earlier handoff to commit before delivering newer messages.
+        +          if (!batch.length || reason === 'ack' || batch.some(({ id }) => inFlight.has(id))) return;
+"2026-12-01":
+  changes:
+    - summary: 调整更新检查间隔
+      repo: herdr-sidebar-mods
+      sha: 932fe6f9669b566e2f9879ca7380a4de103566cd
+      file: mods/sidebar-agents/update.js
+      diff: |2-
+        -const DAY = 24 * 3600 * 1000;
+        +const CHECK_INTERVAL = 6 * 3600 * 1000;
+"2026-12-03":
+  changes:
+    - summary: 展开分组时保留滚动位置
+      repo: herdr-sidebar-mods
+      sha: bdcce6dace0a38e58b46c6c4b9d71bec3f8e8571
+      file: mods/sidebar-agents/main.js
+      diff: |2-
+        -    if (navigated || this.activeAt !== this.revealedAt) {
+        -      this.revealed = active;
+        -      this.revealedAt = this.activeAt;
+        -      if (this.activeAt >= 0) this.scroll.scroll_to_item(this.activeAt);
+        -    }
+        +    // Folding can move the active row without changing focus.
+        +    const reveal = navigated || (!this.foldChanged && this.activeAt !== this.revealedAt);
+        +    this.foldChanged = false;
+        +    this.revealed = active;
+        +    this.revealedAt = this.activeAt;
+        +    if (reveal && this.activeAt >= 0) this.scroll.scroll_to_item(this.activeAt);
+"2026-12-04":
+  changes:
+    - summary: 在布局里载入两份列表
+      repo: herdr-sidebar-mods
+      sha: eb39f2346551a1a89a31224622512ee9e05b61b8
+      file: layouts/main-mine.json
+      diff: |2-
+        +              "content": {
+        +                "mod": "sidebar-spaces"
+        +              },
+        +              "size": {
+        +                "weight": 1
+        +              },
+        +              "min": 90
+        +            },
+        +            {
+        +              "id": "agents",
+        +              "type": "block",
+        +              "content": {
+        +                "mod": "sidebar-agents"
+        +              },
+        +              "size": {
+        +                "weight": 1
+        +              },
+        +              "min": 90
+"2026-12-05":
+  image: devlog/branch.webp
+  alt: 同一窗格的标题栏。左边还带着分支名 main，右边只保留了目录。
+  changes:
+    - summary: 只显示目录名
+      repo: herdr-sidebar-mods
+      sha: 924790a9f96c42fa065fb0477017ec9bdcfcd86b
+      file: mods/pane-header/main.js
+      diff: |2-
+        -      .child(div().flex_1().truncate().text_color(t.dim).child(location))
+        +      .child(div().flex_1().truncate().text_color(t.dim).child(folder(p.cwd)))
+"2026-12-07":
+  image: devlog/corners.webp
+  alt: 看窗格左上角的蓝色弧线。左边的底色越过了弧线，右边的底色贴着圆角收住了。
+  changes:
+    - summary: 设置窗格圆角和外侧底色
+      repo: herdr-sidebar-mods
+      sha: 655d5672fd2f2c11b8ca6dbcaef63094b259dc57
+      file: layouts/main-mine.json
+      diff: |2-
+        -                      "radius": 10,
+        +                      "corners": {
+        +                        "radii": [10, 10, 10, 10],
+        +                        "outside": "chrome"
+        +                      },
+"2026-12-08":
+  image: devlog/notice.webp
+  alt: 用后来版本复现。子 Agent 正常结束但没有发回消息，主会话收到了 silent_done 提醒。
+  changes:
+    - summary: 子任务结束后检查是否回报
+      repo: pi-herdr-agents
+      sha: b1712521506341bec7f7d6ab32d68fc8c184c48c
+      file: extensions/hc-health.ts
+      diff: |2-
+        +  pi.on('agent_settled', async ({ aborted }) => {
+        +    const error = runError(lastRun);
+        +    const missingReport = lastRun.length > 0 && !reportedToParent;
+             lastRun = [];
+        +    reportedToParent = false;
+        +    if (aborted) return;
+             if (error) await report(`stopped with an error and cannot report on its own:\n\n${error}`);
+        +    else if (missingReport && !silentNoticeSent) {
+        +      silentNoticeSent = true;
+        +      // Not awaited, so Pi reports the child as done without waiting for hc.
+        +      void report(
+        +        '[silent_done] finished its run without reporting to its parent with hc_send. Read its transcript with hc_read. No further silent_done notice is sent until it reports to its parent.',
+        +      );
+        +    }
+"2026-12-09":
+  changes:
+    - summary: 从当前进程取得启动命令
+      repo: pi-herdr-agents
+      sha: 2c7eb678e9a78eacee55fdeca4c22dcfe4283c16
+      file: extensions/hc-tools.ts
+      diff: |2-
+        +export function piSelfCommand(entry = process.argv[1], executable = process.execPath) {
+        +  if (entry && isAbsolute(entry) && !bunVirtualEntry.test(entry)) {
+        +    try {
+        +      if (statSync(entry).isFile()) return [executable, entry];
+        +    } catch {
+        +      // An unavailable entry cannot be passed to the current runtime.
+        +    }
+        +  }
+        +  // A compiled Pi is its own runtime. A generic runtime without a script entry is not Pi.
+        +  return /^(node|bun)(\.exe)?$/i.test(basename(executable)) ? undefined : [executable];
+        +}
+"2026-12-11":
+  changes:
+    - summary: 共享正在进行的 Git 扫描
+      repo: herdr-sidebar-mods
+      sha: ea080cb2871c3ac718f9a6720a3992b3e38d2b3f
+      file: mods/sidebar-agents/shared.js
+      diff: |2-
+        +const gitInFlight = globalThis[Symbol.for("herdr.sidebar.git.inFlight.v1")] ??= new Map();
+        +const gitWorktrees = globalThis[Symbol.for("herdr.sidebar.git.worktree.v1")] ??= new Map();
+"2026-12-15":
+  changes:
+    - summary: 在后台清理关闭的收件箱
+      repo: pi-herdr-agents
+      sha: fea6d14eb0f66e9854bf13fdd5e7809af48a4db2
+      file: extensions/hc-mailbox.ts
+      diff: |2-
+             wake();
+        +    const cleaner = new HcClient(pi.exec.bind(pi), cleanup.signal);
+        +    void pruneClosedInboxes(cleaner, root, address, cleanup.signal).catch(reportCleanupError);
+           });

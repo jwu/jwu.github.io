@@ -3,7 +3,9 @@ highlighter: rouge
 permalink: pretty
 exclude:
   - AGENTS.md
+  - WORKFLOW.md
   - specs/
+  - workflows/
 title: 囧尼的工坊
 url: https://jwu.github.io
 author:

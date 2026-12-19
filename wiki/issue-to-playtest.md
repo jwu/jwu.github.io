@@ -21,4 +21,4 @@ description: 设想一个只有一名英雄、一种敌人、一个技能的小�
 
 给示例技能写一张需求单，列出范围内、范围外、恰好在边界上的三个预期结果。每条结果都要说明用测试还是录像核对。
 
-[Godot 模板的入口测试](/devlog/)
+[Godot 模板的入口测试](/devlog/godot-template/main-scene/)

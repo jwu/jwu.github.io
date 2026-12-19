@@ -5,6 +5,11 @@
     {% if page.blog or page.url contains '/wiki/' and page.url != '/wiki/' or page.url == '/bookmarks/' %}<a class="back" href="/wiki/">返回博客</a>{% endif %}
     {% assign setup_entry = site.data.setup | where: "path", page.url | first %}
     {% if setup_entry %}<a class="back" href="/setup/#{{ setup_entry.id }}">返回开发环境</a>{% endif %}
+    {% if page.devlog_project %}
+      {% assign project = site.data.devlog | where: "id", page.devlog_project | first %}
+      <a class="back" href="/devlog/{% if project %}#{{ project.id }}{% endif %}">返回开发日志</a>
+      {% if project %}<p class="eyebrow">{{ project.project | escape }}</p>{% endif %}
+    {% endif %}
     {% if page.series %}<p class="eyebrow">一张工单的旅程 / {{ page.number }} · 文章提纲</p>{% endif %}
     <h1 class="page-title{% if page.blog %} blog-title{% endif %}">{{ page.title }}</h1>
     {% if page.lead %}{{ page.lead | markdownify }}{% endif %}
@@ -15,7 +20,7 @@
       <kbd>/</kbd>
     </label>
     {% endif %}
-    {% if page.blog and page.date %}<time class="blog-date" datetime="{{ page.date }}">{{ page.date }}</time>
+    {% if page.layout == "devlog" or page.blog and page.date %}<time class="blog-date" datetime="{{ page.date }}">{{ page.date }}</time>
     {% elsif page.date %}<span class="post-date">{{ page.date | date_to_string }}</span>{% endif %}
   </div>
   {% if study %}

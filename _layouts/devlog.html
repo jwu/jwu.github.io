@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{{ content }}
+{% assign evidence = site.data.devlog_changes[page.date] %}
+{% if evidence %}{% include devlog-evidence.html %}{% endif %}
+{% assign journal = site.pages | where: "devlog_project", page.devlog_project | sort: "date" %}
+{% for entry in journal %}
+  {% if entry.url == page.url %}
+    {% unless forloop.first %}
+      {% assign before = forloop.index0 | minus: 1 %}
+      {% assign older = journal[before] %}
+    {% endunless %}
+    {% assign newer = journal[forloop.index] %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<div class="devlog-pager">
+  {% if older %}<a href="{{ older.url }}">上一篇 · {{ older.title | escape }}</a>{% endif %}
+  {% if newer %}<a href="{{ newer.url }}">下一篇 · {{ newer.title | escape }}</a>{% endif %}
+</div>

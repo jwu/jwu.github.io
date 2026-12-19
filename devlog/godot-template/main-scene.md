@@ -1,15 +1,12 @@
 ---
 layout: page
-study: terrain
-lead: 从 Godot 的第一个空场景开始，记录做游戏时的实验和取舍。
-title: 开发日志
 lang: zh-CN
-description: 从 Godot 入口场景开始，记录游戏开发里的具体取舍。
+title: 还没做第一关，先给空场景写个测试
+description: 从 Godot 项目设置里读取启动场景，检查它能否加载、实例化，以及根节点的类型是否正确。
+devlog_project: godot-template
 ---
 
 <p class="eyebrow">001 / Godot · 项目起步</p>
-
-## 还没做第一关，先给空场景写个测试
 
 一个刚建好的 Godot 项目，按下 F5 能打开窗口。等菜单、加载画面、第一关都加进来，工程设置里的启动路径还对吗？如果有人移动了文件，什么时候能发现？
 
@@ -17,7 +14,7 @@ description: 从 Godot 入口场景开始，记录游戏开发里的具体取舍
 
 这里有个容易忽略的细节。如果测试直接写死 `main.tscn`，即使项目已经指向另一个不存在的入口，测试依然可能通过。从设置读路径，就能检查启动时真正选中的那个场景。
 
-### 怎么复现
+## 怎么复现
 
 按模板 README 准备好 Godot 4.7 和相关工具，在模板根目录运行下面几条命令。
 
@@ -32,4 +29,4 @@ just play
 
 如果游戏以后改用 `Node2D` 做入口，这条测试也得跟着改。它记录的是这个模板当前的选择。
 
-[读这条测试](https://github.com/jwu/godot-template/blob/main/game/tests/unit/main_test.gd)
+[读这条测试](https://github.com/jwu/godot-template/blob/0b8b5b3879a257731c7d098e8c324e54fc51aae6/game/tests/unit/main_test.gd)

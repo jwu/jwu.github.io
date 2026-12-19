@@ -1,0 +1,34 @@
+{% comment %}
+复录用独立的 Herdr Core 和 Herdr App，沿用 main-mine 布局和 One Half Dark 主题。
+ports-start：对照 Terminal 的 complete.mp4。在 herdr-sidebar-mods 的 0daaa1b 版侧栏建「博客预览」工作区。
+用 hc keys 逐字输入 ./preview 4018，脚本执行 python3 -m http.server "$1" --bind 127.0.0.1。
+herdr-app shot 逐步截帧。开头 0.7 秒，每字 0.2 秒，输完留 0.9 秒，回车键帽先亮 0.5 秒。
+回车后依次保留命令、服务启动、端口出现三帧 0.2、0.6、0.8 秒，最后去掉键帽留 2.2 秒。
+端口对照图分别加载 b7f382b 和 0daaa1b，保持 4018、4028 两个预览服务运行。
+child-status：对照 Pi 的 signals.mp4。用 5fd5079 和 a100aa3 对照，同一个已结束本轮的 Pi 带一个工作中的 scout。
+在 a100aa3 下用 herdr-app shot 连续采集 Agents 列表 9 秒。1.5 秒时通过 hc send 让 scout 查日志，
+本地示例模型延时 4.6 秒回复。按采集时刻取最近帧。两个视频分别按 10、30 FPS 导出，H.264 CRF 15，
+yuv420p、无音轨、+faststart。封面取端口出现和黄点亮起时的画面。其他短片复用 setup/pi.md 的成片。
+{% endcomment %}
+<div class="devlog-evidence">
+  {% if evidence.image %}
+    <a href="/public/{{ evidence.image }}"><img src="/public/{{ evidence.image }}" alt="{{ evidence.alt | escape }}" loading="lazy"></a>
+    <p>{{ evidence.alt | escape }}</p>
+  {% endif %}
+  {% if evidence.video %}
+    {% include terminal-demo.html folder=evidence.folder clip=evidence.video width=evidence.width height=evidence.height label=evidence.label %}
+    <p>{{ evidence.caption | escape }}</p>
+  {% endif %}
+  {% for change in evidence.changes %}
+    <div class="devlog-diff">
+      <strong>{{ change.summary | escape }}</strong>
+      <div class="diff-file">
+        <span>{{ change.file | escape }}</span>
+        <a href="{{ site.author.url }}/{{ change.repo }}/commit/{{ change.sha }}" aria-label="查看 {{ change.repo }} 的完整提交 {{ change.sha | slice: 0, 7 }}">{{ change.repo }} · {{ change.sha | slice: 0, 7 }}</a>
+      </div>
+      {% capture newline %}
+{% endcapture %}{% assign lines = change.diff | split: newline %}
+      <pre><code>{% for line in lines %}{% assign start = line | slice: 0 %}<span{% if start == "+" %} class="add"{% elsif start == "-" %} class="del"{% endif %}>{{ line | escape }}</span>{% endfor %}</code></pre>
+    </div>
+  {% endfor %}
+</div>
