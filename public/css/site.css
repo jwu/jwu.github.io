@@ -113,7 +113,18 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
   background-color:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.catalog a small::after {float:right}
+.catalog small {display:flex;align-items:center;gap:12px;min-height:48px}
+.catalog a.external small::after {margin-left:auto;flex:none}
+.work-icon {position:relative;flex:none;width:44px;height:44px}
+.work-icon img {display:block}
+#pi .work-icon img {width:36px;height:36px}
+.catalog small:has(.work-icon img) {gap:18px}
+[data-theme=dark] #pi .work-icon img {filter:invert(1)}
+.work-icon svg {width:44px;height:44px;padding:8px;border-radius:10px;color:white;background:linear-gradient(145deg,#58647b,#252b39)}
+.work-icon img + svg {position:absolute;right:-7px;bottom:-6px;width:25px;height:25px;border:2px solid var(--card);border-radius:8px;padding:3px;stroke-width:2.2}
+#pi .work-icon svg {background:linear-gradient(145deg,#587efa,#3448b5)}
+#herdr .work-icon svg {background:linear-gradient(145deg,#a463ed,#7136c1)}
+#neovim .work-icon svg {background:linear-gradient(145deg,#e16a24,#b03d10)}
 .portals p,.catalog p,.series p,.directory>p,.archive p {color:var(--body);margin:0;line-height:1.8}
 .portals p,.catalog p {font-size:15px}
 .journal-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,43%);column-gap:7%;align-content:center;grid-template-rows:1fr 1fr}
@@ -161,17 +172,17 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
 }
 .devlog-projects {display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .devlog-projects section {padding:24px;background:var(--card);border:1px solid var(--line);border-radius:6px;scroll-margin-top:20px}
-.devlog-projects h2 {display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin-bottom:12px;white-space:normal}
-.devlog-icons {display:flex;align-items:center;gap:5px;flex:none}
-.devlog-icons img[src$="/pi.svg"] {width:26px;height:26px}
+.devlog-projects h2 {display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;font-size:22px;line-height:1.35;margin-bottom:12px;white-space:normal}
+.devlog-icons {display:flex;align-items:center;gap:8px}
+.devlog-icons img[src$="/pi.svg"] {width:46px;height:46px}
 [data-theme=dark] .devlog-icons img[src$="/pi.svg"] {filter:invert(1)}
-.devlog-index {list-style:none;margin:0;padding:0;max-height:min(526px,60svh);overflow-y:auto;scrollbar-gutter:stable}
+.devlog-index {list-style:none;margin:0;padding:0;max-height:var(--list-height,421px);overflow-y:auto;scrollbar-gutter:stable}
 .devlog-index:focus-visible {outline:2px solid var(--signal);outline-offset:3px}
 .devlog-index li {border-top:1px solid var(--line)}
-.devlog-index a {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:3px;padding:13px 10px;font-size:16px;line-height:1.6}
+.devlog-index a {display:grid;grid-template-columns:90px minmax(0,1fr);align-items:baseline;gap:3px 10px;overflow-wrap:anywhere;padding:13px 8px;font-size:16px;line-height:1.6}
 .devlog-index a.is-current {background:color-mix(in srgb,var(--signal) 9%,transparent);box-shadow:inset 3px 0 var(--signal);color:var(--signal)}
 .devlog-index a.is-current time {color:inherit}
-.devlog-index time {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.devlog-index time {white-space:nowrap;font:500 14px/1.6 Plex,monospace;color:var(--muted)}
 .devlog-index a:hover {color:var(--signal)}
 .devlog-evidence {margin-top:24px}
 .devlog-evidence img,.devlog-evidence video {border-radius:7px}
@@ -190,7 +201,7 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
 .devlog-pager .pager-title {text-decoration:underline;text-decoration-thickness:1px}
 .devlog-pager [rel="next"] {grid-column:2;text-align:right}
 .devlog-pager span:first-child {display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
-@media(max-width:600px) {.devlog-index time {width:100%}}
+@media(max-width:600px) {.devlog-index a {grid-template-columns:1fr}}
 .directory {margin-top:50px}
 .directory h1,.toolbar h1 {font-size:clamp(38px,5vw,56px);letter-spacing:0}
 .directory>p {margin:22px 0;max-width:38em}

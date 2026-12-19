@@ -1,3 +1,17 @@
+// A wrapped title still counts as one entry.
+function sizeLogList(list) {
+  const rows = Array.from(list.children).slice(0, 8)
+  function resize() {
+    const height = rows.reduce((sum, row) => sum + row.getBoundingClientRect().height, 0)
+    list.style.setProperty('--list-height', height + 'px')
+  }
+  resize()
+  const observer = new ResizeObserver(resize)
+  for (const row of rows) observer.observe(row)
+}
+
+for (const list of document.querySelectorAll('.devlog-index')) sizeLogList(list)
+
 function setupCalendar(calendar) {
   const allDates = new Map()
   for (const card of document.querySelectorAll('.devlog-projects section')) {

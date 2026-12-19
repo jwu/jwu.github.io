@@ -5,10 +5,12 @@
     - [godot-template, 项目模板, Godot 4.7 的入口场景、gdUnit4 测试和一组 just 命令。新项目可以直接从跑通第一个场景开始。]
     - [dotfiles, 开发环境, 用 chezmoi 管理多台机器上的配置，包括 Ghostty、Neovim、Pi 和 Herdr。]
 - id: herdr
+  product_icon: herdr.png
   title: Herdr 扩展
   items:
     - [herdr-sidebar-mods, Herdr 扩展, 给 Spaces 和 Agents 换一套侧栏。同时查看 Git 状态、机器负载和 Agent 消息。]
 - id: pi
+  product_icon: pi.svg
   title: Pi 扩展
   items:
     - [pi-config, 配置集合, 集中维护文件模糊匹配、工具结果高亮、终端进度提示和会话分屏等小功能。]
@@ -24,6 +26,7 @@
     - [pi-default-tools, 配置, 在项目或全局的 settings.json 里指定 Pi 启动时启用哪些工具。]
     - [pi-ask, 问答, 把澄清问题做成终端里的单选、多选或带预览的表单。源自 eko24ive/pi-ask。]
 - id: neovim
+  product_icon: neovim.svg
   title: Neovim 扩展
   items:
     - [gsearch.nvim, 搜索, 用 ripgrep 搜索项目，在常驻分屏里筛选、预览和跳转，来回看文件时保留搜索现场。]

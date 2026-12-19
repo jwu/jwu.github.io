@@ -32,7 +32,7 @@ description: Pi + Herdr 工作流和 Obsidian 工作流的开发日志。
 {% for group in site.data.devlog %}
 <section id="{{ group.id | escape }}" data-project="{{ group.project | escape }}">
 <h2>
-  <span class="devlog-icons">{% for icon in group.icons %}<img src="/public/tech/{{ icon | escape }}" width="36" height="36" alt="">{% endfor %}</span>
+  <span class="devlog-icons">{% for icon in group.icons %}<img src="/public/tech/{{ icon | escape }}" width="64" height="64" alt="">{% endfor %}</span>
   {{ group.project | escape }}
 </h2>
 {% assign journal = site.pages | where: "devlog_project", group.id | sort: "date" | reverse %}
