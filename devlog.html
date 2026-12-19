@@ -1,37 +1,45 @@
 ---
 layout: default
-study: terrain
 wide: true
 title: 开发日志
 lang: zh-CN
 lead: 这里记着我折腾 Pi、Herdr 和 Obsidian 时碰到的问题，还有当时想到的办法。
 description: Pi + Herdr 工作流和 Obsidian 工作流的开发日志。
 ---
+<div class="study journal-head">
+  <div class="study-copy">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {{ page.lead | markdownify }}
+  </div>
+  <section class="journal-calendar" aria-label="日志日历" hidden>
+    <div class="calendar-bar">
+      <select aria-label="选择日志月份"></select>
+      <button class="calendar-latest">最新</button>
+      <button aria-label="上个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button aria-label="下个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="calendar-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="calendar-days"></div>
+    <div class="calendar-key" role="group" aria-label="按项目筛选日历">
+      {% for group in site.data.devlog %}
+        <button data-project="{{ group.id }}" aria-pressed="true"><i class="calendar-dot {{ group.id }}"></i>{{ group.project | remove: " 工作流" }}</button>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="journal-day" aria-live="polite" hidden></div>
+</div>
 <div class="devlog-projects">
 {% for group in site.data.devlog %}
-<section id="{{ group.id | escape }}">
-<h2>{{ group.project | escape }}</h2>
+<section id="{{ group.id | escape }}" data-project="{{ group.project | escape }}">
+<h2>
+  <span class="devlog-icons">{% for icon in group.icons %}<img src="/public/tech/{{ icon | escape }}" width="36" height="36" alt="">{% endfor %}</span>
+  {{ group.project | escape }}
+</h2>
 {% assign journal = site.pages | where: "devlog_project", group.id | sort: "date" | reverse %}
-{% if journal.size > 0 %}
-<ol class="devlog-index">
-  {% for entry in journal %}
-    <li><a href="{{ entry.url }}"><time datetime="{{ entry.date }}">{{ entry.date }}</time>{{ entry.title | escape }}</a></li>
-  {% endfor %}
+<ol class="devlog-index" tabindex="0" aria-label="{{ group.project | escape }}的全部日志">
+  {% for entry in journal %}{% include devlog-entry.html %}{% endfor %}
 </ol>
-{% else %}
-<ol>
-  {% assign entries = group.entries | sort: "time" | reverse %}
-  {% for entry in entries %}
-    <li>
-      <div class="devlog-meta">
-        <time datetime="{{ entry.time | replace: ' ', 'T' }}:00+08:00">{{ entry.time }}</time>
-        {% if entry.commit %}<a href="{{ site.author.url }}/{{ entry.commit | escape }}">查看提交</a>{% endif %}
-      </div>
-      {{ entry.note | markdownify }}
-    </li>
-  {% endfor %}
-</ol>
-{% endif %}
 </section>
 {% endfor %}
 </div>
+<script src="/public/devlog.js" defer></script>

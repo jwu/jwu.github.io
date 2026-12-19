@@ -1,0 +1,165 @@
+"2026-03-31":
+  changes:
+    - summary: 指定日记目录和模版
+      repo: obsidian-vault-template
+      sha: 37f1216568b3734b3168bea0e369de4c04551396
+      file: .obsidian/daily-notes.json
+      diff: |2-
+        +{
+        +  "folder": "01-daily-日记",
+        +  "template": "99-system/templates/Daily Note Template"
+        +}
+    - summary: 按创建日期和反向链接找笔记
+      repo: obsidian-vault-template
+      sha: 37f1216568b3734b3168bea0e369de4c04551396
+      file: 99-system/bases/Daily References.base
+      diff: |2-
+        +filters:
+        +  or:
+        +    - date(created).format("YYYY-MM-DD") == this.file.name
+        +    - file.links.contains(this.file)
+"2026-04-01":
+  changes:
+    - summary: 区分协作说明和个人介绍
+      repo: obsidian-vault-template
+      sha: f4295877cc06c6a5c5707e5fc2bc795927cae368
+      file: AGENTS.md
+      diff: |2-
+        -`ABOUT-ME.md` 用于了解仓库主人 No Name 的背景、经历、兴趣与长期关注。
+        -`99-system/work-with-me.md` 用于了解与 No Name 协作的默认策略、判断标准与偏好。
+        +和我协作前，必须先阅读 `99-system/work-with-me.md`。
+        +要了解我的履历、兴趣爱好与长期目标，请阅读 `ABOUT-ME.md`。
+"2026-04-18":
+  changes:
+    - summary: 遇到重名时先确认
+      repo: obsidian-vault-template
+      sha: c7fa9d93046b0e2679fbc874681dff643bf30aac
+      file: .agents/skills/person-archiving/SKILL.md
+      diff: |2-
+        +- 如果没有：基于模板新建
+        +- 如果出现同名或疑似重名人物：先暂停并向用户确认，不要擅自合并
+"2026-05-10":
+  changes:
+    - summary: 只给空目录添加占位文件
+      repo: obsidian-vault-template
+      sha: 1ee2b3435527118bda9426c69f57e31b915c1d17
+      file: sync-from-work.sh
+      diff: |2-
+        +            # 确保有 .gitkeep（不覆盖已有文件）
+        +            if ! $DRY_RUN && [ -z "$(ls -A "${TMPL_SUB}" 2>/dev/null)" ]; then
+        +                $TOUCH "${TMPL_SUB}/.gitkeep"
+        +            fi
+    - summary: 跳过已有链接和代码块
+      repo: obsidian-vault-template
+      sha: fad1e5beff8b21d9a0114d2dfa80ab240ce47e36
+      file: .agents/skills/archive-wikilink-repair/SKILL.md
+      diff: |2-
+        +3. 跳过代码块、图片链接、普通 URL、已有 wikilink。
+"2026-05-11":
+  changes:
+    - summary: 把教程目录关联到教程模版
+      repo: obsidian-vault-template
+      sha: b93defd953911ee9f228fbe9f8eae1b2c52b61de
+      file: .obsidian/plugins/templater-obsidian/data.json
+      diff: |2-
+        +    },
+        +    {
+        +      "folder": "80-archive-档案库/Tutorial-教程",
+        +      "template": "99-system/templates/Tutorial Template.md"
+             }
+"2026-05-14":
+  changes:
+    - summary: 细化技术特点的写法
+      repo: obsidian-vault-template
+      sha: 53394046c802267b49177fb3bfcf16370958d6e9
+      file: 99-system/templates/Technique Template.md
+      diff: |2-
+         ## 特点
+        -说说他的亮点
+        +简单介绍技术特点
+        +- 基于什么语言、技术框架开发
+        +- 核心技术是什么
+        +- 有哪些功能
+        +- 有什么优势和劣势
+"2026-05-18":
+  changes:
+    - summary: 列出使用文章模版的笔记
+      repo: obsidian-vault-template
+      sha: 43629e537c99464a7fd2103322a81e10ec2e2367
+      file: 99-system/bases/Article.base
+      diff: |2-
+        +filters:
+        +  and:
+        +    - template == link("Article Template")
+        +    - file.folder != "99-system/templates"
+"2026-06-03":
+  changes:
+    - summary: 收链接前检查重复条目
+      repo: obsidian-vault-template
+      sha: 3602d1f4a1016736e7745211b65fdcbeaae03c5d
+      file: .pi/prompts/inbox.md
+      diff: |2-
+        +1. 先检查 `00-inbox-收件箱/inbox.md` 是否已有相同链接或高度相似条目,有则合并更新。
+"2026-06-07":
+  changes:
+    - summary: 确定同日条目的先后顺序
+      repo: obsidian-vault-template
+      sha: 8046da979b5cc67b2e79cd1494bcd56f75b66bc3
+      file: .pi/prompts/inbox.md
+      diff: |2-
+        -7. 写入后检查收件箱内所有条目，确保整体按日期（YYYY-MM-DD）降序排列（最新在最上面），同日条目保持相邻。
+        +7. 写入后检查收件箱内所有条目，确保整体按日期（YYYY-MM-DD）降序排列（最新在最上面），同日条目保持相邻，同日中后添加的条目排在上面。
+"2026-09-29":
+  changes:
+    - summary: 用发表日期命名文章笔记
+      repo: obsidian-vault-template
+      sha: a09dbb5aedfbfcb57604866babb9dd46e287c8a0
+      file: .pi/skills/article-archiving/SKILL.md
+      diff: |2-
+        +- 已知发布日期时，文件名使用 `(YYYY-MM-DD) Article Title.md`
+        +- 若只能确认年份，使用 `(YYYY) Article Title.md`；无法可靠确认日期时使用文章常用标题，不伪造日期
+"2026-11-14":
+  changes:
+    - summary: 标出可能随提交公开的字段
+      repo: obsidian-vault-template
+      sha: 564fe137307becd53354020efb0154280c362d6c
+      file: sync-from-work.sh
+      diff: |2-
+        +    print("  ⚠ 发现 %d 处疑似敏感字段，请人工确认后再提交：" % len(hits))
+        +    for rel_path, lineno, field, masked, ignored in hits:
+        +        tag = " [已被 .gitignore 忽略]" if ignored else " [将被提交!]"
+        +        print("    %s:%d  %s = %s%s" % (rel_path, lineno, field, masked, tag))
+    - summary: 同步后补回公开模版的忽略规则
+      repo: obsidian-vault-template
+      sha: d813de50a9f1293c8f1e5873cde3bafb8bbf3b11
+      file: sync-from-work.sh
+      diff: |2-
+        +for rule in "${TEMPLATE_IGNORE_RULES[@]}"; do
+        +    ensure_template_ignore "${rule}"
+        +done
+    - summary: 分别嵌入新建和修改的笔记列表
+      repo: obsidian-vault-template
+      sha: 2470e694b0c09d3638406dab425b68876ffd3c95
+      file: 99-system/templates/Daily Note Template.md
+      diff: |2-
+        -![[Daily References.base]]
+        +![[Daily References.base#今日创建]]
+        +
+        +![[Daily References.base#今日修改]]
+"2026-12-18":
+  changes:
+    - summary: 按本地日期查找其他项目的提交
+      repo: obsidian-vault-template
+      sha: 0f9483beb21d79aa4b3e198676437567a37f41f7
+      file: .pi/prompts/daily-note.md
+      diff: |2-
+        +- 一律按**本地时区（UTC+8）**判断归属，日记日期是本地日期
+        +- `events` 的 `created_at` 与 `commits` 的 `commit.author.date` 是 **UTC**，查询范围要换算：本地 `D` 日 00:00–23:59 = `D-1T16:00Z` ~ `DT15:59Z`
+    - summary: 跳过两种插件的原始配置
+      repo: obsidian-vault-template
+      sha: e6ac5413ac187897d0dc98ec49d50224fb5d5d0b
+      file: sync-from-work.sh
+      diff: |2-
+        +    --exclude='/plugins/iconic/data.json' \
+        +    --exclude='/plugins/iconic/data.json.backup*' \
+        +    --exclude='/plugins/obsidian-enhancing-export/data.json' \

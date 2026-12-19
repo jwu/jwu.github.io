@@ -116,14 +116,61 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
 .catalog a small::after {float:right}
 .portals p,.catalog p,.series p,.directory>p,.archive p {color:var(--body);margin:0;line-height:1.8}
 .portals p,.catalog p {font-size:15px}
-.devlog-projects {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.journal-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,43%);column-gap:7%;align-content:center;grid-template-rows:1fr 1fr}
+.journal-head .study-copy {align-self:end;padding-bottom:20px;text-wrap:pretty}
+.journal-calendar {grid-area:1/2/3;align-self:center}
+.calendar-bar,.calendar-key,.calendar-key button,.journal-day a span,.calendar-days button span {display:flex;align-items:center;gap:7px}
+.calendar-bar {margin:0 5px 8px}
+.calendar-bar select {margin-right:auto;font:inherit;font-size:19px;font-weight:600;background:var(--paper);color:var(--ink);border:none;cursor:pointer}
+.calendar-bar button {height:36px;min-width:36px;border-radius:8px;font:inherit;font-size:14px}
+.calendar-bar button:disabled {color:var(--muted);opacity:.5;cursor:default}
+.journal-calendar button:enabled:hover,.journal-calendar select:hover,.calendar-days button.is-hovered {background:var(--soft)}
+.journal-calendar :focus-visible {outline:2px solid var(--signal)}
+.calendar-week,.calendar-days {display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-variant-numeric:tabular-nums}
+.calendar-week {color:var(--muted);font-size:13px;margin-bottom:6px}
+.calendar-days {grid-template-rows:repeat(6,40px);row-gap:2px}
+.calendar-days>* {display:grid;place-items:center;position:relative;width:40px;height:100%;padding:0 0 4px;font:inherit;font-size:15px;border-radius:50%}
+.calendar-days>span {color:var(--muted);opacity:.72}
+.calendar-days button {font-weight:650}
+.calendar-days button span {position:absolute;bottom:5px;gap:3px}
+.calendar-dot {width:6px;height:6px;background:var(--signal);border-radius:50%;flex:none}
+.calendar-dot.obsidian {background:#9550db}
+[data-theme=dark] .calendar-dot.obsidian {background:#c195ff}
+.calendar-days button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.calendar-days button[aria-pressed=true]:hover {background:var(--body)}
+.calendar-days button[aria-pressed=true] i {background:currentColor}
+.calendar-key {justify-content:center;gap:4px;color:var(--muted);font-size:13px;margin-top:4px}
+.calendar-key button {font:inherit;padding:7px 10px;border-radius:8px}
+.calendar-key button[aria-pressed=false] {color:var(--muted);opacity:.62}
+.calendar-key button[aria-pressed=false] i {background:currentColor}
+.journal-day {border-top:1px solid var(--line);padding-top:15px;font-size:14px;color:var(--muted)}
+.journal-day a {display:grid;grid-template-columns:132px 1fr;gap:3px 12px;align-items:baseline;margin-top:10px;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.journal-day a span {font-size:13px;color:var(--muted)}
+.journal-day a:hover {color:var(--signal)}
+@media(max-width:540px),(min-width:801px) and (max-width:990px) {
+  .journal-day a {grid-template-columns:1fr}
+}
+@media(max-width:800px) {
+  .journal-head {display:block}
+  .journal-calendar {max-width:460px;margin:auto}
+  .journal-day {margin-top:16px;min-height:110px}
+  .calendar-days>* {max-width:100%;width:min(40px,12vw)}
+}
+@media(max-width:540px) {
+  .journal-day {min-height:158px}
+}
+.devlog-projects {display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .devlog-projects section {padding:24px;background:var(--card);border:1px solid var(--line);border-radius:6px;scroll-margin-top:20px}
-.devlog-projects h2 {font-size:22px;line-height:1.35;margin-bottom:12px}
-.devlog-projects ol {list-style:none;margin:0;padding:0}
-.devlog-projects li {border-top:1px solid var(--line);padding:18px 0}
-.devlog-projects li:last-child {padding-bottom:0}
-.devlog-projects .devlog-index li {padding:0}
-.devlog-index a {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:3px;padding:13px 0;font-size:16px;line-height:1.6}
+.devlog-projects h2 {display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin-bottom:12px;white-space:normal}
+.devlog-icons {display:flex;align-items:center;gap:5px;flex:none}
+.devlog-icons img[src$="/pi.svg"] {width:26px;height:26px}
+[data-theme=dark] .devlog-icons img[src$="/pi.svg"] {filter:invert(1)}
+.devlog-index {list-style:none;margin:0;padding:0;max-height:min(526px,60svh);overflow-y:auto;scrollbar-gutter:stable}
+.devlog-index:focus-visible {outline:2px solid var(--signal);outline-offset:3px}
+.devlog-index li {border-top:1px solid var(--line)}
+.devlog-index a {display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:3px;padding:13px 10px;font-size:16px;line-height:1.6}
+.devlog-index a.is-current {background:color-mix(in srgb,var(--signal) 9%,transparent);box-shadow:inset 3px 0 var(--signal);color:var(--signal)}
+.devlog-index a.is-current time {color:inherit}
 .devlog-index time {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .devlog-index a:hover {color:var(--signal)}
 .devlog-evidence {margin-top:24px}
@@ -138,12 +185,12 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
 .devlog-evidence .inline-video:has(video[width="538"]) {max-width:538px;margin-inline:auto}
 .devlog-evidence .add {background:#249c5938}
 .devlog-evidence .del {background:#ef545433}
-.devlog-pager {border-top:1px solid var(--line);margin-top:36px;padding-top:16px;display:grid;gap:6px;font-size:15px}
+.devlog-pager {border-top:1px solid var(--line);margin-top:36px;padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px;font-size:15px;line-height:1.6}
+.devlog-pager a {overflow-wrap:anywhere;text-decoration:none}
+.devlog-pager .pager-title {text-decoration:underline;text-decoration-thickness:1px}
+.devlog-pager [rel="next"] {grid-column:2;text-align:right}
+.devlog-pager span:first-child {display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
 @media(max-width:600px) {.devlog-index time {width:100%}}
-.devlog-projects p {margin:6px 0 0;line-height:1.75;font-size:16px;overflow-wrap:anywhere}
-.devlog-meta {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.devlog-meta a {color:var(--signal);text-underline-offset:4px}
-.devlog-meta a:hover {text-decoration:underline}
 .directory {margin-top:50px}
 .directory h1,.toolbar h1 {font-size:clamp(38px,5vw,56px);letter-spacing:0}
 .directory>p {margin:22px 0;max-width:38em}

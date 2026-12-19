@@ -1,20 +1,6 @@
 - id: pi-herdr
   project: Pi + Herdr 工作流
+  icons: [pi.svg, herdr.png]
 - id: obsidian
   project: Obsidian 工作流
-  entries:
-    - time: "2026-12-18 20:52"
-      note: 只看笔记库的提交，会漏掉当天写的代码。现在让 Pi 补日记时，也查一遍其他项目当天的提交。
-      commit: obsidian-vault-template/commit/0f9483beb21d79aa4b3e198676437567a37f41f7
-    - time: "2026-11-14 17:25"
-      note: 从工作库同步到公开模版时，保留模版自己的 `.gitignore`，免得把密钥文件也加进 Git。
-      commit: obsidian-vault-template/commit/d813de50a9f1293c8f1e5873cde3bafb8bbf3b11
-    - time: "2026-11-14 17:23"
-      note: 给同步脚本加了一道检查。扫到可能含有敏感信息的字段时，脚本会提醒我核对。
-      commit: obsidian-vault-template/commit/564fe137307becd53354020efb0154280c362d6c
-    - time: "2026-09-29 18:48"
-      note: 给 Pi 写了一个文章建档技能。发给它一篇文章的链接，它会在档案库里记下出处，整理原文要点。
-      commit: obsidian-vault-template/commit/a09dbb5aedfbfcb57604866babb9dd46e287c8a0
-    - time: "2026-06-07 12:12"
-      note: 把旧版日记编辑指南和几份不用的抓取工具说明移到了 `99-system/deprecated/`。
-      commit: obsidian-vault-template/commit/9b72a3a8da00fb0763d0afa7155efe6fa6d4a52e
+  icons: [obsidian.png]

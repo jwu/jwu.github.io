@@ -46,6 +46,23 @@ window.addEventListener('resize', () => {
   headingFrame = requestAnimationFrame(fitHeadings)
 })
 
+const pager = document.querySelector('.devlog-pager')
+if (pager) {
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    if (event.defaultPrevented || event.isComposing || event.repeat ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.target.isContentEditable || event.target.closest('input, textarea, select, video, audio, [role="slider"]') ||
+        document.querySelector('dialog[open]') || document.fullscreenElement) return
+
+    const rel = event.key === 'ArrowLeft' ? 'prev' : 'next'
+    const link = pager.querySelector(`a[rel="${rel}"]`)
+    if (!link) return
+    event.preventDefault()
+    link.click()
+  })
+}
+
 const search = document.querySelector('.study input[type="search"]')
 if (search) {
   search.closest('label').hidden = false

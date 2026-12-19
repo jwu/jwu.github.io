@@ -7,7 +7,7 @@
     {% if setup_entry %}<a class="back" href="/setup/#{{ setup_entry.id }}">返回开发环境</a>{% endif %}
     {% if page.devlog_project %}
       {% assign project = site.data.devlog | where: "id", page.devlog_project | first %}
-      <a class="back" href="/devlog/{% if project %}#{{ project.id }}{% endif %}">返回开发日志</a>
+      <a class="back" href="/devlog/{% if project %}?date={{ page.date }}#{{ project.id }}{% endif %}">返回开发日志</a>
       {% if project %}<p class="eyebrow">{{ project.project | escape }}</p>{% endif %}
     {% endif %}
     {% if page.series %}<p class="eyebrow">一张工单的旅程 / {{ page.number }} · 文章提纲</p>{% endif %}

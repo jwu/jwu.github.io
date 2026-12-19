@@ -2,7 +2,7 @@
 layout: default
 ---
 {{ content }}
-{% assign evidence = site.data.devlog_changes[page.date] %}
+{% assign evidence = site.data.devlog_changes[page.devlog_project][page.date] %}
 {% if evidence %}{% include devlog-evidence.html %}{% endif %}
 {% assign journal = site.pages | where: "devlog_project", page.devlog_project | sort: "date" %}
 {% for entry in journal %}
@@ -15,7 +15,7 @@ layout: default
     {% break %}
   {% endif %}
 {% endfor %}
-<div class="devlog-pager">
-  {% if older %}<a href="{{ older.url }}">上一篇 · {{ older.title | escape }}</a>{% endif %}
-  {% if newer %}<a href="{{ newer.url }}">下一篇 · {{ newer.title | escape }}</a>{% endif %}
-</div>
+<nav class="devlog-pager" aria-label="相邻日志">
+  {% if older %}<a rel="prev" aria-keyshortcuts="ArrowLeft" href="{{ older.url }}"><span>← <time datetime="{{ older.date }}">{{ older.date }}</time></span><span class="pager-title">{{ older.title | escape }}</span></a>{% endif %}
+  {% if newer %}<a rel="next" aria-keyshortcuts="ArrowRight" href="{{ newer.url }}"><span><time datetime="{{ newer.date }}">{{ newer.date }}</time> →</span><span class="pager-title">{{ newer.title | escape }}</span></a>{% endif %}
+</nav>
