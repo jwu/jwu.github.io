@@ -1,6 +1,7 @@
 @font-face{font-family:DM;src:url(../fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2);font-weight:500;font-display:swap}
 :root {
+  scrollbar-gutter:stable;
   --paper:#f5f6fc; --card:#edeff7; --ink:#191919; --body:#4d5369;
   --signal:#245bff; --on-signal:#fff; --signal-hover:#1746dd;
   --accent:#191919; --line:#d6d9e4; --soft:#e7eaf3; --muted:#60677c;
@@ -50,6 +51,7 @@ nav a {position:relative;padding:10px 0}
 nav [aria-current]::after {content:'';position:absolute;bottom:3px;left:0;right:0;height:2px;background:var(--accent)}
 button {cursor:pointer;color:inherit;background:none;border:0;display:grid;place-items:center}
 #theme {border-left:1px solid var(--line);padding:2px 2px 2px 26px;margin-left:-6px}
+#theme[hidden] {display:grid!important;visibility:hidden}
 #theme:hover {color:var(--accent)}
 
 h1,h2,h3 {margin:0;line-height:1.12;letter-spacing:-.04em;font-weight:580}
