@@ -31,5 +31,8 @@
     {% endif %}
   </main>
   {% if page.blog or page.media_preview %}{% include media-preview.html %}{% endif %}
+  {% if jekyll.environment == "production" and site.cloudflare_token %}
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_token }}"}'></script>
+  {% endif %}
 </body>
 </html>

@@ -8,6 +8,7 @@ exclude:
   - workflows/
 title: 囧尼的工坊
 url: https://jwu.github.io
+cloudflare_token: "806908986bde44cfbab3d81685acee5e"
 author:
   name: 囧尼
   url: https://github.com/jwu
