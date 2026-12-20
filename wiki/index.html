@@ -12,11 +12,17 @@ study: blog
   {% for day in dates %}
     {% assign entries = articles | where: "date", day | sort: "day_order" | reverse %}
     {% for item in entries %}
-      <a href="{{ item.url }}">
-        <time class="blog-date" datetime="{{ item.date }}">{{ item.date }}</time>
-        <h2>{{ item.title | escape }}</h2>
-        <p>{{ item.description | escape }}</p>
-      </a>
+      {% assign english = site.pages | where: "translation_of", item.url | where: "lang", "en" | first %}
+      <div class="blog-entry">
+        <a href="{{ item.url }}">
+          <time class="blog-date" datetime="{{ item.date }}">{{ item.date }}</time>
+          <h2>{{ item.title | escape }}</h2>
+          <p>{{ item.description | escape }}</p>
+        </a>
+        {% if english %}
+          <a class="blog-english" href="{{ english.url }}" lang="en" hreflang="en" aria-label="English version of {{ english.title | escape }}">English</a>
+        {% endif %}
+      </div>
     {% endfor %}
   {% endfor %}
 </div>

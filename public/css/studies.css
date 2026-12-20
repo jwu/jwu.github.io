@@ -14,8 +14,11 @@
 .study + article h2:first-child {margin-top:0}
 
 
-.blog-list a {display:block;padding:24px 0;border-block:1px solid var(--line)}
-.blog-list a+a {border-top:0}
+.blog-entry {display:grid;border-block:1px solid var(--line)}
+.blog-entry + .blog-entry {border-top:0}
+.blog-entry > a {grid-area:1/1;min-width:0;padding:24px 0}
+.blog-entry > .blog-english {place-self:start end;padding-bottom:6px;font-size:14px;line-height:1.5;color:var(--signal);text-decoration:underline;text-underline-offset:4px}
+.blog-entry > .blog-english:hover {color:var(--signal-hover)}
 .blog-date {display:block;color:var(--muted);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
 .blog-list .blog-date {margin-bottom:6px}
 .blog-list h2 {font-size:clamp(22px,2vw,28px);font-weight:550;margin:0}
