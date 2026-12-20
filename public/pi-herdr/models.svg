@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="786" viewBox="0 0 780 786" role="img" aria-labelledby="title desc">
+  <title id="title">scout 的模型配置、调用参数和选择结果</title>
+  <desc id="desc">每组蓝底显示角色文件里的 models。每行从左往右依次是调用时的 model、判断依据和最终选择。示例覆盖指定模型、使用默认值、通配符匹配和省略配置。</desc>
+  <style>
+    text{fill:#223451;font:500 18px system-ui,sans-serif}
+    .code,.param{font:500 17px Menlo,monospace;fill:#184775}
+    .param{font-size:16px}.head{font-weight:650;font-size:19px}.hint{font-size:16px;fill:#4a607b}
+    .base{fill:#f4f7fc}.card{fill:#fff;stroke:#c4d2e5}.config{fill:#e1edff}.rule{stroke:#dbe4ef;fill:none}
+    .ok,.err,.default{font-weight:650;font-size:19px}.ok{fill:#087454}.err{fill:#b53238}.default{fill:#6044ac}
+    @media(prefers-color-scheme:dark){text{fill:#e4edf8}.code,.param{fill:#abd6ff}.hint{fill:#bdcbe0}.base{fill:#111925}.card{fill:#1a2536;stroke:#435771}.config{fill:#203954}.rule{stroke:#384a62}.ok{fill:#78dec1}.err{fill:#ffa7a4}.default{fill:#c9b9ff}}
+  </style>
+  <rect class="base" width="780" height="786" rx="18"/>
+  <text class="head" x="32" y="37">调用时传入的参数</text><text class="head" x="356" y="37">选择依据</text><text class="head" x="560" y="37">最终结果</text>
+  <rect class="card" x="14" y="56" width="752" height="260" rx="12"/>
+  <path class="config" d="M15 68q0-11 11-11h728q11 0 11 11v45H15Z"/>
+  <text class="code" x="32" y="91">models: magpie/deepseek/deepseek-flash, magpie/group/workhorse</text>
+  <path class="rule" d="M32 181H748M32 249H748"/>
+  <text x="32" y="154">未传 model</text><text x="356" y="154">默认选第一项</text><text class="ok" x="560" y="154">DeepSeek Flash</text>
+  <text class="param" x="32" y="221">model: "magpie/group/workhorse"</text><text x="356" y="221">指定的模型在列表里</text><text class="ok" x="560" y="221">Workhorse</text>
+  <text class="param" x="32" y="289">model: "other/model"</text><text x="356" y="289">不匹配任何一项</text><text class="err" x="560" y="289">启动前报错</text>
+  <rect class="card" x="14" y="334" width="752" height="218" rx="12"/>
+  <path class="config" d="M15 346q0-11 11-11h728q11 0 11 11v45H15Z"/>
+  <text class="code" x="32" y="369">models: magpie/deepseek/*, magpie/group/workhorse</text>
+  <path class="rule" d="M32 471H748"/>
+  <text x="32" y="428">未传 model</text><text class="hint" x="32" y="453">可用列表中 Flash 最先匹配</text>
+  <text x="356" y="438">按 Pi 的列表顺序匹配</text><text class="ok" x="560" y="438">DeepSeek Flash</text>
+  <text x="32" y="507">未传 model</text><text class="hint" x="32" y="532">只有 Workhorse 可用</text>
+  <text x="356" y="507">第一项没有匹配结果</text><text class="hint" x="356" y="532">不会再试第二项</text><text class="err" x="560" y="518">启动前报错</text>
+  <rect class="card" x="14" y="570" width="752" height="200" rx="12"/>
+  <path class="config" d="M15 582q0-11 11-11h728q11 0 11 11v45H15Z"/>
+  <text class="head" x="32" y="606">角色文件里没有设置 models</text>
+  <path class="rule" d="M32 698H748"/>
+  <text class="param" x="32" y="669">model: "magpie/group/workhorse"</text><text x="356" y="669">角色没有限制模型</text><text class="ok" x="560" y="669">Workhorse</text>
+  <text x="32" y="741">未传 model</text><text x="356" y="741">两处都没有指定</text><text class="default" x="560" y="741">按子 Pi 的配置选择</text>
+</svg>

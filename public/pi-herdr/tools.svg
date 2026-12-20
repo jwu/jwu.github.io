@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="802" viewBox="0 0 780 802" role="img" aria-labelledby="title desc">
+  <title id="title">同一份 tools 定义在不同调用方式下的结果</title>
+  <desc id="desc">依次比较工具清单、按默认工具增减和派发深度限制。Herdr 会给非空清单补上 hc_send 和 hc_agents。</desc>
+  <style>
+    text{fill:#223451;font:500 18px system-ui,sans-serif}
+    .code,.param{font:500 17px Menlo,monospace;fill:#184775}
+    .param{font-size:17px}.out{font:600 17px Menlo,monospace;fill:#087454}.head{font-weight:650;font-size:19px}.hint{font-size:16px;fill:#4a607b}
+    .base{fill:#f4f7fc}.card{fill:#fff;stroke:#c4d2e5}.config{fill:#e1edff}.rule{stroke:#dbe4ef;fill:none}
+    .ok,.err,.default{font-weight:650;font-size:19px}.ok{fill:#087454}.err{fill:#b53238}.default{fill:#6044ac}
+    @media(prefers-color-scheme:dark){text{fill:#e4edf8}.code,.param{fill:#abd6ff}.hint{fill:#bdcbe0}.base{fill:#111925}.card{fill:#1a2536;stroke:#435771}.config{fill:#203954}.rule{stroke:#384a62}.ok,.out{fill:#78dec1}.err{fill:#ffa7a4}.default{fill:#c9b9ff}}
+  </style>
+  <rect class="base" width="780" height="802" rx="18"/>
+  <text class="head" x="32" y="37">调用方式</text><text class="head" x="237" y="37">选择依据</text><text class="head" x="482" y="37">最终工具</text>
+  <g transform="translate(0 56)">
+    <rect class="card" x="14" width="752" height="232" rx="12"/>
+    <path class="config" d="M15 12q0-11 11-11h728q11 0 11 11v45H15Z"/>
+    <text class="code" x="32" y="35">tools: read, grep, find, ls</text>
+    <path class="rule" d="M32 144H748"/>
+    <text class="param" x="32" y="107">subagent({...})</text>
+    <text x="237" y="107">按清单选择</text>
+    <text class="out" x="482" y="107">read, grep, find, ls</text>
+    <text class="param" x="32" y="194">hc_subagent({...})</text>
+    <text x="237" y="194">在清单上补充通信工具</text>
+    <text class="out" x="482" y="182">read, grep, find, ls</text><text class="out" x="482" y="208">hc_send, hc_agents</text>
+  </g>
+  <g transform="translate(0 304)">
+    <rect class="card" x="14" width="752" height="232" rx="12"/>
+    <path class="config" d="M15 12q0-11 11-11h728q11 0 11 11v45H15Z"/>
+    <text class="code" x="32" y="35">tools: +grep, -write, -edit</text>
+    <text class="hint" x="404" y="35">假设默认工具为 read、write、edit</text>
+    <path class="rule" d="M32 144H748"/>
+    <text class="param" x="32" y="107">subagent({...})</text>
+    <text x="237" y="95">添加 grep</text><text class="hint" x="237" y="121">移除 write 和 edit</text>
+    <text class="out" x="482" y="107">read, grep</text>
+    <text class="param" x="32" y="194">hc_subagent({...})</text>
+    <text x="237" y="182">先增减默认工具</text><text class="hint" x="237" y="208">再补充通信工具</text>
+    <text class="out" x="482" y="182">read, grep</text><text class="out" x="482" y="208">hc_send, hc_agents</text>
+  </g>
+  <g transform="translate(0 552)">
+    <rect class="card" x="14" width="752" height="232" rx="12"/>
+    <path class="config" d="M15 12q0-11 11-11h728q11 0 11 11v45H15Z"/>
+    <text class="code" x="32" y="35">tools: read, hc_subagent</text>
+    <text class="hint" x="404" y="35">假设上级没有其他派发限制</text>
+    <path class="rule" d="M32 144H748"/>
+    <text class="param" x="32" y="107">hc_subagent({...})</text>
+    <text x="237" y="95">允许再派发一层</text><text class="hint" x="237" y="121">maxDepth: 1</text>
+    <text class="out" x="482" y="95">read, hc_subagent</text><text class="out" x="482" y="121">hc_send, hc_agents</text>
+    <text class="param" x="32" y="194">hc_subagent({...})</text>
+    <text x="237" y="182">不允许继续派发</text><text class="hint" x="237" y="208">maxDepth: 0</text>
+    <text class="out" x="482" y="194">read, hc_send, hc_agents</text>
+  </g>
+</svg>

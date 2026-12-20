@@ -79,8 +79,12 @@ article > div[lang] h3 {padding:.45em .65em;border-radius:6px;background:color-m
 article a {color:var(--signal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 article a:hover {color:var(--signal-hover)}
 nav a:hover {opacity:.66}
+article blockquote {margin:1em 0;padding:.7em 1em;border-left:3px solid var(--signal);background:var(--soft)}
+article blockquote > :first-child {margin-top:0}
+article blockquote > :last-child {margin-bottom:0}
 article img {max-width:100%;height:auto}
 article table {display:block;overflow:auto;border-collapse:collapse}
+article code.pi-tool {white-space:nowrap}
 td,th {border:1px solid var(--line);padding:6px 12px}
 /* Rouge · One Light / One Dark */
 :root {
