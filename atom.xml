@@ -1,28 +1,26 @@
 ---
 layout: null
 ---
-
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-
- <title>{{ site.title }}</title>
- <link href="{{ site.url }}/atom.xml" rel="self"/>
- <link href="{{ site.url }}/"/>
- <updated>{{ site.time | date_to_xmlschema }}</updated>
- <id>{{ site.url }}</id>
- <author>
-   <name>{{ site.author.name }}</name>
-   <email>{{ site.author.email }}</email>
- </author>
-
- {% for post in site.posts %}
- <entry>
-   <title>{{ post.title }}</title>
-   <link href="{{ site.url }}{{ post.url }}"/>
-   <updated>{{ post.date | date_to_xmlschema }}</updated>
-   <id>{{ site.url }}{{ post.id }}</id>
-   <content type="html">{{ post.content | xml_escape }}</content>
- </entry>
- {% endfor %}
-
+{%- assign articles = site.pages | where: "blog", true | where_exp: "item", "item.translation_of == nil" %}
+{% assign days = articles | map: "date" | uniq | sort | reverse %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <title>{{ site.title | xml_escape }}</title>
+  <link href="{{ '/atom.xml' | absolute_url }}" rel="self"/>
+  <link href="{{ '/wiki/' | absolute_url }}"/>
+  <updated>{{ days.first | default: site.time | date_to_xmlschema }}</updated>
+  <id>{{ site.url }}/</id>
+  <author><name>{{ site.author.name | xml_escape }}</name><uri>{{ site.author.url }}</uri></author>
+  {% for day in days %}
+  {% assign entries = articles | where: "date", day | sort: "day_order" | reverse %}
+  {% for item in entries %}
+  <entry>
+    <title>{{ item.title | xml_escape }}</title>
+    <link href="{{ item.url | absolute_url | xml_escape }}"/>
+    <id>{{ item.url | absolute_url | xml_escape }}</id>
+    <updated>{{ item.date | date_to_xmlschema }}</updated>
+    <summary>{{ item.description | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+  {% endfor %}
 </feed>

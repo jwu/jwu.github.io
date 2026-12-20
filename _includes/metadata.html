@@ -1,0 +1,49 @@
+{% if page.url == '/404.html' %}
+  <meta name="robots" content="noindex">
+{% else %}
+  {% assign canonical = page.url | absolute_url %}
+  {% assign headline = page.title | default: site.title %}
+  {% if page.url == '/' %}
+    {% assign headline = site.title %}
+    {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">{% endif %}
+  {% endif %}
+  {% assign summary = page.description | default: headline %}
+  {% assign cover = '/public/share/default.png' %}
+  {% if page.blog %}
+    {% assign slug = page.url | split: '/' | join: '-' | remove_first: '-' %}
+    {% assign candidate = '/public/share/' | append: slug | append: '.png' %}
+    {% assign image_file = site.static_files | where: 'path', candidate | first %}
+    {% if image_file %}{% assign cover = candidate %}{% endif %}
+  {% endif %}
+  {% assign cover = cover | absolute_url %}
+  <link rel="canonical" href="{{ canonical | escape }}">
+  {% if translation %}
+    <link rel="alternate" hreflang="zh-CN" href="{{ original | absolute_url | escape }}">
+    <link rel="alternate" hreflang="en" href="{{ translation.url | absolute_url | escape }}">
+  {% endif %}
+  <meta property="og:type" content="{% if page.blog %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ headline | escape }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+  <meta property="og:image" content="{{ cover | escape }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ cover | escape }}">
+  {% if page.blog %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ headline | jsonify }},
+      "description": {{ summary | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "image": {{ cover | jsonify }},
+      "inLanguage": {{ page.lang | jsonify }},
+      "datePublished": {{ page.date | jsonify }},
+      "author": {"@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.author.url | jsonify }}}
+    }
+    </script>
+  {% endif %}
+{% endif %}

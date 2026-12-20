@@ -2,7 +2,14 @@
 {% assign study = site.data.studies[form] %}
 <div class="study study-{{ form | default: 'article' }}">
   <div class="study-copy">
-    {% if page.blog or page.url contains '/wiki/' and page.url != '/wiki/' or page.url == '/bookmarks/' %}<a class="back" href="/wiki/">返回博客</a>{% endif %}
+    {% if page.blog or page.url contains '/wiki/' and page.url != '/wiki/' or page.url == '/bookmarks/' %}
+      <a class="back" href="/wiki/">{% if page.translation_of %}Blog{% else %}返回博客{% endif %}</a>
+    {% endif %}
+    {% if page.translation_of %}
+      <a class="back" href="{{ original }}" lang="zh-CN" hreflang="zh-CN">中文原文</a>
+    {% elsif translation %}
+      <a class="back" href="{{ translation.url }}" lang="en" hreflang="en">English</a>
+    {% endif %}
     {% assign setup_entry = site.data.setup | where: "path", page.url | first %}
     {% if setup_entry %}<a class="back" href="/setup/#{{ setup_entry.id }}">返回开发环境</a>{% endif %}
     {% if page.devlog_project %}
@@ -12,6 +19,7 @@
     {% endif %}
     {% if page.series %}<p class="eyebrow">一张工单的旅程 / {{ page.number }} · 文章提纲</p>{% endif %}
     <h1 class="page-title{% if page.blog %} blog-title{% endif %}">{{ page.title }}</h1>
+    {% if form == 'blog' %}<p><a href="/atom.xml" type="application/atom+xml">订阅博客（Atom）</a></p>{% endif %}
     {% if page.lead %}{{ page.lead | markdownify }}{% endif %}
     {% if form == 'pages' %}
     <label hidden>

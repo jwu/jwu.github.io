@@ -3,6 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title | escape }} · {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: page.title | escape }}">
+  {% include metadata.html %}
   <link rel="icon" href="/public/johnny-slim-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/public/johnny-slim-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="/public/johnny-slim-180.png" sizes="180x180">

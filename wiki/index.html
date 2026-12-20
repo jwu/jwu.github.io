@@ -7,7 +7,7 @@ wide: true
 study: blog
 ---
 <div class="blog-list">
-  {% assign articles = site.pages | where: "blog", true %}
+  {% assign articles = site.pages | where: "blog", true | where_exp: "item", "item.translation_of == nil" %}
   {% assign dates = articles | map: "date" | uniq | sort | reverse %}
   {% for day in dates %}
     {% assign entries = articles | where: "date", day | sort: "day_order" | reverse %}

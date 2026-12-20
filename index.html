@@ -40,7 +40,7 @@ description: 嗨，我叫囧尼，一名数字艺术创作者。我用代码做�
     </a>
   {% endfor %}
 </section>
-{% assign articles = site.pages | where: "blog", true %}
+{% assign articles = site.pages | where: "blog", true | where_exp: "item", "item.translation_of == nil" %}
 {% assign releases = site.data.news | where: "verified_public", true %}
 {% assign news_dates = releases | concat: articles | map: "date" | uniq | sort | reverse %}
 {% assign news_count = 0 %}

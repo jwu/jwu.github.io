@@ -11,6 +11,8 @@
 ## 博客和新闻
 
 - [博客列表](../wiki/index.html)收录页头设有 `blog: true` 的页面。文章沿用原地址，`description` 用作列表摘要。`date` 用带引号的 `YYYY-MM-DD`，日期倒序，同日按 `day_order` 从大到小排列。
+- [Atom 订阅源](../atom.xml)与博客列表的原文顺序一致。英文译文用 `translation_of` 指向中文原文路径，保留 `blog: true`。两种语言的页面互相链接，分别列入[站点地图](../sitemap.xml)。博客列表、订阅源和首页新闻只列原文。
+- 每篇博客和译文都有一张 1200 × 630 像素的 PNG 分享图。文件名取页面路径，用连字符连接各段，例如 `/wiki/gsearch/` 对应 `public/share/wiki-gsearch.png`。
 - [开发环境](../_data/setup.yml)里的文章可以同时收录到博客。两个入口指向同一篇文章，页首保留[两个返回链接](../_includes/study.html)。同名旧文保留原地址。
 - [首页新闻](../index.html)合并博客和软件包发布，按日期倒序最多显示 5 条。同日先列软件包，再按博客列表顺序列文章。没有符合条件的条目时隐藏新闻区。
 - 软件包发布记录来自[新闻数据](../_data/news.yml)。只有仓库列入[公开仓库清单](../_data/news_repos.yml)且记录标为 `verified_public: true` 时，首页才显示这条发布。链接指向对应版本的 GitHub Release。
