@@ -7,6 +7,7 @@ exclude:
   - _posts/2012-02-07-example-content.md
   - _posts/2013-12-28-introducing-hyde.md
   - Hyde-README.md
+  - README.md
   - WORKFLOW.md
   - specs/
   - workflows/

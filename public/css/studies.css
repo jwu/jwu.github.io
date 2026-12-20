@@ -3,6 +3,9 @@
 .study-copy p {font-size:clamp(16px,1.32vw,19px);line-height:1.85;color:var(--body);margin:16px 0 0}
 .study-copy p a {text-decoration:underline;text-underline-offset:4px;color:var(--signal)}
 .study-copy p a:hover {color:var(--signal-hover)}
+.feed-link {display:inline-flex;align-items:center;gap:.35em;vertical-align:middle}
+.study-copy p a.feed-link:focus-visible {color:var(--signal-hover);outline:2px solid currentColor;outline-offset:3px}
+.feed-link svg {width:1em;height:1em}
 .study-art {margin:0;position:relative}
 .study-art #matter {position:absolute;inset:0;height:100%!important;aspect-ratio:auto;background-size:100% 100%}
 .study-art #matter:not(.ready) {background-image:var(--poster)}

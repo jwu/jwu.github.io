@@ -19,7 +19,12 @@
     {% endif %}
     {% if page.series %}<p class="eyebrow">一张工单的旅程 / {{ page.number }} · 文章提纲</p>{% endif %}
     <h1 class="page-title{% if page.blog %} blog-title{% endif %}">{{ page.title }}</h1>
-    {% if form == 'blog' %}<p><a href="/atom.xml" type="application/atom+xml">订阅博客（Atom）</a></p>{% endif %}
+    {% if form == 'blog' %}
+      <p><a class="feed-link" href="/atom.xml" type="application/atom+xml">
+        {% include rss-icon.html %}
+        RSS 订阅
+      </a></p>
+    {% endif %}
     {% if page.lead %}{{ page.lead | markdownify }}{% endif %}
     {% if form == 'pages' %}
     <label hidden>
