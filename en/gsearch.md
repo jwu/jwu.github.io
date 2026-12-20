@@ -23,7 +23,7 @@ In the results window, type `/alpha` and press `Enter`. Vim highlights the match
 
 Once you're happy with the matches, press `\r` to keep them. In my checkout, that leaves 652 lines.
 
-<video controls playsinline preload="metadata" src="/public/gsearch.mp4?v=5" poster="/public/gsearch.webp" width="1936" height="1060" aria-label="Search Aseprite for color, filter the results with repeated searches and leader plus r, then open each of the two remaining matches."><a href="/public/gsearch.mp4">Watch the gsearch.nvim demo</a></video>
+<video controls playsinline preload="metadata" src="/public/en/gsearch.mp4" poster="/public/en/gsearch.webp" width="1936" height="1060" aria-label="Search Aseprite for color, filter the results with repeated searches and leader plus r, then open each of the two remaining matches."><a href="/public/en/gsearch.mp4">Watch the gsearch.nvim demo</a></video>
 
 The current key lights up in blue in the middle of the video. Watch the count at the top right. It stays at 20,435 when I press `Enter` and drops to 652 when I press `\r`.
 
@@ -81,3 +81,8 @@ nvim README.md
 [My Neovim setup](/wiki/neovim/) highlights `Alpha` and `ALPHA` when I search for `/alpha`. To try the same settings in your current session, run `:set ignorecase smartcase hlsearch`.
 
 In your own project, start with `:GS` and a word you usually avoid because it matches too many lines. Let the results suggest the next word.
+
+{% comment %}
+Use the Aseprite revision and search settings above. Capture Neovim after each key in the table, then capture Down, Enter, Up, and Enter. The recording script sends the keys through Neovim's remote API. Wait 0.6 seconds after Enter and 0.65 seconds after each filter before checking the line count.
+Render the English captions, counts, and key highlights over the original screenshots at 1936×1060. Show each typed character for 0.16 seconds and hold each opened match for 3.84 seconds. Export the first frame as WebP and the silent video with FFmpeg at 25 fps using libx264, CRF 14, yuv420p, and +faststart.
+{% endcomment %}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="568" viewBox="0 0 780 568" role="img" aria-labelledby="title desc">
+  <title id="title">What hc_agents returns in each of five terminals</title>
+  <desc id="desc">The two root sessions, t1 and t4, see each other as peers. The children of t1, t2 and t3, see each other as siblings. The only child of t4 is t5. Each row shows the result for one caller.</desc>
+  <defs>
+    <style>
+      text{font:550 21px system-ui,sans-serif;text-anchor:middle;fill:#223451}.mono{font:600 20px Menlo,monospace}.small{font-size:18px}.key{font:bold 20px Menlo,monospace}.bg{fill:#f5f8fc}.paper{fill:#fff}.line{stroke:#cdd9e8;fill:none}.a{fill:#e1edff;stroke:#85afe6}.b{fill:#f0e9ff;stroke:#b69ae7}.blue{fill:#195caa}.purple{fill:#744bb0}.dim{fill:#68798c}.green{fill:#08745d}.edge{stroke:#7694b8;stroke-width:2.5;fill:none}.peer{stroke:#28927c;stroke-width:2.5;stroke-dasharray:7 5;fill:none}rect{stroke-width:1.5}
+      @media(prefers-color-scheme:dark){text{fill:#edf4ff}.bg{fill:#121925}.paper{fill:#1d283b}.line{stroke:#384963}.a{fill:#203954;stroke:#467ebf}.b{fill:#342853;stroke:#886cbe}.blue{fill:#abd6ff}.purple{fill:#d1b6ff}.dim{fill:#a2b2c7}.green{fill:#78dec1}}
+    </style>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 7 3.5 0 7Z" fill="#28927c"/></marker>
+  </defs>
+  <rect class="bg" width="780" height="568" rx="16"/>
+  <path class="edge" d="M215 86V116M112 144V116H318V144M645 86V144"/>
+  <path class="peer" d="M317 60H543" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text class="key green" x="430" y="45">peers</text>
+  <g class="a"><rect x="121" y="25" width="188" height="61" rx="12"/><rect x="18" y="144" width="188" height="60" rx="12"/><rect x="224" y="144" width="188" height="60" rx="12"/></g>
+  <g class="b"><rect x="551" y="25" width="188" height="61" rx="12"/><rect x="551" y="144" width="188" height="60" rx="12"/></g>
+  <text x="215" y="63">t1 · root</text><text x="112" y="182">t2 · coder</text><text x="318" y="182">t3 · review</text><text x="645" y="63">t4 · root</text><text x="645" y="182">t5 · child</text>
+  <rect class="paper" x="14" y="232" width="752" height="316" rx="12"/>
+  <path class="line" d="M28 286H752M28 338H752M28 390H752M28 442H752M28 494H752"/>
+  <g class="mono"><text class="key" x="89" y="266">self</text><text class="key" x="220" y="266">parent</text><text class="key" x="377" y="266">children</text><text class="key" x="540" y="266">siblings</text><text class="key" x="689" y="266">peers</text></g>
+  <g>
+    <text class="key blue" x="89" y="319">t1</text><text class="mono dim" x="220" y="319">null</text><text class="mono blue" x="377" y="319">[t2, t3]</text><text class="mono dim" x="540" y="319">[]</text><text class="mono purple" x="689" y="319">[t4]</text>
+    <text class="key blue" x="89" y="371">t2</text><text class="mono blue" x="220" y="371">t1</text><text class="mono dim" x="377" y="371">[]</text><text class="mono blue" x="540" y="371">[t3]</text><text class="mono dim" x="689" y="371">[]</text>
+    <text class="key blue" x="89" y="423">t3</text><text class="mono blue" x="220" y="423">t1</text><text class="mono dim" x="377" y="423">[]</text><text class="mono blue" x="540" y="423">[t2]</text><text class="mono dim" x="689" y="423">[]</text>
+    <text class="key purple" x="89" y="475">t4</text><text class="mono dim" x="220" y="475">null</text><text class="mono purple" x="377" y="475">[t5]</text><text class="mono dim" x="540" y="475">[]</text><text class="mono blue" x="689" y="475">[t1]</text>
+    <text class="key purple" x="89" y="527">t5</text><text class="mono purple" x="220" y="527">t4</text><text class="mono dim" x="377" y="527">[]</text><text class="mono dim" x="540" y="527">[]</text><text class="mono dim" x="689" y="527">[]</text>
+  </g>
+</svg>

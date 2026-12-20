@@ -15,31 +15,32 @@ I published [my Pi setup](/setup/pi/) and [my Herdr setup](/setup/herdr/) on Dec
 
 I gave the parent Pi session a single prompt.
 
-> Have two scouts investigate in parallel. Ask one to check the publication dates and sort fields on both posts. Ask the other to check how the blog and homepage news sort posts. Read files only. Have each scout report the file names, line numbers, and findings.
+> Ask two scouts to check the posts and templates. Compare the blog and homepage sort order.
 
-[![The parent session t1 has a solid yellow dot. The rings beside articles and review are spinning. The task panel shows 0/2.](/public/pi-herdr/parent.webp)](/public/pi-herdr/parent.webp)
+[![The parent session t1 has a solid yellow dot. The rings beside articles and review are spinning. The task panel shows 0/2.](/public/en/pi-herdr/parent.webp)](/public/en/pi-herdr/parent.webp)
 
 I wrote [pi-herdr-agents](https://github.com/jwu/pi-herdr-agents/tree/v0.13.3) so Pi sessions can find each other and exchange messages through Herdr Core. [My Herdr sidebar](/setup/herdr/) shows which agent started each session and who's still working.
 
 ## Start two scouts
 
-{% include terminal-demo.html folder="pi-herdr" clip="dispatch" width="1968" height="1420" label="The parent t1 starts articles and review. Both appear in the sidebar, and the task panel shows what each one is checking." %}
+{% include terminal-demo.html folder="en/pi-herdr" clip="dispatch" width="1968" height="1420" label="The parent t1 starts articles and review. Both appear in the sidebar, and the task panel shows what each one is checking." %}
 
 Watch `articles` and `review` appear under **Agents** on the left. On the right, **Tasks** lists both terminal addresses, `t2` and `t3`, under one task. All three Pi sessions run in a copy of the project. I used a local model with scripted replies to control the timing and content of the demos.
 
 The model calls `hc_subagent` once per scout. Each call starts a separate Pi process in a new Herdr Core terminal.
 
-[![The parent extension runs hc run twice through Herdr Core. Herdr App can attach to either child terminal.](/public/pi-herdr/launch.svg)](/public/pi-herdr/launch.svg)
+[![The parent extension runs hc run twice through Herdr Core. Herdr App can attach to either child terminal.](/public/en/pi-herdr/launch.svg)](/public/en/pi-herdr/launch.svg)
 
 ### What happens during a launch
 
-I type the prompt above. In JavaScript notation, the first tool call looks like this.
+The parent creates two tasks, then starts `articles`. In JavaScript notation, the first `hc_subagent` call looks like this.
 
 ```js
 hc_subagent({
   agent: "scout",
   name: "articles",
-  task: "Read the front matter in setup/pi.md and setup/herdr.md. Report the dates and sort fields."
+  labels: { "pi-tasks.task-id": "1" },
+  task: "Check blog, date, and day_order on both setup posts."
 })
 ```
 
@@ -48,11 +49,11 @@ hc_subagent({
 3. Once Pi is ready, the extension uses `hc send` to type and submit the first task. `first_message.sent` reports delivery. `first_message.started` tells you whether the extension saw a new turn begin.
 4. The call returns as soon as the extension delivers the task. The parent can now launch another `scout` named `review` to read `wiki/index.html` and `index.html`.
 
-`agent` selects a profile. `name` identifies this particular terminal. The two scouts have separate conversations but share a working directory by default. If both edit `index.html`, one can overwrite the other's changes. I asked both to stick to reading files.
+`agent` selects a profile. `name` identifies this particular terminal. The two scouts have separate conversations but share a working directory by default. If both edit `index.html`, one can overwrite the other's changes. The `scout` profile tells both to read local files only and report paths, line numbers, and findings.
 
 After the second call, look for `review` under **Spaces**. Its address matches the `address` in the tool result, `t3`. Its `parent` is `t1`.
 
-[![The address t3 beside review in Spaces matches the address returned by hc_subagent.](/public/pi-herdr/launch.webp)](/public/pi-herdr/launch.webp)
+[![The address t3 beside review in Spaces matches the address returned by hc_subagent.](/public/en/pi-herdr/launch.webp)](/public/en/pi-herdr/launch.webp)
 
 Children run in the background by default (`tab: "hidden"`). If your parent terminal is in a Herdr workspace, pass `tab: "shared"` to both calls to see the scouts together. The first call opens a tab and the second reuses it. Use `"new"` for a separate tab per child or `"self"` for the parent's tab.
 
@@ -109,19 +110,19 @@ I opened a **Shell** tab in the same workspace. Its address, `t4`, appears in `h
 
 I removed the same-day sort from the blog template in a project copy. I asked `coder` (`t2`) to restore it and `review` (`t3`) to compare the change with the homepage. I scripted the local model's messages and replies. The agents edited and read the actual files in the copy.
 
-{% include terminal-demo.html folder="pi-herdr" clip="mail" width="1968" height="1420" label="Review catches the reversed sort order. Coder adds reverse and requests another review. Review reports success to the parent, who checks the templates and closes both children." %}
+{% include terminal-demo.html folder="en/pi-herdr" clip="mail" width="1968" height="1420" label="Review catches the reversed sort order. Coder adds reverse and requests another review. Review reports success to the parent, who checks the templates and closes both children." %}
 
 Follow the arrows in **Agents**. The first three messages go between the children. Only the fourth goes to the parent, `t1`.
 
-[![Coder and review address each other directly for two rounds. Review omits target to report to the parent, who verifies the change and removes t2 and t3.](/public/pi-herdr/hc-send.svg)](/public/pi-herdr/hc-send.svg)
+[![Coder and review address each other directly for two rounds. Review omits target to report to the parent, who verifies the change and removes t2 and t3.](/public/en/pi-herdr/hc-send.svg)](/public/en/pi-herdr/hc-send.svg)
 
 ### Find the recipient with hc_agents
 
-Both the parent and `coder` call `hc_agents()` to find `review`. The caller is always `self`, so the parent finds `t3` in `children` and `coder` finds it in `siblings`.
+In the demo, `coder` and `review` each call `hc_agents()` to find the other. The caller appears under `self`, so `coder` finds `review` (`t3`) under `siblings`. If the parent made the same call, it would find `t3` under `children`.
 
 For this diagram, imagine a second root, `t4`, with a child, `t5`. Each row shows the addresses returned to one caller.
 
-[![The roots t1 and t4 see each other as peers. Children t2 and t3 see each other as siblings. Terminal t5 sees only itself and its parent t4.](/public/pi-herdr/hc-agents.svg)](/public/pi-herdr/hc-agents.svg)
+[![The roots t1 and t4 see each other as peers. Children t2 and t3 see each other as siblings. Terminal t5 sees only itself and its parent t4.](/public/en/pi-herdr/hc-agents.svg)](/public/en/pi-herdr/hc-agents.svg)
 
 The extension [groups terminals by parent](https://github.com/jwu/pi-herdr-agents/blob/v0.13.3/extensions/hc-client.ts#L135-L158). `children` includes only direct children. `siblings` excludes the caller. Only root sessions see `peers`, so `t1` can find `t4` but can't see `t5`. A root on another machine can appear in `peers` if Core connects to that machine and the root runs the extension.
 
@@ -129,29 +130,29 @@ The extension [groups terminals by parent](https://github.com/jwu/pi-herdr-agent
 
 The CLI command `hc send` pastes text into a terminal and presses `Enter`. That works for the first task because a new child is waiting for input. Later, I might have a half-written draft in `review`. A forced `Enter` could even submit an answer in an open dialog.
 
-I [switched subsequent messages to inbox delivery](https://github.com/jwu/pi-herdr-agents/commit/68853e5). The Pi tool `hc_send` writes to a [per-terminal inbox](https://github.com/jwu/pi-herdr-agents/blob/v0.13.3/extensions/hc-mailbox.ts), so `coder` can finish its turn while I keep typing. Here's the first request in English.
+I [switched subsequent messages to inbox delivery](https://github.com/jwu/pi-herdr-agents/commit/68853e5). The Pi tool `hc_send` writes to a [per-terminal inbox](https://github.com/jwu/pi-herdr-agents/blob/v0.13.3/extensions/hc-mailbox.ts), so `coder` can finish its turn while I keep typing. Here's the first request `coder` sends in the demo.
 
 ```js
-hc_send({ target: "t3", message: "The blog now sorts by day_order. Please review the change." })
+hc_send({ target: "t3", message: "Blog sorted by day_order. Please review." })
 ```
 
 1. When `t3` starts, the extension creates a directory under `~/.pi/herdr-inbox/`. It publishes the path in the terminal label `pi-herdr-agents.inbox-path`.
 2. The sender reads the label with `hc get t3`. It checks the Core ID, terminal ID, and creation time in the path in case another terminal later reuses `t3`.
 3. The extension writes one JSON file per message with an ID, sender, timestamp, and body. Locally, it [writes a temporary file and renames it](https://github.com/jwu/pi-herdr-agents/blob/v0.13.3/extensions/hc-mailbox.ts#L129-L138). The final name contains the timestamp and message ID. The recipient ignores `.tmp` files so it never reads a partial message.
 
-Once the write succeeds, `coder` gets a result like this.
+Once the write succeeds, `hc_send` returns this result to `coder`.
 
 ```json
 {
   "target": "t3",
   "queued": true,
-  "id": "d9eadaf3-0f93-477f-9a16-709d3fb93877"
+  "id": "9f2c8fd0-a066-4637-b8ae-b7f6db060e83"
 }
 ```
 
 **`queued: true` confirms only that the message reached the inbox.** In `review`, **Herdr Inbox (1)** still shows `pending` above the editor.
 
-[![The first review request is pending in Herdr Inbox (1) above the editor.](/public/pi-herdr/inbox.webp)](/public/pi-herdr/inbox.webp)
+[![The first review request is pending in Herdr Inbox (1) above the editor.](/public/en/pi-herdr/inbox.webp)](/public/en/pi-herdr/inbox.webp)
 
 ### When does Pi read the message?
 
@@ -166,11 +167,13 @@ The extension watches the inbox directory and scans it every two seconds in case
 
 The extension deletes the file only after it confirms that Pi recorded the message ID in the session. Near the end of the demo, `[hc-message] from t3` appears in the parent's conversation. The parent moves from **Done** to **Working**.
 
-[![The parent resumes work after receiving the second review from t3. Both children are idle.](/public/pi-herdr/report.webp)](/public/pi-herdr/report.webp)
+[![The parent resumes work after receiving the second review from t3. Both children are idle.](/public/en/pi-herdr/report.webp)](/public/en/pi-herdr/report.webp)
 
 ### How much gets written to disk?
 
-I tested the original Chinese request ten times in a temporary directory. The body took 44 bytes in UTF-8. Each JSON file took 181–182 bytes including metadata. File size alone can't tell you how many bytes reached the SSD.
+The English message above takes 40 bytes in UTF-8. The JSON file also includes the sender, timestamp, and other metadata.
+
+In a separate test, I used the original Chinese request for ten trials in a temporary directory. Its body took 44 bytes in UTF-8. Each JSON file took 181–182 bytes. File size alone can't tell you how many bytes reached the SSD.
 
 On my Mac, the inbox lives on an APFS data volume. The recipient may read a new message from the system cache. The extension doesn't call `fsync` per message, so the system can combine writes. Creating, renaming, and deleting files still updates filesystem metadata.
 
@@ -184,7 +187,7 @@ Ask the parent to call `hc_read`. By default it reads recent conversation from t
 
 For the original sorting question, I ran `hc read t3 --lines 0` in a shell and used `rg` to find `day_order` and the verification result.
 
-[![The shell shows lines from the screen of t3 that mention day_order and the final checks.](/public/pi-herdr/screen.webp)](/public/pi-herdr/screen.webp)
+[![The shell shows lines from the screen of t3 that mention day_order and the final checks.](/public/en/pi-herdr/screen.webp)](/public/en/pi-herdr/screen.webp)
 
 ### Follow up, start fresh, or close the terminal
 
@@ -220,7 +223,7 @@ Use hc_send to report paths, line numbers, and findings to the parent.
 
 Run `pi --list-models` and replace my DeepSeek Flash ID with one you have configured, or omit `models`. I used `local-demo/demo` for the recording. Both `articles` and `review` use the `scout` profile.
 
-[![The project profile names the scout role used by both articles and review.](/public/pi-herdr/profile.webp)](/public/pi-herdr/profile.webp)
+[![The project profile names the scout role used by both articles and review.](/public/en/pi-herdr/profile.webp)](/public/en/pi-herdr/profile.webp)
 
 The [profile loader](https://github.com/jwu/pi-agent-profiles/blob/v0.5.0/src/agent-profile.ts#L351-L383) reads global profiles first. A project profile with the same `name` overrides the global one. Within a directory, the first valid definition in filename order wins.
 
@@ -230,7 +233,7 @@ The body after the second `---` is the role prompt. The default, `systemPrompt: 
 
 Open `articles` in a tab to see the scout read the Pi post and then the Herdr post.
 
-[![The articles tab shows the front matter of setup/herdr.md with day_order set to 2.](/public/pi-herdr/articles.webp)](/public/pi-herdr/articles.webp)
+[![The articles tab shows the front matter of setup/herdr.md with day_order set to 2.](/public/en/pi-herdr/articles.webp)](/public/en/pi-herdr/articles.webp)
 
 ### Choose a model
 
@@ -238,7 +241,7 @@ The profile's `models` list accepts model IDs, `provider/model` names, and `*` p
 
 Without an explicit model, the [selection code](https://github.com/jwu/pi-agent-profiles/blob/v0.5.0/src/agent-profile.ts#L191-L225) uses the first list entry. If it's a pattern, Pi picks the first available match or reports an error. If you omit both settings, the child Pi chooses.
 
-[![Three scout profiles illustrate explicit model selection, wildcard matching in Pi's model order, and selection by the child.](/public/pi-herdr/models.svg)](/public/pi-herdr/models.svg)
+[![Three scout profiles illustrate explicit model selection, wildcard matching in Pi's model order, and selection by the child.](/public/en/pi-herdr/models.svg)](/public/en/pi-herdr/models.svg)
 
 ### Choose tools
 
@@ -246,7 +249,7 @@ List tool names directly, with `*` for patterns, or modify the defaults with `+`
 
 Why can a scout with only `read`, `grep`, `find`, and `ls` report back? For `hc_subagent`, the extension [adds `hc_agents` and `hc_send`](https://github.com/jwu/pi-agent-profiles/blob/v0.5.0/src/agent-profile.ts#L323-L338) to the list.
 
-[![The first example compares subagent and hc_subagent. The second removes write and edit and adds grep. The third shows the effect of maxDepth.](/public/pi-herdr/tools.svg)](/public/pi-herdr/tools.svg)
+[![The first example compares subagent and hc_subagent. The second removes write and edit and adds grep. The third shows the effect of maxDepth.](/public/en/pi-herdr/tools.svg)](/public/en/pi-herdr/tools.svg)
 
 In the last example, [`maxDepth: 0` prevents further delegation](https://github.com/jwu/pi-herdr-agents/blob/v0.13.3/extensions/agent-profiles.ts#L71-L87) even when `tools` includes `hc_subagent`.
 
@@ -277,7 +280,7 @@ The agent editing the blog can use `ask_user` from [pi-ask](https://github.com/j
 
 When [pi-ask opens the dialog](https://github.com/jwu/pi-ask/blob/fork-v1.0.4/src/ui/controller.ts#L139-L155), Pi reports `blocked` via the `OSC 7501` terminal control sequence. My Herdr sidebar moves the session to **Needs you**. Open it, select an answer, and submit it to resume work. The other terminals keep running.
 
-[![The parent t1 appears under Needs you. Task 2 has an exclamation mark above a dialog about the sort order.](/public/pi-herdr/blocked.webp)](/public/pi-herdr/blocked.webp)
+[![The parent t1 appears under Needs you. Task 2 has an exclamation mark above a dialog about the sort order.](/public/en/pi-herdr/blocked.webp)](/public/en/pi-herdr/blocked.webp)
 
 If a child asks the question, click its row. To keep the child visible, hover over the row and click **Keep as tab**. Click **Send back** at the top right of the pane to hide the tab while the child keeps running. **Close terminal** ends the process.
 
@@ -289,13 +292,13 @@ If I press `Esc` in the child, **Herdr Inbox** pauses so another message can't i
 
 Two green dots tell me both scouts replied. I still need to compare the front matter, the templates, and the order on the two pages. In [pi-tasks](https://github.com/jwu/pi-tasks/tree/v0.3.5), that work fits on one row.
 
-[![Task 1 lists both t2 checking front matter and t3 checking the templates.](/public/pi-herdr/activities.webp)](/public/pi-herdr/activities.webp)
+[![Task 1 lists both t2 checking front matter and t3 checking the templates.](/public/en/pi-herdr/activities.webp)](/public/en/pi-herdr/activities.webp)
 
 ### Link each launch to the task
 
-I ask the parent to create two tasks. Task 1 checks which posts appear on each page. Task 2 adjusts the blog's sort order. Create task 2 with `blockedBy: [1]` so it waits for the findings.
+The parent creates two tasks, **Check posts** and **Adjust blog order**. In the demo, it finishes task 1 before starting task 2. To make that dependency explicit, create task 2 with `blockedBy: [1]`.
 
-For task 1, the parent can link a launch with a terminal label or a prefix on the first message.
+In the demo, the parent labels both launches with the ID of task 1. You can also prefix the first message with `[hc-task:1]`. The example below uses the label for `articles` and the prefix for `review`.
 
 ```js
 hc_subagent({
@@ -323,17 +326,17 @@ Each child has its own task list. The parent tracks work it assigned and can sho
 ```js
 task({
   action: "update", id: 1, status: "working",
-  agentActivity: { t2: "Check front matter", t3: "Check templates" }
+  agentActivity: { t2: "Metadata", t3: "Templates" }
 })
 ```
 
 Each `agentActivity` update replaces the entire set. When `t2` finishes, send only `t3`. When the parent starts checking both reports, send `agentActivity: {}` and set `activeForm` to `Compare page order`.
 
-[![Both children have finished. Task 1 is still working while the parent checks their reports.](/public/pi-herdr/verify.webp)](/public/pi-herdr/verify.webp)
+[![Both children have finished. Task 1 is still working while the parent checks their reports.](/public/en/pi-herdr/verify.webp)](/public/en/pi-herdr/verify.webp)
 
 Press `Ctrl+Shift+T` to toggle the panel above the editor. Enter `/tasks` to see tasks grouped by status.
 
-[![The parent's task list shows both tasks under Done.](/public/pi-herdr/list.webp)](/public/pi-herdr/list.webp)
+[![The parent's task list shows both tasks under Done.](/public/en/pi-herdr/list.webp)](/public/en/pi-herdr/list.webp)
 
 | Status | What it means in this example |
 | --- | --- |
@@ -350,7 +353,7 @@ Before calling `ask_user`, the parent records the decision on task 2.
 task({
   action: "update", id: 2,
   status: "need_you",
-  needYou: "How should we sort posts published on the same day?"
+  needYou: "How should we sort same-day posts?"
 })
 ```
 
@@ -360,6 +363,6 @@ The two indicators can appear independently. A child may have an open dialog whi
 
 Watch the exclamation mark appear on task 2 before the parent moves to **Needs you**. I press `Enter` to select descending `day_order`, check the selection, and press `Enter` again to submit it.
 
-{% include terminal-demo.html folder="pi-herdr" clip="tasks" width="1968" height="1420" label="Task 2 asks for a decision before Herdr moves the parent to Needs you. After I submit the sort order, the parent checks both templates and completes the tasks." %}
+{% include terminal-demo.html folder="en/pi-herdr" clip="tasks" width="1968" height="1420" label="Task 2 asks for a decision before Herdr moves the parent to Needs you. After I submit the sort order, the parent checks both templates and completes the tasks." %}
 
 The parent returns to **Working** and checks both templates before marking task 2 `done`. Both pages sort same-day posts by `day_order` in descending order. The Herdr post has `2` and the Pi post has `1`, so Herdr comes first on both pages.

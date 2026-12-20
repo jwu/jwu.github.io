@@ -112,12 +112,12 @@ def background():
     return image
 
 
-def save(base, name, title, date=None):
+def save(base, name, title, date=None, lang=None):
     image = base.copy()
     draw = ImageDraw.Draw(image)
     if date:
         image.paste(BLUE, (72, 63, 120, 111), globe(48))
-        line(SITE['title'], 31, draw, 132, 99)
+        line('Johnny Wu' if lang == 'en' else SITE['title'], 31, draw, 132, 99)
     rows, size = wrap(title)
     y = 315 + size * .36 - (len(rows)-1) * size * .64
     for row in rows:
@@ -147,7 +147,7 @@ def main():
                 continue
             meta = yaml.safe_load(parts[1]) or {}
             if meta.get('blog') is True:
-                save(base, f'{folder}-{path.stem}', meta['title'], meta['date'])
+                save(base, f'{folder}-{path.stem}', meta['title'], meta['date'], meta.get('lang'))
 
 
 if __name__ == '__main__':

@@ -1,9 +1,14 @@
 (() => {
   const dialog = document.querySelector('.media-preview')
   if (!dialog?.showModal) return
+  const english = document.documentElement.lang === 'en'
+  const videoPreview = english ? 'Video preview' : '视频预览'
+  const imagePreview = english ? 'Image preview' : '图片预览'
+  const downloadVideo = english ? 'Download video' : '下载视频'
   const stage = dialog.querySelector('.preview-stage')
   const tools = dialog.querySelector('.preview-tools')
   const download = tools.querySelector('a')
+  const downloadImage = download.getAttribute('aria-label')
   const pointers = new Map()
   let media, origin, zoom, angle, x, y, closing
 
@@ -65,10 +70,10 @@
     media = item
     origin = trigger
     closing = false
-    dialog.setAttribute('aria-label', video ? '视频预览' : '图片预览')
+    dialog.setAttribute('aria-label', video ? videoPreview : imagePreview)
     for (const button of tools.querySelectorAll('[data-turn]')) button.hidden = video
     download.href = media.currentSrc || media.src
-    download.title = video ? '下载视频' : '下载原图'
+    download.title = video ? downloadVideo : downloadImage
     download.setAttribute('aria-label', download.title)
     if (video) {
       origin.style.height = `${origin.offsetHeight}px`
@@ -168,7 +173,7 @@
     container.className = 'inline-video'
     const button = document.createElement('button')
     button.type = 'button'
-    button.title = '放大视频'
+    button.title = english ? 'Enlarge video' : '放大视频'
     button.setAttribute('aria-label', button.title)
     button.setAttribute('aria-haspopup', 'dialog')
     button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>'
