@@ -1,0 +1,10 @@
+{%- assign sitemap_pages = site.pages | sort: "url" -%}
+{%- for item in sitemap_pages -%}
+  {%- if item.layout and item.title and item.url != "/404.html" and item.sitemap != false -%}
+    {%- if include.format == "text" -%}
+{{ item.url | absolute_url }}
+{% else -%}
+<url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>
+{% endif -%}
+  {%- endif -%}
+{%- endfor -%}
