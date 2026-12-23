@@ -1,5 +1,15 @@
 # 囧尼的工坊
 
+在本仓维护网站源码、模板、样式、脚本和数据结构，完成本地预览。
+
+## 网站研发
+
+改动前从[网站工作流](WORKFLOW.md)选择对应任务。栏目实现和交付规则见[网站栏目与交付规范](specs/site.md)。开发日志的数据结构和页面交互见[开发日志规范](specs/devlog.md)。截图与视频的技术规格和嵌入要求见[技术博客截图与视频规范](specs/video-recording.md)，视频封装校验脚本见 [`specs/check-video.py`](specs/check-video.py)。
+
+内容编写、开发日志整理、素材录制和线上发布的运营流程由独立运营仓 `jwu-ops` 的 `projects/jwu.github.io/AGENTS.md` 接手。
+
+记录新约定时，把可检查的结果写在 `specs/`，把操作步骤写在 `workflows/`。步骤按依赖顺序编号，每步以加粗的动作短句开头。同一条规则只在一处定义，其他位置链接到对应小节。新增流程时更新 [WORKFLOW.md](WORKFLOW.md)。
+
 ## 写作
 
 新写或修改博客文章、页面文案、标题、摘要、仓库文档、提交消息和 PR 正文时，按以下顺序使用 [写作规范](specs/writing/style.md)。改旧文时只检查本次改动。原样引用的对话、命令输出和代码保留原字符。
@@ -10,14 +20,3 @@
 4. 交稿前完成[标点自查](specs/writing/punctuation.md#自查)和[文风自查](specs/writing/style.md#自查)。预览文章和列表，检查标题层级、代码排版、链接和锚点。
 
 这 4 份文件原样复制自 `dwbonk-godot` 的 `specs/writing/`，来源版本为 `ca934a93`。其中指向目录外的游戏工程文档、工单模板和 `just check punctuation` 属于源项目。本站按上面的范围应用写作规则，手动自查。同步规范时保留上游出处并核对根目录的 [LICENSE](LICENSE)。
-
-## 网站维护
-
-改动前从[网站工作流](WORKFLOW.md)选择对应任务。博客、首页新闻、作品和发布范围见[网站栏目与交付规范](specs/site.md)。逐日记录、日历、卡片和详情页见[开发日志规范](specs/devlog.md)。
-
-记录新约定时，把可检查的结果写在 `specs/`，把操作步骤写在 `workflows/`。步骤按依赖顺序编号，每步以加粗的动作短句开头。同一条规则只在一处定义，其他位置链接到对应小节。新增流程时更新 [WORKFLOW.md](WORKFLOW.md)。
-
-## 技术博客
-
-- 写配置文章或分段审稿时，按[编写技术文章](workflows/site.md#编写技术文章)核对实际配置、版本和操作结果。正文结构和版式见[技术文章](specs/site.md#技术文章)。
-- 制作截图和视频时，按[制作技术演示](workflows/media.md)选择样片、复现操作并检查成片。画面、标注和导出要求见[技术博客截图与视频规范](specs/video-recording.md)。

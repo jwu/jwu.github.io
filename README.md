@@ -7,4 +7,4 @@
 - [`devlog/`](devlog/) 按项目记录开发进展。
 - [`_data/tools.yml`](_data/tools.yml) 列出我开发或维护的作品。
 
-更新内容、预览和发布网站的步骤见[网站工作流](WORKFLOW.md)。
+页面与栏目研发、本地预览和交付步骤见[网站工作流](WORKFLOW.md)。

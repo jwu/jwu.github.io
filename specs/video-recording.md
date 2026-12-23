@@ -1,6 +1,6 @@
 # 技术博客截图与视频规范
 
-制作步骤和检查命令见[制作技术演示](../workflows/media.md)。
+视频制作流程的分工见[网站研发](../AGENTS.md#网站研发)。校验视频编码、封装和 WebP 封面时，在仓库根目录运行 `python3 specs/check-video.py <MP4 路径>`，脚本见 [`check-video.py`](check-video.py)。
 
 ## 选择样片
 
