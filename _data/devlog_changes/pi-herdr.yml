@@ -548,3 +548,61 @@
         +    const cleaner = new HcClient(pi.exec.bind(pi), cleanup.signal);
         +    void pruneClosedInboxes(cleaner, root, address, cleanup.signal).catch(reportCleanupError);
            });
+"2026-12-17":
+  changes:
+    - summary: 只在指定域名下按设置复用浏览器会话
+      repo: pi-webfetch
+      sha: 6947978ba9878ec734874ca2ff738d1e08b488cb
+      file: extensions/pipeline.ts
+      diff: |2-
+        +  const config = mode === 'json' ? undefined : settings.remoteSession;
+        +  const preferredDomains = normalizeDomains(config?.preferredDomains);
+        +  const preferred = isPreferredDomain(url, preferredDomains);
+        +  const remoteSession = config && {
+        +    ...config,
+        +    preferredDomains,
+        +    reuseContext: preferred && config.reuseContext === true,
+        +  };
+"2026-12-19":
+  changes:
+    - summary: 安装侧栏组件，保留已有的同名主题和布局
+      repo: herdr-sidebar-mods
+      sha: 4b30a03ea10b4daed0cb16067db33ad6ce9871d1
+      file: scripts/install.sh
+      diff: |2-
+        +cp -R mods/sidebar-spaces mods/sidebar-agents mods/sidebar-workspace-status \
+        +  mods/pane-header mods/sheet-tabs-mine "$dest/mods/"
+        +for file in themes/one-half-dark.json layouts/main-mine.json layouts/terminals-one-half-dark.json; do
+        +  if [ ! -e "$dest/$file" ]; then
+        +    cp "$file" "$dest/$file"
+        +  fi
+        +done
+"2026-12-20":
+  image: devlog/herdr-panels.webp
+  alt: 从当天的两张 Gallery 预览图中各截取一段。左边是按机器分组的 Spaces，右边是按状态分组的 Agents。两边用的都是模拟数据。
+"2026-12-21":
+  image: devlog/herdr-gallery.webp
+  alt: 当天的完整布局预览图。左侧选中了 Search filters，右侧是对应的 Pi 对话。工作区和对话均为模拟数据。
+"2026-12-22":
+  changes:
+    - summary: 告诉编辑器哪个字符用来触发补全
+      repo: pi-config
+      sha: 91c385d2dd204f1259cece0d958608f2aff21938
+      file: extensions/fuzzy-at.ts
+      diff: |2-
+           const item: FuzzyAtAutocompleteItem = {
+             value: quoteCompletionPath(match.path, quoted),
+        +    trigger: '@',
+             label: highlightPositions(match.path, match.positions, 0, highlightStyle),
+             [FUZZY_AT_PATH_META]: {
+    - summary: 用文件工具收到的原始路径定位文件
+      repo: pi-filechanges
+      sha: fc06f52aff85892c8517609e8fe99b4b2fc4f810
+      file: extensions/utils.ts
+      diff: |2-
+         export function normalizeToolPath(cwd: string, raw: string): { absPath: string; relPath: string } {
+        -  const cleaned = stripAtPrefix(raw);
+        -  const absPath = resolve(cwd, cleaned);
+        +  const absPath = resolve(cwd, raw);
+           let relPath = relative(cwd, absPath);
+           if (!isWithinCwd(relPath)) {
