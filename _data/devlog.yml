@@ -1,6 +1,21 @@
 - id: pi-herdr
   project: Pi + Herdr 工作流
   icons: [pi.svg, herdr.png]
+  repos:
+    - jwu/herdr-sidebar-mods
+    - jwu/pi-agent-profiles
+    - jwu/pi-btw
+    - jwu/pi-config
+    - jwu/pi-filechanges
+    - jwu/pi-herdr-agents
+    - jwu/pi-media-gen
+    - jwu/pi-powerline
+    - jwu/pi-stats-ext
+    - jwu/pi-subagents
+    - jwu/pi-tasks
+    - jwu/pi-ui-hub
+    - jwu/pi-webfetch
 - id: obsidian
   project: Obsidian 工作流
   icons: [obsidian.png]
+  repos: [jwu/obsidian-vault-template]

@@ -537,6 +537,58 @@
       diff: |2-
         +const gitInFlight = globalThis[Symbol.for("herdr.sidebar.git.inFlight.v1")] ??= new Map();
         +const gitWorktrees = globalThis[Symbol.for("herdr.sidebar.git.worktree.v1")] ??= new Map();
+"2026-12-13":
+  changes:
+    - summary: 有任务 ID 就查询进度，只有没传 ID 时才提交新任务
+      repo: pi-media-gen
+      sha: 2273a6e6f55f3ab74a78b0b7639c937dc562cf43
+      file: src/video/runner.ts
+      diff: |2-
+        +      const remaining = deadline - deps.now()
+        +      if (id && remaining <= 0) return pending()
+        +      if (delay) await deps.sleep(Math.min(delay, remaining), active)
+        +      active.throwIfAborted()
+        +      if (id && deps.now() >= deadline) return pending()
+        +      let next: VideoJob
+        +      try {
+        +        next = id ? await gateway.poll(id, active) : await start(gateway, request, cwd, active)
+        +      } catch (error) {
+        +        if (!id || !(error instanceof VideoHttpError) || error.status !== 429) throw error
+        +        delay = retryDelay(error.retryAfter, deps.now(), backoff)
+        +        backoff = Math.min(backoff * 2, 30_000)
+        +        continue
+        +      }
+"2026-12-14":
+  changes:
+    - summary: 优先用模型自己的渠道名单，找不到才选前缀最长的匹配规则
+      repo: pi-media-gen
+      sha: 362ef112a84506456e52a5efed900713bf819c52
+      file: src/preferences.ts
+      diff: |2-
+        +/** One rule wins. Never append a broader rule to an explicitly limited list. */
+        +export function providerRule(name: string, config: Preferences): string[] | undefined {
+        +  const rules = config.defaultProviders
+        +  if (!rules) return undefined
+        +  if (Object.hasOwn(rules, name)) return rules[name]
+        +  let best = ""
+        +  for (const rule of Object.keys(rules)) {
+        +    if (rule.endsWith("*") && rule.length > best.length && name.startsWith(rule.slice(0, -1))) best = rule
+        +  }
+        +  return best ? rules[best] : undefined
+        +}
+    - summary: 允许等待确认的任务直接回到待办
+      repo: pi-tasks
+      sha: 8c839aa3f4d412bf850df492b9eb86347395d5f2
+      file: extensions/state/invariants.ts
+      diff: |2-
+         export const VALID_TRANSITIONS: Record<TaskStatus, ReadonlySet<TaskStatus>> = {
+           pending: new Set(['working', 'need_you', 'done', 'deleted']),
+           working: new Set(['pending', 'need_you', 'done', 'deleted']),
+        -  need_you: new Set(['working', 'done', 'deleted']),
+        +  need_you: new Set(['pending', 'working', 'done', 'deleted']),
+           done: new Set(['working', 'deleted']),
+           deleted: new Set(),
+         };
 "2026-12-15":
   changes:
     - summary: 在后台清理关闭的收件箱
@@ -606,3 +658,129 @@
         +  const absPath = resolve(cwd, raw);
            let relPath = relative(cwd, absPath);
            if (!isWithinCwd(relPath)) {
+"2026-12-23":
+  image: devlog/decision-plan.webp
+  alt: 用当天的 Pi UI Hub 和模拟数据复现。右边是发卡时的计划，测试还在跑。左边是最新进度，测试已经跑完，正在检查文档。
+  changes:
+    - summary: 发布卡片时保存这个会话当前的计划
+      repo: pi-ui-hub
+      sha: 3ba4aade0e97421aaea02bbb56d30b779d78945f
+      file: src/daemon/store.ts
+      diff: |2-
+             const updatedAt = new Date().toISOString();
+        -    if (input.action === 'close') return existing && save({ ...existing, status: 'closed', updatedAt });
+        -    return save({ ...input, uid: existing?.uid ?? randomUUID(), revision: randomUUID(), updatedAt,
+        -      status: input.kind === 'decision' ? 'pending' : 'unread' });
+        +    if (action === 'close') return existing && save({ ...records.read(existing.uid), status: 'closed', updatedAt });
+        +    // For a legacy receipt this is the last chance to retain its matching publication.
+        +    const previous = existing && versions.get(existing.uid)?.get(existing.revision);
+        +    if (existing && previous && !previous.hasPublication) {
+        +      const snapshot = { ...receipts.read(previous.commitId), publication: records.read(existing.uid) };
+        +      receipts.write(previous.commitId, snapshot);
+        +      if (pending.has(previous.commitId)) pending.set(previous.commitId, snapshot);
+        +      previous.hasPublication = true;
+        +    }
+        +    return save({ sessionId, sessionName, cwd, cardId, title, kind, summaryMarkdown, html, script, initialState, action,
+        +      gitRemote: normalizeRemote(input.gitRemote), publicationTask: tasks.get(sessionId),
+        +      uid: existing?.uid ?? randomUUID(), revision: randomUUID(), updatedAt, status: kind === 'decision' ? 'pending' : 'unread' });
+           }
+"2026-12-25":
+  changes:
+    - summary: 给同一来源、模型和用量的请求依次编号，再匹配原始记录和副本
+      repo: pi-stats-ext
+      sha: 592a1a19466a02fb214329c7482142224e1d3fef
+      file: src/stats.ts
+      diff: |2-
+        +// Match each mirrored request to one original, even when several calls cost the same.
+        +// Resolve before date filtering so a midnight replay cannot create a second day's charge.
+        +function mirroredDuplicates(cache: StatsCache): Set<UsageEvent> {
+        +  const duplicates = new Set<UsageEvent>();
+        +  const origins = new Set<string>();
+        +  for (const { session } of Object.values(cache.files)) {
+        +    for (const event of session.events) if (event.mirrorOf) origins.add(event.mirrorOf);
+        +  }
+        +  if (!origins.size) return duplicates;
+        +
+        +  const originals = new Set<string>();
+        +  const mirrors = new Map<string, UsageEvent>();
+        +  for (const { session } of Object.values(cache.files)) {
+        +    const counts = new Map<string, number>();
+        +    for (const event of session.events) {
+        +      const source = event.mirrorOf ?? `session:${event.sessionId}`;
+        +      if (!origins.has(source) || (!event.mirrorOf && !event.messages)) continue;
+        +      const signature = JSON.stringify([source, event.provider, event.model, event.input,
+        +        event.output, event.cacheRead, event.cacheWrite, event.totalTokens, event.cost]);
+        +      const occurrence = (counts.get(signature) ?? 0) + 1;
+        +      counts.set(signature, occurrence);
+        +      const key = signature + occurrence;
+        +      if (!event.mirrorOf) originals.add(key);
+        +      else if (mirrors.has(key)) duplicates.add(event);
+        +      else mirrors.set(key, event);
+        +    }
+        +  }
+        +  for (const [key, event] of mirrors) if (originals.has(key)) duplicates.add(event);
+        +  return duplicates;
+        +}
+"2026-12-26":
+  folder: devlog
+  video: child-usage
+  width: 1376
+  height: 720
+  label: 父会话收到两笔子 Agent 用量，状态栏里的输入量、输出量和费用随之增加。
+  caption: 用当天的 pi-powerline 和模拟数据演示。加上子 Agent 的两笔用量，右边的费用从 0.032 美元升到 0.060 美元。左边的父会话上下文占用率仍是 3.6%。
+  changes:
+    - summary: 只把用量写回派出子 Agent 的那个会话
+      repo: pi-subagents
+      sha: e3b245c7fe5f125a6375904b0c88a97a05c33036
+      file: extensions/subagent-tool.ts
+      diff: |2-
+        +function usageCallback(pi: RegisterablePi, ctx: ExtensionContext) {
+        +  if (!pi.appendUsage) return;
+        +  let sessionId: string;
+        +  try {
+        +    sessionId = ctx.sessionManager.getSessionId();
+        +    if (!sessionId) return;
+        +  } catch {
+        +    return;
+        +  }
+        +  return (record: SubagentUsageRecord) => {
+        +    try {
+        +      if (ctx.sessionManager.getSessionId() === sessionId) pi.appendUsage?.(record);
+        +    } catch {
+        +      // 会话可能已释放，读取 ctx 或写入用量都会抛错。不能让 stdout 回调中断宿主。
+        +    }
+        +  };
+        +}
+    - summary: 避免补全后的文件路径触发 Pi 命令
+      repo: pi-config
+      sha: abb876847db29cdf63160b05c117e8b726e853b2
+      file: extensions/fuzzy-at.ts
+      diff: |2-
+         function quoteCompletionPath(path: string, quoted: boolean): string {
+        -  if (quoted || /\s/.test(path)) {
+        -    return `@"${path.replace(/"/g, '\\"')}"`;
+        +  // Pi 1.11 removes the trigger. Keep a leading ! or /command from running on submit.
+        +  const text = path.startsWith('!') ? `./${path}` : path;
+        +  if (quoted || /\s/.test(text) || /^\/[^/]+$/.test(text)) {
+        +    return `@"${text.replace(/"/g, '\\"')}"`;
+           }
+        -  return `@${path}`;
+        +  return `@${text}`;
+         }
+"2026-12-27":
+  changes:
+    - summary: 检查是否允许临时角色，再按名字查找预设或解析传入的配置
+      repo: pi-subagents
+      sha: 131b44fb2a28d990268bad65befda353fa019d0b
+      file: extensions/subagent-tool.ts
+      diff: |2-
+               if (atDepthLimit) throw new Error('This agent has reached its delegation depth limit.');
+        -      const agent = agents.find((candidate) => candidate.name === params.agent);
+        +      if (typeof params.agent !== 'string' && !allowInline) {
+        +        throw new Error('Inline agents are not permitted when allowedAgents is restricted.');
+        +      }
+        +      const agent =
+        +        typeof params.agent === 'string'
+        +          ? agents.find((candidate) => candidate.name === params.agent)
+        +          : resolveInlineAgent(params.agent);
+               if (!agent) {
