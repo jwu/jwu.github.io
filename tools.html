@@ -1,11 +1,11 @@
 ---
 layout: default
 title: 我的作品
-description: 我的 Obsidian 和 Godot 模版、dotfiles，以及我开发和维护的 Herdr、Pi 和 Neovim 扩展。
+description: 免费试玩《平安夜行动》，浏览我的 Obsidian 和 Godot 模版、dotfiles，以及 Herdr、Pi 和 Neovim 扩展。
 wide: true
 study: modules
 lead: |
-  这里收录了我的模版工程和我开发、维护的扩展。想看这些工具怎么搭配，可以从<a href="/setup/">开发环境</a>开始。
+  这里收录了我做的游戏、模版工程和我维护的扩展。想看这些工具怎么搭配，可以从<a href="/setup/">开发环境</a>开始。
 ---
 <div class="directory">
   <div class="jump">
@@ -16,6 +16,19 @@ lead: |
       <h2>{{ group.title }}</h2>
       <div class="catalog">
         {% for item in group.items %}
+          {% if group.id == 'games' %}
+            <a class="game-card" href="{{ item.url }}">
+              <img src="{{ item.cover }}" alt="" width="954" height="534">
+              <div>
+                <span lang="en">{{ item.subtitle }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+                <p>{{ item.requirements }}</p>
+                <span class="game-play">免费试玩 <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+            {% continue %}
+          {% endif %}
           <a href="{% if item[3] %}{{ item[3] }}{% else %}{{ site.author.url }}/{{ item[0] }}{% endif %}">
             <small>
               {% case item[0] %}

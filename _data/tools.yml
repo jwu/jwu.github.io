@@ -1,3 +1,12 @@
+- id: games
+  title: 游戏
+  items:
+    - title: 平安夜行动
+      subtitle: Silent Night
+      cover: /public/games/christmas-present.webp
+      url: https://johnnywu.itch.io/christmas-present
+      description: 扮演圣诞老人，飞越曼哈顿，击退战机，送出 8 份礼物。
+      requirements: 桌面键鼠 · WebGL 2 · 10 种语言
 - id: projects
   title: 模版工程
   items:

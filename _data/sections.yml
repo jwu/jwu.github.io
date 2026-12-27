@@ -9,7 +9,7 @@
 - name: 我的作品
   path: /tools/
   en: WORKS
-  intro: 开源项目与插件
+  intro: 游戏、模版工程与扩展
 - name: 开发日志
   path: /devlog/
   en: PLAY

@@ -219,6 +219,25 @@ a.external:not(.catalog a,.social)::after,.catalog a.external small::after {
 .archive p,.series h2 {margin-top:12px}
 .catalog {grid-template-columns:repeat(3,minmax(0,1fr))}
 .catalog > a:only-child {grid-column:1/-1}
+.catalog a.game-card {position:relative;overflow:hidden;padding:0;border:0;background:#081426;color:white}
+.game-card > img {
+  position:absolute;right:0;width:69%;height:100%;object-fit:cover;object-position:70% 14%;
+  mask-image:linear-gradient(to right,transparent,#0003 12%,black 45%);
+}
+.game-card > div {position:relative;padding:clamp(32px,3.5vw,52px) 4%;width:46%}
+.game-card [lang=en] {font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#becfe9;font-weight:600}
+.game-card h3 {font-size:clamp(34px,3.6vw,50px);letter-spacing:0;margin:8px 0 16px;font-weight:700}
+.game-card p {color:#eef3fc;font-size:16px;max-width:20em;text-wrap:balance}
+.game-card p + p {margin-top:10px;font-size:14px;color:#becfe9}
+.game-play {display:inline-flex;gap:10px;margin-top:24px;padding:9px 18px;border-radius:6px;background:#ce293c;font-weight:600}
+.game-card:is(:hover,:focus-visible) .game-play {background:#b51c31}
+.catalog .game-card:focus-visible {outline:3px solid var(--signal);outline-offset:4px;text-decoration:none}
+@media(max-width:760px){
+  .game-card > img {position:static;display:block;width:100%;height:auto;mask-image:linear-gradient(black 57%,transparent)}
+  .game-card > div {width:100%;margin-top:-8%;padding:0 6% 26px}
+  .game-card h3 {margin:5px 0 12px}
+  .game-play {margin-top:18px}
+}
 .jump {display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
 .jump a {border:1px solid var(--line);border-radius:8px;color:var(--accent);background:var(--card);font-size:15px;padding:7px 12px}
 .jump a:hover {border-color:var(--accent);text-decoration:none}
