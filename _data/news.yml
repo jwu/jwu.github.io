@@ -1,5 +1,59 @@
 # 仅收录匿名访问 GitHub API 确认为 public 的仓库及其已发布版本。
 # 核验后才设置 verified_public。不要将私有仓库的信息写入此文件。
+- date: "2026-12-27"
+  title: pi-subagents v2.9.0
+  summary: 调用 subagent 时可以直接指定子 Agent 的角色和可用工具。
+  repo: jwu/pi-subagents
+  tag: v2.9.0
+  verified_public: true
+- date: "2026-12-27"
+  title: pi-herdr-agents v0.14.0
+  summary: 启动子 Agent 时可以直接传入配置。在同一终端用 hc_renew 开启新会话时，子 Agent 会沿用这份配置。
+  repo: jwu/pi-herdr-agents
+  tag: v0.14.0
+  verified_public: true
+- date: "2026-12-26"
+  title: pi-subagents v2.8.0
+  summary: 父级 Pi 会话可以统计子 Agent 的用量。
+  repo: jwu/pi-subagents
+  tag: v2.8.0
+  verified_public: true
+- date: "2026-12-26"
+  title: pi-powerline v0.11.5
+  summary: 状态栏统计用量时会计入所有产生费用的会话记录，并缓存扫描结果。
+  repo: jwu/pi-powerline
+  tag: v0.11.5
+  verified_public: true
+- date: "2026-12-22"
+  title: pi-subagents v2.7.1
+  summary: 子 Agent 每次运行结束后都会释放模型占用的运行时资源。
+  repo: jwu/pi-subagents
+  tag: v2.7.1
+  verified_public: true
+- date: "2026-12-22"
+  title: pi-filechanges v1.4.2
+  summary: 追踪文件改动时会保留路径开头的 @ 符号。
+  repo: jwu/pi-filechanges
+  tag: v1.4.2
+  verified_public: true
+- date: "2026-12-20"
+  title: herdr-sidebar-mods v0.23.0
+  summary: 可以单独下载 Spaces 和 Agents 面板，放进自己的 Herdr 布局里。
+  repo: jwu/herdr-sidebar-mods
+  tag: v0.23.0
+  verified_public: true
+- date: "2026-12-19"
+  title: herdr-sidebar-mods v0.22.1
+  summary: 说明文档新增了完整布局的安装步骤和两个面板的动画演示。
+  repo: jwu/herdr-sidebar-mods
+  tag: v0.22.1
+  verified_public: true
+- date: "2026-12-19"
+  title: herdr-sidebar-mods v0.22.0
+  summary: 在侧栏底部可以看到当前机器和 Git 分支，也能直接打开 Herdr 设置。
+  repo: jwu/herdr-sidebar-mods
+  tag: v0.22.0
+  verified_public: true
 - date: "2026-12-17"
   title: pi-webfetch v3.1.0
   summary: 抓取网页时可以直接发起 HTTP 请求，也可以按域名复用 Chrome 的登录状态。
@@ -12,7 +66,7 @@
   repo: jwu/pi-herdr-agents
   tag: v0.13.3
   verified_public: true
-- date: "2026-12-14"
+- date: "2026-12-15"
   title: pi-powerline v0.11.4
   summary: 修复了欢迎页上扩展数量与列表不一致的问题，两者现在使用相同的过滤规则。
   repo: jwu/pi-powerline
