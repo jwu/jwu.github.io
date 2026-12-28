@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>驯鹿与雪橇的牵引结构</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f6fc;--ink:#202124;--dim:#62666c;--rule:#cfd2d9;color-scheme:light}
+:root[data-theme=dark]{--paper:#101010;--ink:#eee;--dim:#b5b5b5;--rule:#414141;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html.embedded body{background:transparent}
+main{margin:auto;width:min(100%,780px);border-block:1px solid var(--rule);padding:10px 0 8px}
+header,footer,nav,label,.read{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}
+header{color:var(--dim);font-size:13px}b{font:500 13px ui-monospace,monospace;color:var(--ink)}
+#scene{max-width:670px;margin:auto}svg{display:block;width:100%;overflow:visible}
+#notes{font-size:17px;fill:var(--dim);text-anchor:middle}
+#guides{stroke:var(--dim);stroke-width:1.05;stroke-dasharray:3 4;fill:none}
+label{flex:1;color:var(--dim);font-size:13px;gap:10px}
+input{min-width:0;width:100%;height:36px;margin:0;flex:1;appearance:none;background:transparent;cursor:pointer}
+input::-webkit-slider-runnable-track{height:1px;background:var(--dim)}input::-webkit-slider-thumb{appearance:none;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);height:15px;width:15px;margin-top:-7px}
+input::-moz-range-track{height:1px;background:var(--dim)}input::-moz-range-thumb{border-radius:50%;border:1.5px solid var(--ink);background:var(--paper)}
+button{appearance:none;cursor:pointer;font:inherit;color:var(--dim);border:0;background:none;padding:0;min-height:40px;white-space:nowrap;text-underline-offset:5px}
+button[aria-pressed=true],button:hover{color:var(--ink);text-decoration:underline}
+button:focus-visible,input:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+nav{gap:20px}footer{gap:30px}#pause{color:var(--ink)}#pause:before{content:'▷';display:inline-block;margin-right:5px;font-size:12px}#pause.running:before{content:'Ⅱ'}
+@media(max-width:580px){header,button,label,b{font-size:12px}#notes{font-size:clamp(19px,calc(44px - 4vw),29px)}footer{display:block}nav{justify-content:space-between;gap:6px}header,.read{gap:8px}#guides{stroke-width:1.6}main{padding:8px 1px 2px}}
+@media(max-width:400px){#notes{font-size:29px}#rig{stroke-width:3.5}}
+:root{--blue:#355faa;--pull:#197e74;--ochre:#995319}
+:root[data-theme=dark]{--blue:#90b7ff;--pull:#72d6c8;--ochre:#ffc183}
+.views{display:flex;gap:14px}
+.box{color:var(--blue);stroke:currentColor;stroke-width:1.8}
+.box.leader{color:var(--pull)}.box.vehicle{color:var(--ochre)}
+.box path{vector-effect:non-scaling-stroke;stroke-width:1.25}
+.box .edge{stroke-dasharray:3 4;opacity:.4;stroke-width:1}
+.box .dir{stroke-width:1.7}
+@media(max-width:440px){.box path{stroke-width:1}.box .dir{stroke-width:1.15}.views{gap:10px}#rig #tree,#rig #pole{stroke-width:7}}
+</style>
+<main>
+<header><div class="views"><button id="oblique" aria-pressed="true">斜视</button><button id="top" aria-pressed="false">俯视</button></div><div class="read"><span>夹角 <b id="angle"></b></span><span>速度 <b id="speed"></b></span></div></header>
+<div id="scene">
+<svg viewBox="0 -98 800 525" role="img" aria-label="四个小长方体代表鹿队，大长方体代表雪橇。顶面箭头表示朝向，空心圆表示铰接点。">
+<g id="guides"><path/><path/><path/><path/><path/></g>
+<g id="rig" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<g id="teamLines" stroke="var(--dim)" stroke-width="2.2"></g>
+<g id="straps" stroke="var(--pull)" stroke-width="3.3"><path/><path/></g>
+<g id="sled" class="box vehicle"></g>
+<path id="pole" stroke-width="6"/><path id="tree" stroke-width="5"/>
+<g fill="var(--paper)" stroke-width="3.5"><circle id="joint1" r="8"/><circle id="joint2" r="8"/></g>
+<g id="team"><g class="box leader"></g><g class="box"></g><g class="box"></g><g class="box"></g></g>
+</g>
+<g id="notes"><text x="80" y="-67">车身</text><text x="265" y="-67">横木</text><text x="708" y="-67">领鹿</text><text x="182" y="407">定长挽杆</text><text x="401" y="407">挽带 · <tspan id="load"></tspan></text></g>
+</svg></div>
+<footer>
+<label>左转<input id="steer" type="range" min="-100" max="100" value="0" aria-label="转向，向左或向右拖动">右转</label>
+<nav><button id="zig">连续反打</button><button id="boost">加速</button><button id="brake">急刹</button><button id="pause">继续</button><button id="reset">复位</button></nav>
+</footer>
+</main>
+<script type="module" src="linkage.mjs?v=10"></script>
+</html>

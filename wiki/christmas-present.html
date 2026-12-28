@@ -1,0 +1,113 @@
+---
+layout: page
+title: 平安夜行动制作详解
+description: 从投礼和空战讲到驯鹿牵引、圣诞老人的惯性、曼哈顿夜景，以及一款 5 MB 网页游戏的打包与测试。
+lead: 《平安夜行动》是我做的一款第三人称飞行射击游戏。你扮演圣诞老人，驾着驯鹿拉的雪橇飞过曼哈顿，一边送礼物，一边跟战机交火。
+date: "2026-12-28"
+day_order: 1
+lang: zh-CN
+blog: true
+permalink: /wiki/christmas-present/
+---
+<style>
+#sn17 {
+.sn-nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.15em;font-size:16px}.sn-nav{border-block:1px solid var(--line);padding-block:5px;margin-bottom:2em}.sn-nav a,.actions a{display:inline-flex;align-items:center;min-height:44px}.actions{justify-content:space-between;margin-block:12px 20px;color:var(--muted);font-size:14px}.actions a{padding:0 18px;background:var(--signal);color:var(--on-signal);text-decoration:none;font-weight:600;border-radius:5px;font-size:16px}
+figure{max-width:none;margin:1.45em auto 1.6em}figure a.zoom:not([hidden]){display:block;width:fit-content;max-width:100%;margin:auto;cursor:zoom-in}figure img{display:block;max-width:100%;height:auto;margin:auto;border-radius:5px}figure.compact{max-width:100%}figcaption{max-width:100%;margin:10px auto 0;color:var(--muted);font-size:15px;line-height:1.7}header+figure{margin:1.15em auto 0}figure+figure{margin-top:2.2em}figure.turn>div{position:relative;padding-top:calc(56.25% + 152px)}iframe{position:absolute;inset:0;display:block;border:0;width:100%;height:100%}table{font-size:.88rem;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:.55em;text-align:left;font-variant-numeric:tabular-nums}code{font-size:.92em}blockquote{border-left:3px solid #bd9f78;padding-left:1em}
+.compare{max-width:min(100%,490px);margin:auto}.labels{display:flex;justify-content:space-between;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}.labels b{display:block;font-size:17px}.labels span+span{text-align:right}.detail{position:relative;margin-top:8px;--split:50%}.detail img{width:100%;image-rendering:pixelated}.detail img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}.detail:after{position:absolute;content:'';left:var(--split);top:0;bottom:0;width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 3px #17263b;pointer-events:none}.compare input{display:block;width:100%;margin:0;height:44px;touch-action:pan-y}.compare p{font-size:14px;color:var(--muted);margin:0;text-align:center}
+.actions a+a{background:none;color:var(--signal);font-size:14px;text-decoration:underline;padding:0}.choices{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:100%}.choices a{display:grid;place-items:center;font:600 15px system-ui;text-decoration:none;min-height:44px;padding:0 12px;background:var(--soft);border-radius:5px;color:var(--ink)}.choices a[aria-current=true]{background:var(--signal);color:var(--on-signal)}table{width:100%;font-size:clamp(13px,3.7vw,16px);line-height:1.55}td:not(:first-child){white-space:nowrap;text-align:right}th:not(:first-child){text-align:right}table th:first-child{width:44%}table td{padding-block:12px}.turn>div{overflow:hidden}.turn iframe{background:var(--signal)}header p{text-wrap:pretty}@media(max-width:370px){.choices a{font-size:14px;padding:0 9px}.actions a{font-size:14px}.actions a+a{font-size:13px}}
+& .zoom[hidden]{display:none}
+& :is(#linkage,.motion) iframe{position:static;width:100%;height:540px;border:0;border-radius:9px}
+& #ak-lab{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:1em auto;color:var(--ink);font-size:clamp(13px,3.5vw,16px)}
+& #ak-lab table{display:table;width:100%;margin:0;font:inherit}
+& #ak-lab :is(td,th){border:0;border-bottom:1px solid var(--line);padding:.55em .7em;text-align:left;white-space:normal;background:none;width:auto}
+& #ak-lab td+td{font:1.1em Georgia,serif;font-variant-numeric:tabular-nums}
+& #ak-lab button{color:inherit;background:none;font:inherit;border:0;cursor:pointer;padding:0;text-align:left}
+& #ak-lab tr:has(button){cursor:pointer}
+& #ak-lab :is(td,th,button,label){transition:none}
+& #ak-lab td{color:inherit}
+& #ak-lab tr:has([aria-pressed=true]){background:color-mix(in srgb,var(--signal) 11%,transparent);color:var(--signal);box-shadow:inset 3px 0 var(--signal)}
+& #ak-lab section{padding:12px 16px}
+& #ak-lab svg{display:block;width:100%;height:clamp(150px,28vw,210px);margin-top:10px;stroke:none;overflow:visible}
+& #ak-lab svg :is(path,polyline){vector-effect:non-scaling-stroke}
+& #ak-lab svg path{stroke-width:1}
+& #ak-lab svg polyline{stroke-width:2.6}
+& #ak-lab .ak-line{display:flex;justify-content:space-between;color:var(--muted);font-size:.9em}
+& #ak-lab .ak-key{margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+& #ak-lab label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;width:100%;height:auto;box-sizing:border-box;padding:6px 12px;color:var(--ink)}
+& #ak-lab input{width:100%;min-width:0;accent-color:var(--signal);height:36px;margin:0;cursor:pointer}
+& #ak-lab output{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:6em}
+& #ak-lab label:focus-within{outline:2px solid var(--signal)}
+@media(max-width:520px){
+  & #ak-lab label{grid-template-columns:1fr auto;padding:8px 10px 2px}
+  & #ak-lab input{grid-column:1/-1;grid-row:2}
+  & #ak-lab section{padding:10px 12px 12px}
+  & #ak-lab :is(td,th){padding:.65em .4em}
+}
+& #ak-lab section[hidden]{display:none}
+& figure figcaption{position:static;display:block;inset:auto;line-height:1.65;text-wrap:pretty;overflow-wrap:break-word}
+& figcaption a{white-space:nowrap}
+& p{margin-block:.9em;text-wrap:pretty;overflow-wrap:break-word}
+& h2,& h3{display:block;white-space:normal;text-wrap:balance}
+& details summary{cursor:pointer;color:var(--signal)}
+& :is(h2,h3,figure){scroll-margin-top:1rem}
+& .sn-nav{row-gap:0;column-gap:1.1em;margin-block:1.2em}
+@media(max-width:520px){& .sn-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.3em;font-size:14px}& .sn-nav a{justify-content:center;min-height:40px}}
+& .choices a[aria-current=true], & .actions a:first-child{color:var(--on-signal)}
+& .choices a:not([aria-current=true]){color:var(--ink)}
+& .actions a+a{color:var(--signal)}
+& figure.turn>div{box-sizing:content-box}
+& .detail img{height:auto}
+& .choices a{box-sizing:border-box}
+@media(max-width:520px){ & th,& td{padding:.3em} & .labels{font-size:13px} }
+}
+</style>
+<div id="sn17"><div id="top"></div>
+<p>左手按 <code>WASD</code> 驾驶雪橇，右手用鼠标瞄准。就算战机咬住了你的尾巴，你也能一边往前飞，一边回身开火。</p>
+<p><a href="https://johnnywu.itch.io/christmas-present">在电脑浏览器里免费试玩《平安夜行动》</a></p>
+<h2 id="origin">一个周末的下午</h2>
+<p>那天下午，我想找点事打发时间，顺便练练手，就做了这款游戏。</p>
+<p>游戏的点子来自我刷到的一条短视频。一架战机追着圣诞老人的雪橇开火。才三秒钟，雪橇就被打爆了。</p>
+<p><strong>圣诞老人凭什么不能还手？</strong></p>
+<p>于是我给他配了把 AK-47。可他一回头，谁来管前面那四头鹿？雪橇拐弯的时候，他怎么在长凳上坐稳？打得正起劲，飞过了要送礼物的那栋楼，又该怎么办？</p>
+<div class="sn-nav" role="navigation" aria-label="文章目录"><a href="#roof">游戏目标与玩法</a><a href="#flight">飞行与战斗</a><a href="#physics">动画与物理</a><a href="#city">城市与渲染</a><a href="#pack">打包与测试</a></div>
+<h2 id="roof">游戏目标与玩法</h2>
+<p>躲开战机的追击，把礼物送到所有标记的屋顶。轻点空格键快速投掷，按住则进入慢动作，瞄准后松手投出。</p>
+<figure class=""><a class="zoom" href="/public/christmas-present/early-blackhawk.jpg"><img loading="lazy" width="1600" height="900" src="/public/christmas-present/early-blackhawk.jpg" alt="黑鹰下方的两条绳索"></a><figcaption>早期版本实机图。顺着两根绳子往下看，已经有人站上了屋顶。</figcaption></figure>
+<p>黑鹰直升机会抢占屋顶，阻止你送礼。最好在它放下士兵前就把它击落，否则还得清掉屋顶上的守军。</p>
+<p>投礼就像投篮，烟囱就是篮筐。前两幕，礼物落在屋顶的基础分是 500 分，投进烟囱是 800 分。右上角还会回放「空心球」命中的瞬间。</p>
+<figure class=""><a class="zoom" href="/public/christmas-present/early-gift-chimney.jpg"><img loading="lazy" width="1152" height="648" src="/public/christmas-present/early-gift-chimney.jpg" alt="礼物落在屋顶与进入烟囱的回放"></a><div class="choices" role="group" aria-label="切换对照画面"><a href="/public/christmas-present/early-gift-roof.jpg" aria-current="false">屋顶</a><a href="/public/christmas-present/early-gift-chimney.jpg" aria-current="true">空心</a></div><figcaption>早期版本实机图。切换两次投递，看右上角小窗里的礼物停在哪儿，分数差了多少。</figcaption></figure>
+<h2 id="flight">飞行与战斗</h2>
+<h3 id="pose">左手开雪橇，右手瞄准</h3>
+<p><code>W</code> 爬升，<code>S</code> 俯冲，<code>A</code> 和 <code>D</code> 转向。鼠标控制枪口。战机追到身后，按住 <code>C</code> 可以往后看，枪口还朝着原来的方向。想回身开枪，得松开 <code>C</code>，用鼠标把枪转过去。</p>
+<p>平时你拐弯，视线也跟着车头走。按住右键瞄准，或者刚开过枪，我就把车头带着视线转的那股劲儿渐渐撤掉。这样左手绕楼，右手还能盯着同一架飞机。</p>
+<p>我在正式版里用脚本试了一次。按住右键，鼠标不动，同时按 W 和 D 约 0.82 秒。雪橇从初始航向往右转了约 12.26°，瞄准方向只偏了约 0.02°。松开 W 和 D，雪橇还在转，后来转到了约 28.09°。</p>
+<figure class=""><a class="zoom" href="/public/christmas-present/aim/turn-right.jpg"><img loading="lazy" width="1600" height="900" src="/public/christmas-present/aim/turn-right.jpg" alt="举枪瞄准时向右转弯"></a><div class="choices" role="group" aria-label="切换对照画面"><a href="/public/christmas-present/aim/turn-base.jpg" aria-current="false">起点</a><a href="/public/christmas-present/aim/turn-right.jpg" aria-current="true">右转</a><a href="/public/christmas-present/aim/turn-release.jpg" aria-current="false">松键后</a></div><figcaption>看远处的尖塔和近处的鹿角。按住右键不动鼠标，鹿队往右转了，远处的天际线挪了多少？</figcaption></figure>
+<p>至于谁看路，前头的鹿还真管。沿着预计航线，每隔 0.25 秒取一个将来的位置，最远看到 4.75 秒以后。前面有楼就抬头，楼太高，手上又没按转向，它们还会挑一边绕过去。按住 S 俯冲，我就让驾驶员自己负责了。</p>
+<p>要是想贴楼飞，可以按 <code>S</code> 钻进楼缝。带着速度掠过楼面，松开加速键，魔力也回得更快。</p>
+<h3 id="ak">AK-47 的后坐力怎么做？</h3>
+<figure><video controls playsinline muted preload="metadata" width="1280" height="720" src="/public/christmas-present/ak-recoil-v2.mp4" poster="/public/christmas-present/ak-recoil-v2.webp" aria-label="点射、连射与连射下拉"></video><figcaption>点射、连射、连射下拉。对照加粗的黄色准星和天际线。<a href="/public/christmas-present/ak-recoil-v2.mp4">单独播放</a></figcaption></figure>
+{% capture controls_md %}{% include ak-controls.md %}{% endcapture %}
+<div id="ak-lab">
+{{ controls_md | markdownify }}
+<section hidden>
+<div class="ak-line"><strong>方程示意</strong><span>点选表格换曲线</span></div>
+<svg viewBox="0 0 600 158" preserveAspectRatio="none" role="img" aria-label="响应曲线"></svg>
+<div class="ak-line"><span>0 秒</span><span>0.5 秒</span><span>1 秒</span></div>
+<div class="ak-key"></div>
+<label><span></span><input type="range" min="0" max="100"><output></output></label>
+</section>
+</div>
+<script type="module" src="/public/christmas-present/ak.mjs"></script>
+<h3 id="scope">四倍镜里外实现</h3>
+<p>战机横穿视野，直接拿准星追着机身打就行。游戏拿战机相对你的速度和弹速，估算子弹要飞多久才能跟它碰上，再把这段时间里它要走的距离补进去。等它飞远了，我喜欢按 2 换 Kar98，按住右键。</p>
+<figure class=""><a class="zoom" href="/public/christmas-present/aim/kar-4x.jpg"><img loading="lazy" width="1600" height="900" src="/public/christmas-present/aim/kar-4x.jpg" alt="Kar98 开镜前后的同一片楼群"></a><div class="choices" role="group" aria-label="切换对照画面"><a href="/public/christmas-present/aim/kar-before.jpg" aria-current="false">开镜前</a><a href="/public/christmas-present/aim/kar-4x.jpg" aria-current="true">四倍镜</a></div><figcaption>在镜筒边缘找一扇亮窗。切回开镜前，看看那栋楼只占多大一块地方。</figcaption></figure>
+<p>盯着镜筒边缘的一栋楼。镜片里面能看清窗户，外面还能看见整条街从身边滑过去。要是把整幅画面一起放大四倍，再挖个圆洞，洞外头那条街上哪儿找去？</p>
+<p>我把这里的城市画了两遍。一遍用长焦画镜内的目标，一遍从同一个位置用广角画周围的街景。最后按镜片在屏幕上的位置，把两幅画合起来。镜筒外面本来就要虚化，我把广角那一遍的宽和高各缩到四分之一，只画原来十六分之一的像素。</p>
+<p>镜里追得正起劲，导弹警报响了。按 Q 或 E 横滚能甩掉追踪，得等导弹进了 110 米再滚。滚早了，等你摆正，它还在后头。</p>
+{% capture production %}{% include christmas-production.md %}{% endcapture %}
+{{ production | markdownify }}
+</div>
+<script>
+document.querySelectorAll('.choices').forEach(group=>{const zoom=group.parentElement.querySelector('.zoom'),img=zoom.querySelector('img'),alt=img.alt;for(const link of group.querySelectorAll('a'))link.onclick=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();group.querySelector('[aria-current=true]').setAttribute('aria-current','false');link.setAttribute('aria-current','true');img.alt=alt+' · '+link.textContent;img.src=zoom.href=link.href}});
+document.querySelectorAll('.compare').forEach(el=>{const input=el.querySelector('input'),stage=el.querySelector('.detail');function show(){stage.style.setProperty('--split',input.value+'%');input.setAttribute('aria-valuetext',`左侧 PNG ${input.value}%，右侧 JPEG ${100-input.value}%`)}input.oninput=show;show();el.previousElementSibling.hidden=true;el.hidden=false});
+</script>
